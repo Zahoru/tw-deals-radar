@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>飲食優惠雷達</title>
   <meta name="description" content="收錄台灣 104 大連鎖飲食、手搖飲與超商品牌，自動同步最新優惠活動、買一送一、第二杯半價與折扣券。" />
-  <!-- 手機加入主畫面 Icon 與瀏覽器分頁 Favicon (Canvas 動態生成真實 PNG) -->
+  <!-- 手機加入主畫面 Icon 與瀏覽器分頁 Favicon (漢堡版 Canvas PNG) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="優惠雷達" />
   <meta name="theme-color" content="#f97316" />
@@ -25,7 +25,7 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 180, 180);
 
-      // 2. 上層麵包（金黃半圓弧）
+      // 2. 上層麵包
       ctx.fillStyle = '#fde047';
       ctx.beginPath();
       ctx.moveTo(38, 86);
@@ -46,13 +46,13 @@
         ctx.fill();
       }
 
-      // 4. 生菜（亮綠波浪）
+      // 4. 生菜
       ctx.fillStyle = '#4ade80';
       ctx.beginPath();
       ctx.roundRect(34, 88, 112, 12, 6);
       ctx.fill();
 
-      // 5. 起司（鮮黃融化一角）
+      // 5. 起司
       ctx.fillStyle = '#facc15';
       ctx.beginPath();
       ctx.roundRect(38, 100, 104, 8, 4);
@@ -64,13 +64,13 @@
       ctx.closePath();
       ctx.fill();
 
-      // 6. 漢堡肉排（深咖啡）
+      // 6. 漢堡肉排
       ctx.fillStyle = '#78350f';
       ctx.beginPath();
       ctx.roundRect(36, 108, 108, 18, 8);
       ctx.fill();
 
-      // 7. 下層麵包（金黃圓角）
+      // 7. 下層麵包
       ctx.fillStyle = '#fde047';
       ctx.beginPath();
       ctx.roundRect(38, 128, 104, 18, [4, 4, 12, 12]);
@@ -514,6 +514,13 @@
       try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
     }
 
+    // 資安補強：僅允許 http/https 連結，防止 javascript: 注入
+    function safeUrl(url) {
+      if (!url || typeof url !== 'string') return '';
+      const trimmed = url.trim();
+      return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+    }
+
     function getAllDeals() {
       return [...state.customDeals, ...state.liveDeals];
     }
@@ -544,14 +551,20 @@
       return endDate;
     }
 
+    // 動態跨年日期解析（不再寫死 2026）
     function getEarliestEndDate(brandId) {
       const deals = getDealsByBrand(brandId).filter(d => d.endDate);
       if (deals.length === 0) return '9999-12-31';
+      const now = new Date();
+      const curYear = now.getFullYear();
+      const curMonth = now.getMonth() + 1;
+
       return deals.map(d => {
         if (/^\d{4}-\d{2}-\d{2}$/.test(d.endDate)) return d.endDate;
         if (/^\d{1,2}-\d{1,2}$/.test(d.endDate)) {
-          const [m, day] = d.endDate.split('-');
-          return `2026-${m.padStart(2, '0')}-${day.padStart(2, '0')}`;
+          const [m, day] = d.endDate.split('-').map(Number);
+          const y = (curMonth >= 11 && m <= 2) ? curYear + 1 : curYear;
+          return `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         }
         return '9998-12-31';
       }).sort()[0];
@@ -594,11 +607,11 @@
             endDate: d.endDate || d.end_date || '近期',
             code: d.code || '',
             conditions: d.conditions || (data.updated_at ? `自動情報來源更新於 ${data.updated_at}，詳細規則與適用門市請點擊下方連結確認。` : '詳細規則請依各品牌官方公告為準。'),
-            sourceUrl: d.source_url || d.sourceUrl || '',
+            sourceUrl: safeUrl(d.source_url || d.sourceUrl || ''),
             isLive: true,
             sourceType: d.source_type || 'news',
             verified: Boolean(d.verified),
-            newsUrl: d.news_url || '',
+            newsUrl: safeUrl(d.news_url || ''),
           });
         });
 
@@ -630,6 +643,16 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      // 全域事件委派：安全處理「複製優惠碼」按鈕，避免 inline onclick XSS 風險
+      document.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('[data-copy-code]');
+        if (copyBtn) {
+          e.stopPropagation();
+          const code = copyBtn.getAttribute('data-copy-code') || '';
+          if (code) copyCode(code);
+        }
+      });
+
       const searchInput = document.getElementById('searchInput');
       searchInput.addEventListener('input', (e) => {
         state.search = e.target.value.trim();
@@ -820,7 +843,7 @@
                   ${primaryDeal.code ? `
                     <div class="mt-2 flex items-center justify-between gap-1.5 bg-white border border-orange-200 rounded-lg px-2 py-1">
                       <code class="text-[11px] font-extrabold font-mono text-orange-700 truncate">${escapeHtml(primaryDeal.code)}</code>
-                      <button type="button" onclick="event.stopPropagation(); copyCode('${escapeHtml(primaryDeal.code)}')" class="px-2 py-0.5 rounded bg-orange-500 hover:bg-orange-600 text-white text-[10px] font-bold whitespace-nowrap transition-colors">複製</button>
+                      <button type="button" data-copy-code="${escapeHtml(primaryDeal.code)}" class="px-2 py-0.5 rounded bg-orange-500 hover:bg-orange-600 text-white text-[10px] font-bold whitespace-nowrap transition-colors">複製</button>
                     </div>
                   ` : ''}
                   ${deals.length > 1 ? `<p class="text-[10px] font-semibold text-orange-600 mt-1.5">另有 ${deals.length - 1} 筆優惠活動…</p>` : ''}
@@ -906,7 +929,7 @@
                     <span class="text-[11px] font-semibold text-stone-400 whitespace-nowrap">優惠碼</span>
                     <code class="text-xs sm:text-sm font-extrabold font-mono text-orange-600 tracking-wide truncate">${escapeHtml(deal.code)}</code>
                   </div>
-                  <button onclick="copyCode('${escapeHtml(deal.code)}')" class="px-2.5 py-1 rounded-md bg-stone-900 hover:bg-stone-700 text-white text-xs font-bold whitespace-nowrap transition-colors">複製</button>
+                  <button type="button" data-copy-code="${escapeHtml(deal.code)}" class="px-2.5 py-1 rounded-md bg-stone-900 hover:bg-stone-700 text-white text-xs font-bold whitespace-nowrap transition-colors">複製</button>
                 </div>
               ` : ''}
             </div>
@@ -981,9 +1004,22 @@
       render();
     }
 
-    function copyCode(code) {
+    // 優先使用現代 Clipboard API，失敗時降級回 execCommand
+    async function copyCode(code) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(code);
+          showToast(`已複製優惠代碼：${code}`);
+          return;
+        } catch (err) {
+          // 繼續執行降級方案
+        }
+      }
       const tempInput = document.createElement('textarea');
       tempInput.value = code;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
       document.body.appendChild(tempInput);
       tempInput.select();
       try {

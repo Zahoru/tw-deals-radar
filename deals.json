@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-18 23:26",
+  "updated_at": "2026-12-18 23:31",
   "mode": "cross-check",
   "stats": {
     "total": 147,
-    "verified_both": 37,
+    "verified_both": 38,
     "official_only": 55,
-    "news_only": 55
+    "news_only": 54
   },
   "deals": [
     {
@@ -105,18 +105,7 @@
       "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1ZMEFhYlg4Zlo4VHhXUFZfYkZXandVZW9RSHk4ZFVEWF9VYWFISkVFQTUzVDZLTFZTQVREbnQ3bzk4NTVtZUJ5WVZlU055cXFtaUQ0ZVk0djl6cUpjZUpuSk5UVnJWNkth?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE56ZVJUZG80Z1hnVWRwYkM0eUNzQXQ3MG9oZ2xQaENlWXBucnprTmxtcXpBaU81bEFrNjl0Z0x6X1RFUjk4RmlTWGMxb1IxcjhkM05mZFBuYW55WEtJWUN2R3FYdXpNYVd3dVZTcUxwUkFNOWRvcGphRmRLLXR4dw?oc=5"
-    },
-    {
-      "brand": "星巴克",
-      "title": "星巴克今天買一送一！12/7週一限定「好友分享日」，大杯飲料免費多一…",
-      "type": "買一送一",
-      "end_date": "12-7",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQY0VmOFJVMGN5WkREVDJJY1JBUVJaMFRSS0JvVjdkd1E1cXV0MHlEWFpqRXd4dFBQYWVFeU1xdXBYWjBsLS1QdkdQYkY5M251RUpJRENTUWw1RlRuZ3F2eVo3MWRoRHdOeFlDRTZhamJvRWxFdDNpUWlFSUs0VmpHZ0g5aXQ0X1k?oc=5",
-      "source_type": "both",
-      "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9salJsY19XTDdnaDdlTElVakFLQUxFRG1hRm1JbXkxdWh1R0VjWk9sUWlIR19SYU5RRjlNTXk0dEJ5YS1VT0tCMllFTGs?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPeTlsZzlWd3JqU1IwQ2NJaEg4c2duVV93ZXNNLS1ZWkV3ZlRJUmROTHcxRlB0bnU3UlpEcmhCZVBqRUdYWC1MQ29ucmNuWkluTG9FYmcxeDNscVJUQkZfV2NGSVFLUEdiNUF2azMwTVV1LVpvTVl0U3NLRlZYellGMEp6RnoySmNESmtzem83S2MtUQ?oc=5"
     },
     {
       "brand": "麻古",
@@ -139,6 +128,17 @@
       "source_type": "both",
       "verified": true,
       "news_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9mS2tkRVNHSjhQUWNYMGJKRWJDbXRFdDhySGYxWXdMYWJ2dmlETmxaMzcxWU5DTG12MHBHamNoRkJRSkFOX0ZKYmg4SkxMQQ?oc=5"
+    },
+    {
+      "brand": "星巴克",
+      "title": "星巴克今天買一送一！12/7週一限定「好友分享日」，大杯飲料免費多一…",
+      "type": "買一送一",
+      "end_date": "12-7",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQY0VmOFJVMGN5WkREVDJJY1JBUVJaMFRSS0JvVjdkd1E1cXV0MHlEWFpqRXd4dFBQYWVFeU1xdXBYWjBsLS1QdkdQYkY5M251RUpJRENTUWw1RlRuZ3F2eVo3MWRoRHdOeFlDRTZhamJvRWxFdDNpUWlFSUs0VmpHZ0g5aXQ0X1k?oc=5",
+      "source_type": "both",
+      "verified": true,
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9salJsY19XTDdnaDdlTElVakFLQUxFRG1hRm1JbXkxdWh1R0VjWk9sUWlIR19SYU5RRjlNTXk0dEJ5YS1VT0tCMllFTGs?oc=5"
     },
     {
       "brand": "可不可",
@@ -171,7 +171,7 @@
       "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE94S1ItZGdpd2UwU3RnVmRiOUFGcXlXZ01ERzRzQ2hleFZrWW5INkYyMUhZLWU2YVk0NFFjQU51V1FuRHVrWlE0QUlIWHVJdlh5cVZGelYxOWNJZUZXUTRBZFQwaUg4S0NvbUJz?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9TZmxaVHlPSmVoMmZVOE83V1lWYlY3SEVubVhXWTUwd01CRVRkWnc5RV9tSDM1YlhtLU84ZzNsLTJXYmpYNmgtNtIBTEFVX3lxTE1KN0RST19tZzlYMW9Ua2VzLTF1eU01ZXFjdVhxc2JPNUpMSW5yLXJXRFlGV2pENEUxZ1VDR2VWQlNYQWlsQU15MlM4RW0?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9lb0I1ck9PajBNVWpjZjJpZTA0NFlNLXhLdHZiNFVtYUdiS1F6WlQtXzF4eGtrNldLNzNHS3d0RklVclJDa0JOT2ZCaVVjUQ?oc=5"
     },
     {
       "brand": "星巴克",
@@ -249,6 +249,17 @@
       "source_type": "both",
       "verified": true,
       "news_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5fOGpNNDFhaGFzcTByOEU3dk9MUjY0YlMxeE5HdlcwQVVWN3ZfRlU2UE1YZ2ZTN1J6ajBCN3daQ3pVb29HOVBzUmExYnQxZw?oc=5"
+    },
+    {
+      "brand": "星巴克",
+      "title": "星巴克買一送一「限時1天」！太妃核果那堤、棉花糖燕麥摩卡、香烤蘋果那…",
+      "type": "買一送一",
+      "end_date": "12-7",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUzdwcmJzVWxnNDNLSGx1VFNOOVFiLXZBckxWM3NEZWNfQlpYaFhyUkJkMHcyVTU2NWgwNENwU0c0NnhYR0Z0dEdwUFprQVBpYzJRNFZkdnZwRERVZFF0QTdUb0Z2RDI0a2hBYjdWbFVBZ0lNVnZNaXRJaTlIQnA5OQ?oc=5",
+      "source_type": "both",
+      "verified": true,
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5ucld6c21oVjNXT3IzYUZGYXRlWlVBeVNGNHEydDJDbS00TXFPa0x6NFpjSDl3c2thVTFYY2o1WWpabWJERUJPU2pOUFg?oc=5"
     },
     {
       "brand": "漢堡王",
@@ -587,6 +598,16 @@
     },
     {
       "brand": "必勝客",
+      "title": "APP專屬-雙12限定！醬燒鮮蛤/炙燒豬肉/熱帶鳳梨 $199",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9sNHctZDJfcmZiWWhzSXJtaU45ZTZ5bmNrYmtoOGVZQnp1aUlnZGQ5MU1fVjFRMHlSZndSd05aa3Ayczl1b1VNalphYVNPdnhzZUtyb0tKaVlTdUFlc0xzNHdtQlVfUFdQ?oc=5",
+      "source_type": "official",
+      "verified": false
+    },
+    {
+      "brand": "必勝客",
       "title": "指定口味個人比薩買二送一 特惠$219",
       "type": "常態/會員優惠",
       "end_date": "近期",
@@ -622,16 +643,6 @@
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1NS0EwVWVwNmZ4NDFxeHBsem41TzJZalphVnZOMVAzUzBVZ3VzUms5eWdPQ1NxVTdQQktKaVBhNTB1WWh3ZTJFeXNEUTd0UV9DNHIxdnJOLXlXZ3hiTlNxeno1OWlqX29t?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "必勝客",
-      "title": "94116-APP專屬-雙12限定！醬燒鮮蛤/炙燒豬肉/熱帶鳳梨 $…",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE90YUVzZWRPMmxNRVhXNHBnaEdLVGZxY1hZbE53ak85bWJwSnBPLVJTaXhOZU5WYjg2cEtnTHp4azVXNURCOFB5Y1dPa3hkdFlsLXpaUGRyUnpHby1QMHlwYzltbk1vZnhIekN4Rmlkbm9zZFd0bmxtMg?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -897,21 +908,21 @@
     },
     {
       "brand": "全家",
-      "title": "熊熊 抽取式衛生紙推薦",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNYVlwN0tfWlBiWWkzeHhtcXFCdHplVmRjcjFjVTdVYkF5ZXlOZlJwU0N0LWVUNjliQ1B6ZFZPNlNTMVRXblI4bXVHZ1VpYVQ0amFfTi1iVWJJZXNXUjN3aUhzODlYTGtWbnJoM3dYYmlFRkpuRExUTGgwZ0t0aWZXSWRHaVo2MXZid0NteEdLWFdaaXNqWUJGM011WDVEby00cFpCTnh5akwyYkJlMTBtT0tlQUdYc3JnUkg0T0VsYXRnXzhSWDJGX3hTdmdhSk54MXJZ?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "全家",
       "title": "餃皮Q彈 鮮甜多汁推薦",
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOEtFWEg3YTZUUFpVRUFjNGx4SDU3U1ZiQ3ktUTZaOEo4UVdveUM3VFFrYW12NUZkUGpSM3FSVlpScU5BUWlEdXRSSlFtUkRMeWpIRTdXenFqbFpFQ1dRdzJOdG14dmhYbVQ1X0xYWWZoV3dHcGJOdTN1cS1HWDdqc2Q1OWpzODhjMFA5QmdJTENpSFNVVXY1QXc4RDJCdWxyQThxT2RTbVlaS1hzTFQ2aEdTaVQ0cG1lZUVRY1ZvWXZBR2kxR1o5Sw?oc=5",
+      "source_type": "official",
+      "verified": false
+    },
+    {
+      "brand": "全家",
+      "title": "A300 行動電源推薦",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZGZvMk1CTmJ4Q294NFRfbXlIdFZWeUVWcnpyNTA0anB6UFhaNUxzQjVKTV9RZU45Uy1INWp2RXZyVXB0YXFlbWxxOTJ3OVpzV183c1dmaTQ4MWVFdU5qcnAxRnhNYnZNVGxwVGd1aWxGRkZQT2VuZFFnSFFFSlEtaDNfOTJfX0FtNWdOdFowcVBxWnVGNlBWLTdYV21zb29nYjRpSjJyc0g?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -1332,16 +1343,6 @@
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9KUFpOdzJ6UTRQNVlYbmZMYXlfYTNPZTBKMktsNDViZUtWX19NZHJOeDU1QzVuUm1uMjRKRGZDN2hySndvTkFXMVRhUTg2eGRR0gFWQVVfeXFMUEtDaUROdDBoa3lobDMzWlRaSU5BT1dvQjNHY2Q1SlJMQVdYOGZRRGtyUDRtOVE1S3pMcXhhVnRJMHRZdGNIZncwNGFVc3E3eDNaQzQtZVE?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "星巴克",
-      "title": "星巴克買一送一「限時1天」！太妃核果那堤、棉花糖燕麥摩卡、香烤蘋果那…",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUzdwcmJzVWxnNDNLSGx1VFNOOVFiLXZBckxWM3NEZWNfQlpYaFhyUkJkMHcyVTU2NWgwNENwU0c0NnhYR0Z0dEdwUFprQVBpYzJRNFZkdnZwRERVZFF0QTdUb0Z2RDI0a2hBYjdWbFVBZ0lNVnZNaXRJaTlIQnA5OQ?oc=5",
       "source_type": "news",
       "verified": false
     },

@@ -9,9 +9,14 @@ from datetime import datetime, timezone, timedelta
 
 # 台灣時區
 TW_TZ = timezone(timedelta(hours=8))
-TODAY_STR = datetime.now(TW_TZ).strftime("%Y-%m-%d")
+NOW_TW = datetime.now(TW_TZ)
+TODAY_DATE = NOW_TW.date()
+TODAY_STR = TODAY_DATE.strftime("%Y-%m-%d")
 
-# 1A. 一般新聞 RSS 搜尋來源（補齊 IG/FB/LINE 推播與懶人包優惠）
+# 防空白保護門檻：若抓到的筆數低於此值且舊檔有資料，則不覆蓋 deals.json
+MIN_DEALS_THRESHOLD = 5
+
+# 1A. 一般新聞 RSS 搜尋來源
 NEWS_RSS_URLS = [
     "https://news.google.com/rss/search?q=%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80+%E9%A3%B2%E6%96%99+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
     "https://news.google.com/rss/search?q=%E6%89%8B%E6%90%96%E9%A3%B2+%E5%84%AA%E6%83%A0+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
@@ -78,6 +83,13 @@ def is_noise_title(title: str) -> bool:
     return any(n in clean for n in NOISE_KEYWORDS)
 
 
+def match_brand_in_title(title: str, brand: str) -> bool:
+    """精準品牌比對：避免短英文關鍵字（如 UG）誤傷 BURGER、SUGAR、HUG"""
+    if brand.upper() == "UG":
+        return bool(re.search(r"(?<![A-Za-z])UG(?![A-Za-z])", title, flags=re.IGNORECASE))
+    return brand.lower() in title.lower()
+
+
 def fetch_rss_list(urls: list[str], source_type: str, limit_per_feed: int = 30) -> list[dict]:
     """抓取多個 Google News RSS 來源並去除重複標題"""
     items = []
@@ -93,6 +105,9 @@ def fetch_rss_list(urls: list[str], source_type: str, limit_per_feed: int = 30) 
                 raw_title = (item.findtext("title") or "").strip()
                 clean_title = raw_title.split(" - ")[0].strip()
                 link = (item.findtext("link") or "").strip()
+                # 安全檢查：僅接受 http/https 連結
+                if not link.startswith(("http://", "https://")):
+                    link = ""
                 desc_html = (item.findtext("description") or "").strip()
                 desc_text = html.unescape(re.sub(r"<[^>]+>", " ", desc_html))
                 if clean_title and clean_title not in seen:
@@ -123,6 +138,8 @@ def fetch_official_rss(official_configs: list[tuple[str, str]], limit_per_brand:
                 raw_title = (item.findtext("title") or "").strip()
                 clean_title = raw_title.split(" - ")[0].strip()
                 link = (item.findtext("link") or "").strip()
+                if not link.startswith(("http://", "https://")):
+                    link = ""
                 desc_html = (item.findtext("description") or "").strip()
                 desc_text = html.unescape(re.sub(r"<[^>]+>", " ", desc_html))
                 key = (brand, clean_title)
@@ -151,15 +168,12 @@ def extract_promo_code(text: str) -> str:
         candidate = m.group(1).upper().strip("-")
         if candidate in IGNORED_CODES:
             continue
-        # 規則 1：純數字至少 5 碼（避免誤抓 1212、2026）
         if candidate.isdigit() and len(candidate) >= 5:
             return candidate
-        # 規則 2：英數混合或含連字號，最準確
         if any(c.isalpha() for c in candidate) and any(c.isdigit() for c in candidate):
             return candidate
         if "-" in candidate and len(candidate) >= 5:
             return candidate
-        # 規則 3：純英文僅在明確出現在「優惠碼：」等關鍵字後方時放行（長度 >= 5）
         if pattern.startswith("(?:") and candidate.isalpha() and len(candidate) >= 5:
             return candidate
     return ""
@@ -177,17 +191,38 @@ def detect_deal_type(text: str) -> str:
 
 
 def extract_end_date(text: str) -> str:
-    """擷取最後一組有效的 MM/DD 日期，排除年份格式（如 2026/12）"""
+    """擷取最後一組有效日期並轉為完整 YYYY-MM-DD（支援跨年判斷）"""
     matches = re.findall(r"(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)", text)
-    valid = [(m, d) for m, d in matches if 1 <= int(m) <= 12 and 1 <= int(d) <= 31]
+    valid = [(int(m), int(d)) for m, d in matches if 1 <= int(m) <= 12 and 1 <= int(d) <= 31]
     if not valid:
         return "近期"
+
     m, d = valid[-1]
-    return f"{int(m)}-{int(d)}"
+    year = NOW_TW.year
+    # 跨年修正：例如 12 月看到「1/5 截止」，自動視為隔年
+    if NOW_TW.month >= 11 and m <= 2:
+        year += 1
+
+    try:
+        dt = datetime(year, m, d, tzinfo=TW_TZ).date()
+        return dt.strftime("%Y-%m-%d")
+    except ValueError:
+        return "近期"
+
+
+def is_expired(end_date_str: str) -> bool:
+    """判斷優惠是否已明確過期"""
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", end_date_str):
+        return False
+    try:
+        end_dt = datetime.strptime(end_date_str, "%Y-%m-%d").date()
+        return end_dt < TODAY_DATE
+    except ValueError:
+        return False
 
 
 def parse_deals_from_items(items: list[dict]) -> list[dict]:
-    """將 RSS 項目解析為結構化優惠清單，支援一則懶人包對應多個品牌"""
+    """將 RSS 項目解析為結構化優惠清單（保留完整標題，不截斷）"""
     deals = []
     seen_keys = set()
 
@@ -201,13 +236,16 @@ def parse_deals_from_items(items: list[dict]) -> list[dict]:
         if source_type == "news" and not any(k in title for k in DEAL_KEYWORDS):
             continue
 
+        end_date = extract_end_date(title)
+        if is_expired(end_date):
+            continue
+
         matched_brands = []
         if item.get("brand_hint"):
             matched_brands.append(item["brand_hint"])
         else:
-            title_lower = title.lower()
             for brand in BRANDS:
-                if brand.lower() in title_lower:
+                if match_brand_in_title(title, brand):
                     canonical = BRAND_ALIAS.get(brand, brand)
                     if canonical not in matched_brands:
                         matched_brands.append(canonical)
@@ -227,9 +265,9 @@ def parse_deals_from_items(items: list[dict]) -> list[dict]:
             seen_keys.add(key)
             deals.append({
                 "brand": brand,
-                "title": title[:34] + ("…" if len(title) > 34 else ""),
+                "title": title,  # 保留完整標題，截斷交給前端 CSS
                 "type": deal_type,
-                "end_date": extract_end_date(title),
+                "end_date": end_date,
                 "code": code,
                 "source_url": item["link"],
                 "source_type": source_type,
@@ -247,7 +285,7 @@ def normalize_for_match(text: str) -> set[str]:
 
 
 def cross_check_and_merge(official_deals: list[dict], news_deals: list[dict]) -> list[dict]:
-    """交叉比對官網與新聞優惠：重疊活動標記雙重驗證並互補欄位，其餘保留互補"""
+    """交叉比對官網與新聞優惠：重疊活動標記雙重驗證並互補欄位"""
     merged = [dict(d) for d in official_deals]
 
     for nd in news_deals:
@@ -280,7 +318,6 @@ def cross_check_and_merge(official_deals: list[dict], news_deals: list[dict]) ->
         else:
             merged.append(nd)
 
-    # 排序優先權：有優惠碼 -> 雙重確認 -> 官網 -> 新聞
     priority = {"both": 0, "official": 1, "news": 2}
     merged.sort(key=lambda d: (0 if d.get("code") else 1, priority.get(d.get("source_type", "news"), 3)))
     return merged
@@ -296,6 +333,11 @@ def main():
     news_deals = parse_deals_from_items(news_items)
     merged_deals = cross_check_and_merge(official_deals, news_deals)
 
+    # 防空白保護：若抓回筆數異常偏少且舊檔存在，保留舊資料不覆蓋
+    if len(merged_deals) < MIN_DEALS_THRESHOLD and os.path.exists("deals.json"):
+        print(f"[保護機制] 本次僅取得 {len(merged_deals)} 筆有效優惠（低於門檻 {MIN_DEALS_THRESHOLD}），保留既有 deals.json 不覆蓋。")
+        return
+
     both_count = sum(1 for d in merged_deals if d.get("source_type") == "both")
     off_count = sum(1 for d in merged_deals if d.get("source_type") == "official")
     news_count = sum(1 for d in merged_deals if d.get("source_type") == "news")
@@ -303,7 +345,7 @@ def main():
     print(f"完成：雙重確認 {both_count} / 僅官網 {off_count} / 僅新聞 {news_count} / 含優惠碼 {code_count}（合計 {len(merged_deals)} 筆）")
 
     output = {
-        "updated_at": datetime.now(TW_TZ).strftime("%Y-%m-%d %H:%M"),
+        "updated_at": NOW_TW.strftime("%Y-%m-%d %H:%M"),
         "mode": "cross-check",
         "stats": {
             "total": len(merged_deals),

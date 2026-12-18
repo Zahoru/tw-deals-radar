@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣美食．手搖飲優惠雷達</title>
+  <meta name="description" content="收錄台灣 100 大連鎖飲食與手搖飲品牌，即時搜尋優惠活動、買一送一、第二杯半價與折扣券。" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff8f1',
+              100: '#feecdc',
+              200: '#fcd9bd',
+              300: '#fdba8c',
+              400: '#ff8a4c',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 自訂捲軸與動畫效果 */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #faf9f7;
+      color: #1f2937;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(234, 88, 12, 0.12), 0 4px 10px -4px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- 頂部提示條：示範資料說明 -->
+  <div class="bg-amber-50 border-b border-amber-200/80 text-amber-800 text-xs sm:text-sm py-2 px-4 text-center">
+    <span class="inline-flex items-center gap-1.5 font-medium">
+      <span>💡</span>
+      <span>部分優惠為示範資料，可點擊「＋ 回報優惠」新增或匯出 <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono text-amber-900">deals.json</code> 部署至 GitHub Pages 更新。</span>
+    </span>
+  </div>
+
+  <!-- 頂部導覽列 (Sticky Header) -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- 品牌 Logo 與標題 -->
+        <div class="flex items-center justify-between">
+          <button onclick="resetAllFilters()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white flex items-center justify-center shadow-md shadow-orange-500/20 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold text-stone-900 tracking-tight leading-tight">
+                台灣美食．手搖飲<span class="text-orange-600">優惠雷達</span>
+              </h1>
+              <p class="text-[11px] sm:text-xs text-stone-500 font-medium">2024–2026 百大人氣連鎖品牌情報站</p>
+            </div>
+          </button>
+
+          <!-- 手機版新增按鈕 -->
+          <button onclick="openReportModal()" class="md:hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-sm transition-colors">
+            <span>＋</span>
+            <span>回報優惠</span>
+          </button>
+        </div>
+
+        <!-- 搜尋框與桌機版操作按鈕 -->
+        <div class="flex items-center gap-2.5 flex-1 md:max-w-xl justify-end">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="搜尋品牌、品項或優惠 (如：買一送一、星巴克、50嵐)..."
+              class="w-full pl-10 pr-9 py-2.5 bg-stone-100/80 hover:bg-stone-100 focus:bg-white border border-stone-200 focus:border-orange-400 rounded-xl text-sm text-stone-800 placeholder-stone-400 outline-none focus:ring-2 focus:ring-orange-100 transition-all"
+            />
+            <button
+              id="clearSearchBtn"
+              onclick="clearSearch()"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-1 rounded-full"
+              aria-label="清除搜尋"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <button
+            onclick="openReportModal()"
+            class="hidden md:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-sm font-bold shadow-md shadow-orange-500/20 hover:shadow-orange-500/30 transition-all whitespace-nowrap"
+          >
+            <span>＋</span>
+            <span>回報優惠</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 分類切換頁籤 -->
+      <div class="flex items-center justify-between gap-3 mt-3 pt-2.5 border-t border-stone-100 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-1.5 sm:gap-2" role="tablist">
+          <button
+            data-category="all"
+            onclick="setCategory('all')"
+            class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
+          >
+            全部 <span class="opacity-80 font-medium ml-0.5">100</span>
+          </button>
+          <button
+            data-category="food"
+            onclick="setCategory('food')"
+            class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
+          >
+            🍔 連鎖飲食 <span class="opacity-80 font-medium ml-0.5">50</span>
+          </button>
+          <button
+            data-category="drink"
+            onclick="setCategory('drink')"
+            class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
+          >
+            🧋 連鎖手搖飲 <span class="opacity-80 font-medium ml-0.5">50</span>
+          </button>
+          <button
+            data-category="favorite"
+            onclick="setCategory('favorite')"
+            class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
+          >
+            ❤️ 我的收藏 <span id="favCountBadge" class="opacity-80 font-medium ml-0.5">0</span>
+          </button>
+        </div>
+
+        <button
+          onclick="exportDealsJson()"
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-orange-600 px-2.5 py-1.5 rounded-lg hover:bg-orange-50 transition-colors whitespace-nowrap"
+          title="下載目前的優惠資料為 deals.json"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+          </svg>
+          匯出 deals.json
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+
+    <!-- 優惠篩選與排序列 -->
+    <section class="bg-white rounded-2xl border border-stone-200/80 p-3.5 sm:p-4 mb-6 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+        <!-- 優惠標籤篩選 -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
+          <span class="text-xs font-semibold text-stone-400 mr-1 whitespace-nowrap">優惠類型：</span>
+          <button data-tag="all" onclick="setTag('all')" class="tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">全部</button>
+          <button data-tag="買一送一" onclick="setTag('買一送一')" class="tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">買一送一</button>
+          <button data-tag="第二杯/份半價" onclick="setTag('第二杯/份半價')" class="tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">第二杯/份半價</button>
+          <button data-tag="折扣券" onclick="setTag('折扣券')" class="tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">折扣券</button>
+          <button data-tag="常態/會員優惠" onclick="setTag('常態/會員優惠')" class="tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">常態/會員優惠</button>
+        </div>
+
+        <!-- 排序與勾選開關 -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-stone-100">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input
+              id="onlyActiveCheckbox"
+              type="checkbox"
+              onchange="toggleOnlyActive()"
+              class="w-4 h-4 rounded border-stone-300 text-orange-500 focus:ring-orange-400 accent-orange-500 cursor-pointer"
+            />
+            <span class="text-xs sm:text-sm font-medium text-stone-700">只顯示有優惠活動</span>
+          </label>
+
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-stone-400">排序：</span>
+            <select
+              id="sortSelect"
+              onchange="setSort(this.value)"
+              class="text-xs sm:text-sm font-semibold text-stone-700 bg-stone-50 border border-stone-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-orange-400 cursor-pointer"
+            >
+              <option value="rank">人氣排名</option>
+              <option value="expiring">即將到期</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結果統計列 -->
+    <div class="flex items-center justify-between mb-4 px-1">
+      <p class="text-xs sm:text-sm text-stone-500">
+        共顯示 <span id="resultCount" class="font-bold text-stone-900">100</span> 個品牌
+        <span id="activeDealCountWrap" class="ml-1.5 text-orange-600 font-medium"></span>
+      </p>
+      <button
+        id="resetBtn"
+        onclick="resetAllFilters()"
+        class="hidden text-xs font-semibold text-orange-600 hover:text-orange-700 hover:underline"
+      >
+        重設篩選條件
+      </button>
+    </div>
+
+    <!-- 品牌卡片網格 -->
+    <section id="brandGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+      <!-- 由 JavaScript 動態渲染 -->
+    </section>
+
+    <!-- 查無結果提示 -->
+    <div id="emptyState" class="hidden py-16 text-center bg-white rounded-2xl border border-dashed border-stone-300 mt-4">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-base font-bold text-stone-800 mb-1">找不到符合條件的品牌或優惠</h3>
+      <p class="text-sm text-stone-500 mb-4">試試看調整搜尋關鍵字，或是切換分類與優惠標籤。</p>
+      <button onclick="resetAllFilters()" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold transition-colors">
+        顯示全部品牌
+      </button>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="mt-12 bg-white border-t border-stone-200/80 py-6 px-4 text-center">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <p>
+        <strong class="text-stone-700">台灣美食．手搖飲優惠雷達</strong> — 2024–2026 百大人氣連鎖品牌清單（僅供參考，實際優惠請以各品牌官方公告為準）
+      </p>
+      <div class="flex items-center gap-4">
+        <button onclick="exportDealsJson()" class="hover:text-orange-600 font-medium transition-colors">匯出 deals.json</button>
+        <button onclick="clearCustomDeals()" class="hover:text-red-600 font-medium transition-colors">清除本機自訂優惠</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 品牌詳情與優惠條款 Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm" onclick="handleBackdropClick(event, 'detailModal')">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-fade-in max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="p-5 pb-4 border-b border-stone-100 flex items-start justify-between gap-3 bg-gradient-to-br from-orange-50/80 to-amber-50/40">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="modalRankBadge" class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-orange-500 text-white"></span>
+            <span id="modalCategoryBadge" class="px-2 py-0.5 rounded-md text-xs font-semibold bg-white border border-stone-200 text-stone-600"></span>
+          </div>
+          <h2 id="modalBrandName" class="text-xl sm:text-2xl font-extrabold text-stone-900"></h2>
+          <p id="modalBrandDesc" class="text-xs sm:text-sm text-stone-600 mt-1 leading-relaxed"></p>
+        </div>
+        <button onclick="closeModal('detailModal')" class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-white/80 transition-colors" aria-label="關閉">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
+            <span>🎟️</span>
+            <span>目前收錄優惠活動</span>
+          </h3>
+          <button
+            onclick="openReportForCurrentBrand()"
+            class="text-xs font-bold text-orange-600 hover:text-orange-700 bg-orange-50 hover:bg-orange-100 px-2.5 py-1 rounded-lg transition-colors"
+          >
+            ＋ 新增此品牌優惠
+          </button>
+        </div>
+
+        <div id="modalDealsList" class="space-y-3">
+          <!-- 動態填入優惠清單 -->
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-stone-100 bg-stone-50 flex items-center justify-between gap-2">
+        <button id="modalFavBtn" onclick="toggleFavoriteFromModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs sm:text-sm font-bold text-stone-700 transition-colors">
+          <!-- 動態文字 -->
+        </button>
+        <a id="modalSearchLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-bold transition-colors">
+          <span>Google 搜最新優惠</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 「＋ 回報優惠」Modal -->
+  <div id="reportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm" onclick="handleBackdropClick(event, 'reportModal')">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in max-h-[90vh] flex flex-col">
+      <div class="p-5 pb-3.5 border-b border-stone-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-stone-900">回報新優惠活動</h2>
+          <p class="text-xs text-stone-500 mt-0.5">新增後將儲存在瀏覽器本機，並可匯出 JSON 更新站點</p>
+        </div>
+        <button onclick="closeModal('reportModal')" class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors" aria-label="關閉">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="reportForm" onsubmit="submitReportForm(event)" class="p-5 space-y-3.5 overflow-y-auto flex-1">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">選擇品牌 <span class="text-red-500">*</span></label>
+          <select id="reportBrandId" required class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:bg-white">
+            <!-- 動態填入 100 個品牌 -->
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">優惠標籤 <span class="text-red-500">*</span></label>
+          <select id="reportTag" required class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:bg-white">
+            <option value="買一送一">買一送一</option>
+            <option value="第二杯/份半價">第二杯/份半價</option>
+            <option value="折扣券">折扣券</option>
+            <option value="常態/會員優惠">常態/會員優惠</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">活動標題 <span class="text-red-500">*</span></label>
+          <input id="reportTitle" type="text" required placeholder="例如：好友分享日 飲品買一送一" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:bg-white" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">結束日期</label>
+            <input id="reportEndDate" type="date" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">優惠代碼 (選填)</label>
+            <input id="reportCode" type="text" placeholder="如：BUY1GET1" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm font-mono outline-none focus:border-orange-400 focus:bg-white" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">活動條件與說明 <span class="text-red-500">*</span></label>
+          <textarea id="reportConditions" rows="3" required placeholder="例如：每日 11:00-20:00，兩杯冰熱與口味需一致，不適用於外送平台。" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:bg-white resize-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeModal('reportModal')" class="px-4 py-2 rounded-xl border border-stone-200 text-sm font-bold text-stone-600 hover:bg-stone-50 transition-colors">
+            取消
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm transition-colors">
+            儲存優惠
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast 通知訊息 -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-medium shadow-xl transition-all">
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 完整 100 大品牌資料庫（50 連鎖飲食 + 50 連鎖手搖飲）
+    // =========================================================================
+    const BRANDS = [
+      // 一、連鎖飲食品牌 (50名)
+      { id: 'f1', rank: 1, category: 'food', name: "麥當勞 (McDonald's)", desc: '速食界絕對龍頭，早餐、薯條與期間限定品項長年霸榜。' },
+      { id: 'f2', rank: 2, category: 'food', name: '八方雲集', desc: '台灣人日常鍋貼、水餃首選，門市密度極高。' },
+      { id: 'f3', rank: 3, category: 'food', name: '肯德基 (KFC)', desc: '炸雞與「被炸雞耽誤的蛋撻店」，聚餐必備。' },
+      { id: 'f4', rank: 4, category: 'food', name: '王品牛排 / 王品集團', desc: '聚餐、慶生與節日送禮的指標性餐飲集團。' },
+      { id: 'f5', rank: 5, category: 'food', name: '鼎泰豐', desc: '台灣之光，小籠包、排骨蛋炒飯與服務品質享譽國內外。' },
+      { id: 'f6', rank: 6, category: 'food', name: '摩斯漢堡 (MOS Burger)', desc: '米漢堡、紅茶與相對清爽的速食選擇。' },
+      { id: 'f7', rank: 7, category: 'food', name: '爭鮮迴轉壽司', desc: '平價迴轉壽司代表，外帶壽司也非常普及。' },
+      { id: 'f8', rank: 8, category: 'food', name: '路易莎咖啡 (Louisa Coffee)', desc: '展店數極多的連鎖咖啡廳，輕食與讀書辦公聖地。' },
+      { id: 'f9', rank: 9, category: 'food', name: '星巴克 (Starbucks)', desc: '買一送一活動、節日星冰樂與品牌價值無可取代。' },
+      { id: 'f10', rank: 10, category: 'food', name: '三商巧福', desc: '國民平價牛肉麵代表，許多人從小吃到大的回憶。' },
+      { id: 'f11', rank: 11, category: 'food', name: '壽司郎 (Sushiro)', desc: '日本來台超人氣迴轉壽司，排隊與預約常客。' },
+      { id: 'f12', rank: 12, category: 'food', name: '藏壽司 (Kura Sushi)', desc: '主打「吃壽司抽扭蛋」，深受親子與年輕族群喜愛。' },
+      { id: 'f13', rank: 13, category: 'food', name: '必勝客 (Pizza Hut)', desc: '經常推出話題性獵奇口味披薩，聚會派對常客。' },
+      { id: 'f14', rank: 14, category: 'food', name: '築間幸福鍋物', desc: '營業至深夜、自助吧豐富的個人火鍋霸主。' },
+      { id: 'f15', rank: 15, category: 'food', name: '石二鍋', desc: '王品旗下平價火鍋，高 CP 值與檸檬冬瓜冰沙是經典。' },
+      { id: 'f16', rank: 16, category: 'food', name: '一蘭拉麵', desc: '24小時營業、個人座位設計，排隊熱度始終不減。' },
+      { id: 'f17', rank: 17, category: 'food', name: '漢堡王 (Burger King)', desc: '火烤牛肉堡與超值優惠券在社群上極具人氣。' },
+      { id: 'f18', rank: 18, category: 'food', name: '拿坡里披薩．炸雞', desc: '「被披薩耽誤的炸雞店」，大桶炸雞非常受歡迎。' },
+      { id: 'f19', rank: 19, category: 'food', name: '鬍鬚張', desc: '台灣精緻魯肉飯代表，品質穩定、分店遍布。' },
+      { id: 'f20', rank: 20, category: 'food', name: '屋馬燒肉', desc: '台中起家的燒肉傳奇，長年佔據台灣人心中燒肉訂位難度榜首。' },
+      { id: 'f21', rank: 21, category: 'food', name: '美而美 / 早安美芝城', desc: '台灣傳統連鎖早餐文化的代表。' },
+      { id: 'f22', rank: 22, category: 'food', name: 'Q Burger', desc: '數位化點餐與多樣化異國風味早餐，深受年輕人喜愛。' },
+      { id: 'f23', rank: 23, category: 'food', name: '弘爺漢堡', desc: '價格親民、選擇多樣的連鎖早餐店。' },
+      { id: 'f24', rank: 24, category: 'food', name: '麥味登 (MWD)', desc: '轉型為溫馨精緻早午餐路線非常成功。' },
+      { id: 'f25', rank: 25, category: 'food', name: '拉亞漢堡 (Laya Burger)', desc: '芝加哥堡與 APP 預訂體驗佳。' },
+      { id: 'f26', rank: 26, category: 'food', name: 'Subway', desc: '健身族群與偏好清爽飲食者的潛艇堡首選。' },
+      { id: 'f27', rank: 27, category: 'food', name: '梁社漢排骨', desc: '近年快速展店的連鎖精緻便當品牌。' },
+      { id: 'f28', rank: 28, category: 'food', name: '四海遊龍', desc: '與八方雲集並列的鍋貼水餃老字號。' },
+      { id: 'f29', rank: 29, category: 'food', name: '大戶屋 (Ootoya)', desc: '主打健康定食的日式連鎖餐廳。' },
+      { id: 'f30', rank: 30, category: 'food', name: '瓦城泰國料理', desc: '家庭聚餐、尾牙與多人聚會的泰式料理首選。' },
+      { id: 'f31', rank: 31, category: 'food', name: '海底撈', desc: '以肉麻式服務、變臉表演與美甲/兒童遊戲區著稱。' },
+      { id: 'f32', rank: 32, category: 'food', name: '輕井澤鍋物', desc: '氣派裝潢與親民價格的台中起家火鍋名店。' },
+      { id: 'f33', rank: 33, category: 'food', name: '肉多多火鍋', desc: '主打大份量肉盤與豐富蔬食自助吧。' },
+      { id: 'f34', rank: 34, category: 'food', name: '錢都日式涮涮鍋', desc: '雙北與中北部知名的平價連鎖小火鍋。' },
+      { id: 'f35', rank: 35, category: 'food', name: '丸亀製麵', desc: '百貨美食街常客，現做烏龍麵與自助炸物CP值高。' },
+      { id: 'f36', rank: 36, category: 'food', name: 'Sukiya (すき家)', desc: '24小時平價牛丼，上班族與學生的省錢救星。' },
+      { id: 'f37', rank: 37, category: 'food', name: '吉野家 (Yoshinoya)', desc: '日式牛丼老字號，台灣分店眾多。' },
+      { id: 'f38', rank: 38, category: 'food', name: '松屋 (Matsuya)', desc: '近年積極展店的平價日本牛丼品牌。' },
+      { id: 'f39', rank: 39, category: 'food', name: '金色三麥', desc: '精釀啤酒與大份量拼盤，聚會慶生的氣氛首選。' },
+      { id: 'f40', rank: 40, category: 'food', name: '薩莉亞 (Saizeriya)', desc: '超平價義大利料理，學生族群聚餐最愛。' },
+      { id: 'f41', rank: 41, category: 'food', name: 'cama café', desc: '主打現烘咖啡豆，外帶咖啡品質深受上班族青睞。' },
+      { id: 'f42', rank: 42, category: 'food', name: '85度C', desc: '結合咖啡、平價切片蛋糕與麵包烘焙的複合式連鎖。' },
+      { id: 'f43', rank: 43, category: 'food', name: 'Mister Donut', desc: '波堤甜甜圈與各式 IP 聯名款人氣極高。' },
+      { id: 'f44', rank: 44, category: 'food', name: '頂呱呱 (TKK)', desc: '台灣本土速食老字號，呱呱包與地瓜薯條是招牌。' },
+      { id: 'f45', rank: 45, category: 'food', name: '丹丹漢堡', desc: '南台灣獨有的「速食界南霸天」，中西合併高 CP 值。' },
+      { id: 'f46', rank: 46, category: 'food', name: '起家雞 (Cheogajip)', desc: '韓式炸雞連鎖代表，洋釀口味備受推崇。' },
+      { id: 'f47', rank: 47, category: 'food', name: '茶六燒肉堂', desc: '輕井澤集團旗下燒肉，與屋馬並列人氣燒肉雙雄。' },
+      { id: 'f48', rank: 48, category: 'food', name: '聚日式鍋物', desc: '王品集團旗下火鍋，近年改版自助吧後評價回溫。' },
+      { id: 'f49', rank: 49, category: 'food', name: '西堤牛排 (TASTy)', desc: '經典平價排餐，適合家庭聚餐與謝師宴。' },
+      { id: 'f50', rank: 50, category: 'food', name: '六扇門時尚湯鍋', desc: '百元平價小火鍋新霸主，以免費冰淇淋、爆米花與飲料吧聞名。' },
+
+      // 二、連鎖手搖飲品牌 (50名)
+      { id: 'd1', rank: 1, category: 'drink', name: '50嵐', desc: '台灣手搖飲不敗傳奇，「1號（四季春珍波椰）」與波霸奶茶長年稱霸。' },
+      { id: 'd2', rank: 2, category: 'drink', name: '麻古茶坊 (MACU)', desc: '楊枝甘露、芝芝系列與果粒茶的代表，用料紮實。' },
+      { id: 'd3', rank: 3, category: 'drink', name: '得正 (De Zheng)', desc: '近年竄紅最快的烏龍茶專賣店，焙烏龍與輕烏龍系列極具人氣。' },
+      { id: 'd4', rank: 4, category: 'drink', name: '一沐日', desc: '以「草仔粿奶茶」、「粉粿桂花檸檬」等創意台灣配料爆紅。' },
+      { id: 'd5', rank: 5, category: 'drink', name: '迷客夏 (Milksha)', desc: '鮮奶類飲品霸主，大甲芋頭鮮奶與珍珠紅茶拿鐵深受喜愛。' },
+      { id: 'd6', rank: 6, category: 'drink', name: '龜記茗品 (Guiji)', desc: '紅柚翡翠與蘋果紅萱是必點招牌，果茶類口碑極佳。' },
+      { id: 'd7', rank: 7, category: 'drink', name: '可不可熟成紅茶 (KEBUKE)', desc: '復古英倫文青風格，熟成紅茶、胭脂多多長銷不衰。' },
+      { id: 'd8', rank: 8, category: 'drink', name: '清心福全', desc: '台灣門市數量最多的老牌手搖飲，優多綠茶與隱藏版喝法是經典。' },
+      { id: 'd9', rank: 9, category: 'drink', name: '八曜和茶', desc: '主打無咖啡因和風穀麥茶，柚香覺醒307與83蜂巢奶茶擁有一批死忠粉。' },
+      { id: 'd10', rank: 10, category: 'drink', name: '大苑子 (DaYungs)', desc: '強調當季台灣鮮果，愛文芒果冰沙與草莓季飲品極具話題。' },
+      { id: 'd11', rank: 11, category: 'drink', name: '茶湯會', desc: '春水堂旗下外帶品牌，觀音拿鐵與鐵觀音系列茶味濃厚。' },
+      { id: 'd12', rank: 12, category: 'drink', name: '鶴茶樓 (Hechaloo)', desc: '復古港風茶飲，芝麻糊凍、鶴頂紅茶與水果茶表現亮眼。' },
+      { id: 'd13', rank: 13, category: 'drink', name: '五桐號 (WooTEA)', desc: '以杏仁凍、綠茶凍等豐富口感與頻繁 IP 聯名打開知名度。' },
+      { id: 'd14', rank: 14, category: 'drink', name: 'CoCo都可', desc: '國際化程度極高的老字號，百香雙響炮與莓果派對是經典。' },
+      { id: 'd15', rank: 15, category: 'drink', name: '珍煮丹', desc: '黑糖珍珠鮮奶的先驅品牌，黑糖控必喝。' },
+      { id: 'd16', rank: 16, category: 'drink', name: '萬波島嶼紅茶', desc: '眷村懷舊風格，紅豆粉粿鮮奶與楊枝甘露極具辨識度。' },
+      { id: 'd17', rank: 17, category: 'drink', name: 'UG 樂己 (UG TEA)', desc: '近年快速展店的新興茶飲品牌，主打 AI 智慧製茶與三窨十五茉。' },
+      { id: 'd18', rank: 18, category: 'drink', name: '茶の魔手 (茶之魔手)', desc: '南台灣手搖飲霸主，山楂烏龍與青梅青茶擁有極高忠誠度。' },
+      { id: 'd19', rank: 19, category: 'drink', name: '再睡5分鐘', desc: '由百萬 YouTuber 滴妹創立，棉被厚奶蓋與日安紅歐蕾人氣居高不下。' },
+      { id: 'd20', rank: 20, category: 'drink', name: '約翰紅茶公司', desc: '煮濃那堤與生乳紅茶在台北及台中擁有極高排隊熱度。' },
+      { id: 'd21', rank: 21, category: 'drink', name: 'SOMA 特調飲品', desc: '精緻法式特調奶茶，茶歐蕾堪稱奶茶界精品。' },
+      { id: 'd22', rank: 22, category: 'drink', name: '先喝道 (Tao Tea)', desc: '古典玫瑰園旗下品牌，玫瑰拿鐵與英式水果茶平價好喝。' },
+      { id: 'd23', rank: 23, category: 'drink', name: '吃茶三千', desc: '台中起家的國際級茶飲精品，現萃茶與高顏值門市深受喜愛。' },
+      { id: 'd24', rank: 24, category: 'drink', name: '老賴茶棧', desc: '台中第二市場發跡的老字號，豆漿紅茶與冬瓜檸檬是經典。' },
+      { id: 'd25', rank: 25, category: 'drink', name: '鮮茶道 (Presotea)', desc: '首創高壓萃茶機，水果茶與阿里山冰茶表現穩定。' },
+      { id: 'd26', rank: 26, category: 'drink', name: '烏弄 (UNOCHA)', desc: '強調台灣在地原生茶，冬片仔與杏仁凍系列非常受歡迎。' },
+      { id: 'd27', rank: 27, category: 'drink', name: '天仁茗茶 / 喫茶趣ToGo', desc: '茶葉老字號，913茶王系列茶香醇厚且品質穩定。' },
+      { id: 'd28', rank: 28, category: 'drink', name: '康青龍', desc: '格雷冰茶與各式水果茶搭配，經常與超商或外送平台合作優惠。' },
+      { id: 'd29', rank: 29, category: 'drink', name: '功夫茶 (KUNG FU TEA)', desc: '強調手作功夫，38奶霸與蜂蜜檸檬蘆薈評價不錯。' },
+      { id: 'd30', rank: 30, category: 'drink', name: '大茗本位製茶堂', desc: '酪梨奶蓋紅玉與烤糖蕎麥凍奶青在網路上討論度極高。' },
+      { id: 'd31', rank: 31, category: 'drink', name: '春陽茶事', desc: '檸檬蜜烏龍、桂花蜜烏龍與復古台式風格深受年輕人歡迎。' },
+      { id: 'd32', rank: 32, category: 'drink', name: '清原芋圓', desc: '結合手搖飲與台式芋圓甜品，芋頭控的心頭好。' },
+      { id: 'd33', rank: 33, category: 'drink', name: 'Mr. Wish 鮮果茶玩家', desc: '主打新鮮水果茶，水果茶與芒果厚奶人氣高。' },
+      { id: 'd34', rank: 34, category: 'drink', name: 'COMEBUY', desc: '現場現泡茶湯的代表，海神、玩火與蘋果冰茶各有擁護者。' },
+      { id: 'd35', rank: 35, category: 'drink', name: '季緣 (CHIYUAN)', desc: '主打台灣高山精品茶，純茶類口感細緻。' },
+      { id: 'd36', rank: 36, category: 'drink', name: '小佐お茶作', desc: '主打日式茶飲與精緻特調，視覺與風味俱佳。' },
+      { id: 'd37', rank: 37, category: 'drink', name: '日出茶太 (Chatime)', desc: '台灣珍珠奶茶外銷全球的指標品牌之一。' },
+      { id: 'd38', rank: 38, category: 'drink', name: '翰林茶館', desc: '號稱珍珠奶茶發源地之一，熊貓珍奶與國宴珍奶極具代表性。' },
+      { id: 'd39', rank: 39, category: 'drink', name: '春水堂', desc: '經典人文茶館，內用珍珠奶茶與功夫麵的地位無可撼動。' },
+      { id: 'd40', rank: 40, category: 'drink', name: '木昂手作 / 圓石禪飲', desc: '南台灣及中南部知名的特色手搖品牌（圓石的復刻紅茶極具代表性）。' },
+      { id: 'd41', rank: 41, category: 'drink', name: '綠豆蒜啥咪 / 雙十八木', desc: '主打黑糖波霸、泰式奶茶與平價高質感茶飲的代表。' },
+      { id: 'd42', rank: 42, category: 'drink', name: '發發 (The Far Far Farm)', desc: '主打優格手搖飲與可愛「奇異鳥」IP 形象。' },
+      { id: 'd43', rank: 43, category: 'drink', name: '甲文青', desc: '以台中逢甲發跡，雷蒙先生（半熟檸檬青）系列非常爽口。' },
+      { id: 'd44', rank: 44, category: 'drink', name: '有飲 (Youin)', desc: '由知名 YouTuber 團隊創立，優格飲與古早味碰糖飲品話題度高。' },
+      { id: 'd45', rank: 45, category: 'drink', name: '水巷茶弄', desc: '主打天然食材，寒天愛玉小紫蘇與膠原蛋白飲品長銷多年。' },
+      { id: 'd46', rank: 46, category: 'drink', name: '紅太陽 (Red Sun)', desc: '台南發跡的老牌飲料店，太陽特調與海尼根綠茶是特色。' },
+      { id: 'd47', rank: 47, category: 'drink', name: '布萊恩紅茶', desc: '台南國華街發跡，主打各國精選莊園紅茶。' },
+      { id: 'd48', rank: 48, category: 'drink', name: '樺達奶茶', desc: '高雄鹽埕起家的老字號，以普洱與紅茶調配、固定甜度冰塊聞名。' },
+      { id: 'd49', rank: 49, category: 'drink', name: '阿甘綠茶', desc: '早期中南部極具代表性的平價茶飲連鎖，現仍擁有一批老顧客。' },
+      { id: 'd50', rank: 50, category: 'drink', name: '薆茶 / 叮哥茶飲', desc: '花東地區霸主「叮哥茶飲」（洛神花茶、柳橙綠茶）東部旅遊必喝經典。' },
+    ];
+
+    // =========================================================================
+    // 2. 預設示範性優惠活動資料（清楚標示為示範資料）
+    // =========================================================================
+    const DEFAULT_DEALS = [
+      {
+        id: 'deal-f1-1',
+        brandId: 'f1',
+        tag: '買一送一',
+        title: 'APP 歡樂送／得來速 單點大薯買一送一',
+        endDate: '2026-12-25',
+        code: 'APP-FRIES',
+        conditions: '示範資料：需透過麥當勞 APP 領取優惠券，每筆交易限用一次，不適用於部分特殊門市。',
+        isDemo: true
+      },
+      {
+        id: 'deal-f9-1',
+        brandId: 'f9',
+        tag: '買一送一',
+        title: '好友分享日 大杯以上飲品買一送一',
+        endDate: '2026-12-22',
+        code: 'STARBUCKS-11',
+        conditions: '示範資料：活動期間 11:00–20:00 至門市購買兩杯大杯(含)以上容量/冰熱/口味皆一致的飲料，其中一杯由星巴克招待。',
+        isDemo: true
+      },
+      {
+        id: 'deal-f3-1',
+        brandId: 'f3',
+        tag: '折扣券',
+        title: '脆雞蛋撻個人餐 現省 $45 優惠代碼',
+        endDate: '2026-12-31',
+        code: '40599',
+        conditions: '示範資料：包含咔啦脆雞×2、原味蛋撻×1、無糖綠茶(小)×1，臨櫃或預訂快取輸入代碼適用。',
+        isDemo: true
+      },
+      {
+        id: 'deal-f13-1',
+        brandId: 'f13',
+        tag: '折扣券',
+        title: '外帶大比薩 $199 平日限定快閃',
+        endDate: '2026-12-28',
+        code: 'PIZZA199',
+        conditions: '示範資料：限週一至週五外帶指定口味大比薩，不可與其他優惠併用。',
+        isDemo: true
+      },
+      {
+        id: 'deal-f17-1',
+        brandId: 'f17',
+        tag: '買一送一',
+        title: '年末激省優惠券：小華堡、雞塊買一送一',
+        endDate: '2026-12-31',
+        code: 'BK2026',
+        conditions: '示範資料：於自助點餐機或官網結帳輸入優惠代碼即可享有買一送一與雙人激省餐折扣。',
+        isDemo: true
+      },
+      {
+        id: 'deal-f8-1',
+        brandId: 'f8',
+        tag: '常態/會員優惠',
+        title: '黑卡會員 早上11點前咖啡第二杯半價',
+        endDate: '2026-12-31',
+        code: '',
+        conditions: '示範資料：出示路易莎黑卡享指定莊園系列咖啡第二杯半價，寄杯與外送不適用。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d1-1',
+        brandId: 'd1',
+        tag: '常態/會員優惠',
+        title: '門市來店買五送一（加贈基礎茶飲）',
+        endDate: '2026-12-31',
+        code: '',
+        conditions: '示範資料：部分門市常態活動，購買五杯飲品贈送一杯指定價格內茶飲，依各分店公告為準。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d2-1',
+        brandId: 'd2',
+        tag: '第二杯/份半價',
+        title: '冬季果粒茶系列 第二杯半價',
+        endDate: '2026-12-24',
+        code: '',
+        conditions: '示範資料：活動期間購買指定果粒茶同品項，享第二杯半價優惠，每人每次限購兩組。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d3-1',
+        brandId: 'd3',
+        tag: '買一送一',
+        title: 'LINE 官方帳號領券：焙烏龍奶茶買一送一',
+        endDate: '2026-12-21',
+        code: 'DEZHENG-TEA',
+        conditions: '示範資料：加入官方 LINE 好友即可領取單張電子優惠券，限來店自取使用。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d4-1',
+        brandId: 'd4',
+        tag: '常態/會員優惠',
+        title: '自備環保杯 享每杯現折 $5 元',
+        endDate: '2026-12-31',
+        code: '',
+        conditions: '示範資料：全台門市響應環保政策，凡自備非一次用飲料杯購買飲品即折抵 5 元。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d5-1',
+        brandId: 'd5',
+        tag: '折扣券',
+        title: '迷點 APP 新會員送 $20 折價券',
+        endDate: '2026-12-31',
+        code: 'MILKSHA20',
+        conditions: '示範資料：下載並註冊迷客夏線上點餐會員，即可獲得新戶專屬飲品折抵券。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d6-1',
+        brandId: 'd6',
+        tag: '第二杯/份半價',
+        title: '紅柚翡翠／蘋果紅萱 第二杯半價',
+        endDate: '2026-12-27',
+        code: '',
+        conditions: '示範資料：指定熱門品項同品項第二杯半價，數量有限售完為止。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d7-1',
+        brandId: 'd7',
+        tag: '折扣券',
+        title: '線上點餐滿 $150 折 $20',
+        endDate: '2026-12-29',
+        code: 'KEBUKE20',
+        conditions: '示範資料：透過官方線上點餐平台結帳輸入折扣碼適用，外送與部分百貨櫃位除外。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d8-1',
+        brandId: 'd8',
+        tag: '常態/會員優惠',
+        title: '購買指定大杯飲品 免費加珍珠/椰果',
+        endDate: '2026-12-31',
+        code: '',
+        conditions: '示範資料：活動依各地區門市公告為主，詳情請洽鄰近清心福全門市。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d9-1',
+        brandId: 'd9',
+        tag: '第二杯/份半價',
+        title: '無咖啡因和風穀麥茶 第二杯半價',
+        endDate: '2026-12-26',
+        code: '',
+        conditions: '示範資料：推薦搭配柚香覺醒307或83蜂巢奶茶，限現場來店消費。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d10-1',
+        brandId: 'd10',
+        tag: '買一送一',
+        title: 'APP 會員週三好友日 鮮果飲買一送一',
+        endDate: '2026-12-23',
+        code: '',
+        conditions: '示範資料：每週三開放於大苑子 APP 限量領取買一送一優惠券，每人限領乙張。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d12-1',
+        brandId: 'd12',
+        tag: '第二杯/份半價',
+        title: '鶴頂紅茶／芝麻糊凍 第二杯半價',
+        endDate: '2026-12-25',
+        code: '',
+        conditions: '示範資料：限同品項冰熱皆可，每人每次限購兩組，不與其他優惠併用。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d13-1',
+        brandId: 'd13',
+        tag: '買一送一',
+        title: '外送平台限定 杏仁凍五桐茶買一送一',
+        endDate: '2026-12-20',
+        code: '',
+        conditions: '示範資料：限於指定外送平台點購活動專區品項，實際庫存依門市為準。',
+        isDemo: true
+      },
+      {
+        id: 'deal-d14-1',
+        brandId: 'd14',
+        tag: '買一送一',
+        title: '週三好友日 百香雙響炮第二杯 $0',
+        endDate: '2026-12-23',
+        code: 'COCO-WED',
+        conditions: '示範資料：透過 CoCo 都可訂線上領券購買，每人可領兩張優惠券。',
+        isDemo: true
+      }
+    ];
+
+    // =========================================================================
+    // 3. 應用程式狀態 (State) 與 LocalStorage 管理
+    // =========================================================================
+    const STORAGE_FAVS_KEY = 'tw_deal_radar_favs_v1';
+    const STORAGE_CUSTOM_DEALS_KEY = 'tw_deal_radar_custom_deals_v1';
+
+    let state = {
+      search: '',
+      category: 'all', // 'all' | 'food' | 'drink' | 'favorite'
+      tag: 'all',      // 'all' | '買一送一' | '第二杯/份半價' | '折扣券' | '常態/會員優惠'
+      onlyActive: false,
+      sort: 'rank',    // 'rank' | 'expiring'
+      favorites: loadFromStorage(STORAGE_FAVS_KEY, []),
+      customDeals: loadFromStorage(STORAGE_CUSTOM_DEALS_KEY, []),
+      currentModalBrandId: null
+    };
+
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.warn('無法寫入 localStorage', e);
+      }
+    }
+
+    function getAllDeals() {
+      return [...state.customDeals, ...DEFAULT_DEALS];
+    }
+
+    function getDealsByBrand(brandId) {
+      return getAllDeals().filter(d => d.brandId === brandId);
+    }
+
+    // 取得品牌最近到期日（無日期則排在最後）
+    function getEarliestEndDate(brandId) {
+      const deals = getDealsByBrand(brandId).filter(d => d.endDate);
+      if (deals.length === 0) return '9999-12-31';
+      return deals.map(d => d.endDate).sort()[0];
+    }
+
+    // 標籤樣式對照
+    function getTagBadgeClass(tag) {
+      switch (tag) {
+        case '買一送一':
+          return 'bg-rose-50 text-rose-700 border-rose-200';
+        case '第二杯/份半價':
+          return 'bg-amber-50 text-amber-700 border-amber-200';
+        case '折扣券':
+          return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        case '常態/會員優惠':
+          return 'bg-sky-50 text-sky-700 border-sky-200';
+        default:
+          return 'bg-stone-100 text-stone-700 border-stone-200';
+      }
+    }
+
+    // =========================================================================
+    // 4. 初始化與事件綁定
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // 綁定搜尋輸入框
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value.trim();
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', state.search === '');
+        render();
+      });
+
+      // 初始化回報表單中的品牌下拉選單
+      const reportBrandSelect = document.getElementById('reportBrandId');
+      const foodGroup = document.createElement('optgroup');
+      foodGroup.label = '連鎖飲食 50 名';
+      const drinkGroup = document.createElement('optgroup');
+      drinkGroup.label = '連鎖手搖飲 50 名';
+
+      BRANDS.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b.id;
+        opt.textContent = `#${b.rank} ${b.name}`;
+        if (b.category === 'food') foodGroup.appendChild(opt);
+        else drinkGroup.appendChild(opt);
+      });
+      reportBrandSelect.appendChild(foodGroup);
+      reportBrandSelect.appendChild(drinkGroup);
+
+      // 預設結束日期為 7 天後
+      const nextWeek = new Date();
+      nextWeek.setDate(nextWeek.getDate() + 7);
+      document.getElementById('reportEndDate').value = nextWeek.toISOString().split('T')[0];
+
+      // 鍵盤 ESC 關閉 Modal
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal('detailModal');
+          closeModal('reportModal');
+        }
+      });
+
+      render();
+    });
+
+    // =========================================================================
+    // 5. 篩選控制函式
+    // =========================================================================
+    function setCategory(cat) {
+      state.category = cat;
+      render();
+    }
+
+    function setTag(tag) {
+      state.tag = tag;
+      render();
+    }
+
+    function toggleOnlyActive() {
+      state.onlyActive = document.getElementById('onlyActiveCheckbox').checked;
+      render();
+    }
+
+    function setSort(sortVal) {
+      state.sort = sortVal;
+      render();
+    }
+
+    function clearSearch() {
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      render();
+    }
+
+    function resetAllFilters() {
+      state.search = '';
+      state.category = 'all';
+      state.tag = 'all';
+      state.onlyActive = false;
+      state.sort = 'rank';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('onlyActiveCheckbox').checked = false;
+      document.getElementById('sortSelect').value = 'rank';
+      render();
+    }
+
+    // 切換收藏
+    function toggleFavorite(brandId, event) {
+      if (event) event.stopPropagation();
+      const idx = state.favorites.indexOf(brandId);
+      if (idx === -1) {
+        state.favorites.push(brandId);
+        showToast('已加入我的收藏 ❤️');
+      } else {
+        state.favorites.splice(idx, 1);
+        showToast('已從收藏移除');
+      }
+      saveToStorage(STORAGE_FAVS_KEY, state.favorites);
+      render();
+
+      // 若詳情 Modal 正開啟著該品牌，同步更新按鈕狀態
+      if (state.currentModalBrandId === brandId) {
+        updateModalFavButton(brandId);
+      }
+    }
+
+    // =========================================================================
+    // 6. 渲染主介面
+    // =========================================================================
+    function render() {
+      // 更新分類頁籤樣式
+      document.querySelectorAll('.category-tab').forEach(btn => {
+        const isActive = btn.dataset.category === state.category;
+        if (isActive) {
+          btn.className = 'category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-stone-900 text-white shadow-sm';
+        } else {
+          btn.className = 'category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-stone-100 text-stone-600 hover:bg-stone-200/80';
+        }
+      });
+
+      // 更新收藏數量
+      document.getElementById('favCountBadge').textContent = state.favorites.length;
+
+      // 更新優惠標籤按鈕樣式
+      document.querySelectorAll('.tag-pill').forEach(btn => {
+        const isActive = btn.dataset.tag === state.tag;
+        if (isActive) {
+          btn.className = 'tag-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap bg-orange-500 text-white shadow-sm';
+        } else {
+          btn.className = 'tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap bg-stone-100 text-stone-600 hover:bg-orange-50 hover:text-orange-600';
+        }
+      });
+
+      // 篩選品牌
+      const kw = state.search.toLowerCase();
+      let filtered = BRANDS.filter(brand => {
+        // 分類篩選
+        if (state.category === 'food' && brand.category !== 'food') return false;
+        if (state.category === 'drink' && brand.category !== 'drink') return false;
+        if (state.category === 'favorite' && !state.favorites.includes(brand.id)) return false;
+
+        const brandDeals = getDealsByBrand(brand.id);
+
+        // 只顯示有進行中優惠
+        if (state.onlyActive && brandDeals.length === 0) return false;
+
+        // 優惠標籤篩選
+        if (state.tag !== 'all') {
+          const hasTag = brandDeals.some(d => d.tag === state.tag);
+          if (!hasTag) return false;
+        }
+
+        // 關鍵字搜尋（品牌名稱、描述、優惠標題、優惠內容、優惠標籤、優惠代碼）
+        if (kw) {
+          const matchBrand =
+            brand.name.toLowerCase().includes(kw) ||
+            brand.desc.toLowerCase().includes(kw);
+          const matchDeal = brandDeals.some(d =>
+            d.title.toLowerCase().includes(kw) ||
+            d.conditions.toLowerCase().includes(kw) ||
+            d.tag.toLowerCase().includes(kw) ||
+            (d.code && d.code.toLowerCase().includes(kw))
+          );
+          if (!matchBrand && !matchDeal) return false;
+        }
+
+        return true;
+      });
+
+      // 排序
+      if (state.sort === 'rank') {
+        filtered.sort((a, b) => {
+          // 同分類依排名排序；全部顯示時，先依排名再依類別
+          if (a.rank !== b.rank) return a.rank - b.rank;
+          return a.category.localeCompare(b.category);
+        });
+      } else if (state.sort === 'expiring') {
+        filtered.sort((a, b) => {
+          const dateA = getEarliestEndDate(a.id);
+          const dateB = getEarliestEndDate(b.id);
+          if (dateA !== dateB) return dateA.localeCompare(dateB);
+          return a.rank - b.rank;
+        });
+      }
+
+      // 更新統計與重設按鈕
+      document.getElementById('resultCount').textContent = filtered.length;
+      const withDealsCount = filtered.filter(b => getDealsByBrand(b.id).length > 0).length;
+      document.getElementById('activeDealCountWrap').textContent =
+        withDealsCount > 0 ? `（其中 ${withDealsCount} 個有收錄優惠）` : '';
+
+      const isFiltered = state.search || state.category !== 'all' || state.tag !== 'all' || state.onlyActive;
+      document.getElementById('resetBtn').classList.toggle('hidden', !isFiltered);
+
+      // 渲染卡片網格
+      const grid = document.getElementById('brandGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(brand => {
+        const deals = getDealsByBrand(brand.id);
+        const primaryDeal = deals[0];
+        const isFav = state.favorites.includes(brand.id);
+        const catLabel = brand.category === 'food' ? '連鎖飲食' : '手搖飲';
+        const catClass = brand.category === 'food'
+          ? 'bg-orange-50 text-orange-700'
+          : 'bg-amber-50 text-amber-800';
+        const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(brand.name + ' 優惠 買一送一')}`;
+
+        return `
+          <article
+            onclick="openDetailModal('${brand.id}')"
+            class="card-hover cursor-pointer bg-white rounded-2xl border ${primaryDeal ? 'border-orange-200/90' : 'border-stone-200/80'} p-4 flex flex-col justify-between relative overflow-hidden"
+          >
+            <!-- 上半部：徽章、收藏、品牌名與簡述 -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-extrabold ${brand.rank <= 10 ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-sm' : 'bg-stone-100 text-stone-700'}">
+                    NO.${brand.rank}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${catClass}">
+                    ${catLabel}
+                  </span>
+                </div>
+
+                <button
+                  onclick="toggleFavorite('${brand.id}', event)"
+                  class="p-1.5 -mr-1 -mt-1 rounded-full hover:bg-rose-50 transition-colors"
+                  aria-label="收藏品牌"
+                  title="${isFav ? '取消收藏' : '加入收藏'}"
+                >
+                  <svg class="w-5 h-5 ${isFav ? 'text-rose-500 fill-rose-500' : 'text-stone-300 hover:text-rose-400'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </button>
+              </div>
+
+              <h3 class="text-base font-extrabold text-stone-900 leading-snug mb-1.5">
+                ${escapeHtml(brand.name)}
+              </h3>
+              <p class="text-xs text-stone-500 leading-relaxed line-clamp-2 mb-3.5">
+                ${escapeHtml(brand.desc)}
+              </p>
+
+              <!-- 優惠活動顯示區塊 -->
+              ${primaryDeal ? `
+                <div class="bg-orange-50/70 border border-orange-100 rounded-xl p-2.5 mb-3">
+                  <div class="flex items-center justify-between gap-1 mb-1">
+                    <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold border ${getTagBadgeClass(primaryDeal.tag)}">
+                      ${escapeHtml(primaryDeal.tag)}
+                    </span>
+                    ${primaryDeal.endDate ? `<span class="text-[10px] font-medium text-stone-500">至 ${escapeHtml(primaryDeal.endDate.slice(5))}</span>` : ''}
+                  </div>
+                  <p class="text-xs font-bold text-stone-800 leading-snug line-clamp-2">
+                    ${escapeHtml(primaryDeal.title)}
+                  </p>
+                  ${deals.length > 1 ? `<p class="text-[10px] font-semibold text-orange-600 mt-1">另有 ${deals.length - 1} 筆優惠活動…</p>` : ''}
+                </div>
+              ` : `
+                <div class="bg-stone-50 border border-dashed border-stone-200 rounded-xl p-2.5 mb-3 text-center">
+                  <p class="text-[11px] font-medium text-stone-400">目前尚無登錄優惠，點此查看或回報</p>
+                </div>
+              `}
+            </div>
+
+            <!-- 下半部：快速操作列 -->
+            <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-stone-100">
+              <span class="text-[11px] font-bold text-orange-600 group-hover:underline">
+                查看詳情 →
+              </span>
+              <a
+                href="${googleSearchUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="event.stopPropagation()"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-semibold transition-colors"
+              >
+                <span>搜最新優惠</span>
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. Modal 互動邏輯
+    // =========================================================================
+    function openDetailModal(brandId) {
+      const brand = BRANDS.find(b => b.id === brandId);
+      if (!brand) return;
+      state.currentModalBrandId = brandId;
+
+      document.getElementById('modalRankBadge').textContent = `NO.${brand.rank}`;
+      document.getElementById('modalCategoryBadge').textContent = brand.category === 'food' ? '連鎖飲食' : '連鎖手搖飲';
+      document.getElementById('modalBrandName').textContent = brand.name;
+      document.getElementById('modalBrandDesc').textContent = brand.desc;
+      document.getElementById('modalSearchLink').href = `https://www.google.com/search?q=${encodeURIComponent(brand.name + ' 優惠 買一送一')}`;
+
+      updateModalFavButton(brandId);
+
+      // 渲染該品牌所有優惠
+      const deals = getDealsByBrand(brandId);
+      const listEl = document.getElementById('modalDealsList');
+
+      if (deals.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-6 text-center bg-stone-50 rounded-xl border border-dashed border-stone-200">
+            <p class="text-sm font-medium text-stone-500 mb-2">目前還沒有收錄這個品牌的優惠活動</p>
+            <button onclick="openReportForCurrentBrand()" class="text-xs font-bold text-orange-600 hover:underline">
+              成為第一個回報的人 →
+            </button>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = deals.map(deal => `
+          <div class="p-4 rounded-xl border ${deal.isDemo ? 'border-amber-200/80 bg-amber-50/30' : 'border-emerald-200 bg-emerald-50/30'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${getTagBadgeClass(deal.tag)}">
+                  ${escapeHtml(deal.tag)}
+                </span>
+                ${deal.isDemo
+                  ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800">示範資料</span>'
+                  : '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">本機回報</span>'
+                }
+              </div>
+              ${deal.endDate ? `<span class="text-xs font-semibold text-stone-500">活動至 ${escapeHtml(deal.endDate)}</span>` : ''}
+            </div>
+
+            <h4 class="text-sm sm:text-base font-extrabold text-stone-900 mb-1.5">${escapeHtml(deal.title)}</h4>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-3">${escapeHtml(deal.conditions)}</p>
+
+            ${deal.code ? `
+              <div class="flex items-center justify-between gap-2 bg-white border border-stone-200 rounded-lg px-3 py-2">
+                <div class="flex items-center gap-2 overflow-hidden">
+                  <span class="text-[11px] font-semibold text-stone-400 whitespace-nowrap">優惠碼</span>
+                  <code class="text-sm font-extrabold font-mono text-orange-600 tracking-wide truncate">${escapeHtml(deal.code)}</code>
+                </div>
+                <button
+                  onclick="copyCode('${escapeHtml(deal.code)}')"
+                  class="px-2.5 py-1 rounded-md bg-stone-900 hover:bg-stone-700 text-white text-xs font-bold whitespace-nowrap transition-colors"
+                >
+                  複製代碼
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+      }
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function updateModalFavButton(brandId) {
+      const isFav = state.favorites.includes(brandId);
+      const btn = document.getElementById('modalFavBtn');
+      btn.innerHTML = isFav
+        ? '<span class="text-rose-500">❤️</span><span>已收藏</span>'
+        : '<span>🤍</span><span>加入收藏</span>';
+    }
+
+    function toggleFavoriteFromModal() {
+      if (!state.currentModalBrandId) return;
+      toggleFavorite(state.currentModalBrandId);
+    }
+
+    function openReportModal(preselectBrandId = null) {
+      if (preselectBrandId) {
+        document.getElementById('reportBrandId').value = preselectBrandId;
+      }
+      const modal = document.getElementById('reportModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function openReportForCurrentBrand() {
+      const brandId = state.currentModalBrandId;
+      closeModal('detailModal');
+      openReportModal(brandId);
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleBackdropClick(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    // =========================================================================
+    // 8. 表單送出、複製代碼、匯出 deals.json
+    // =========================================================================
+    function submitReportForm(e) {
+      e.preventDefault();
+      const brandId = document.getElementById('reportBrandId').value;
+      const tag = document.getElementById('reportTag').value;
+      const title = document.getElementById('reportTitle').value.trim();
+      const endDate = document.getElementById('reportEndDate').value;
+      const code = document.getElementById('reportCode').value.trim();
+      const conditions = document.getElementById('reportConditions').value.trim();
+
+      if (!title || !conditions) return;
+
+      const newDeal = {
+        id: 'custom-' + Date.now(),
+        brandId,
+        tag,
+        title,
+        endDate,
+        code,
+        conditions,
+        isDemo: false
+      };
+
+      state.customDeals.unshift(newDeal);
+      saveToStorage(STORAGE_CUSTOM_DEALS_KEY, state.customDeals);
+
+      document.getElementById('reportTitle').value = '';
+      document.getElementById('reportCode').value = '';
+      document.getElementById('reportConditions').value = '';
+
+      closeModal('reportModal');
+      showToast('已成功新增優惠活動！🎉');
+      render();
+    }
+
+    function copyCode(code) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`已複製優惠代碼：${code}`);
+      } catch (e) {
+        showToast('複製失敗，請手動選取代碼');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function exportDealsJson() {
+      const dataStr = JSON.stringify(getAllDeals(), null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'deals.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已匯出 deals.json，可直接上傳至 GitHub 覆蓋更新！');
+    }
+
+    function clearCustomDeals() {
+      if (state.customDeals.length === 0) {
+        showToast('目前沒有本機自訂優惠資料');
+        return;
+      }
+      state.customDeals = [];
+      saveToStorage(STORAGE_CUSTOM_DEALS_KEY, []);
+      showToast('已清除所有本機自訂優惠');
+      render();
+    }
+
+    // 簡易安全跳脫 HTML
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+  </script>
+</body>
+</html>

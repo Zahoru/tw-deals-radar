@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>台灣美食．手搖飲優惠雷達</title>
-  <meta name="description" content="收錄台灣 100 大連鎖飲食與手搖飲品牌，即時搜尋優惠活動、買一送一、第二杯半價與折扣券。" />
+  <meta name="description" content="收錄台灣 100 大連鎖飲食與手搖飲品牌，自動同步最新優惠活動、買一送一、第二杯半價與折扣券。" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Noto Sans TC -->
@@ -68,11 +68,11 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
 
-  <!-- 頂部提示條：示範資料說明 -->
-  <div class="bg-amber-50 border-b border-amber-200/80 text-amber-800 text-xs sm:text-sm py-2 px-4 text-center">
+  <!-- 頂部狀態提示條（載入 deals.json 後自動更新） -->
+  <div id="statusBanner" class="bg-amber-50 border-b border-amber-200/80 text-amber-800 text-xs sm:text-sm py-2 px-4 text-center transition-colors">
     <span class="inline-flex items-center gap-1.5 font-medium">
-      <span>💡</span>
-      <span>部分優惠為示範資料，可點擊「＋ 回報優惠」新增或匯出 <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono text-amber-900">deals.json</code> 部署至 GitHub Pages 更新。</span>
+      <span>⏳</span>
+      <span>正在同步最新優惠情報 (<code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono text-amber-900">deals.json</code>)...</span>
     </span>
   </div>
 
@@ -507,203 +507,7 @@
     ];
 
     // =========================================================================
-    // 2. 預設示範性優惠活動資料（清楚標示為示範資料）
-    // =========================================================================
-    const DEFAULT_DEALS = [
-      {
-        id: 'deal-f1-1',
-        brandId: 'f1',
-        tag: '買一送一',
-        title: 'APP 歡樂送／得來速 單點大薯買一送一',
-        endDate: '2026-12-25',
-        code: 'APP-FRIES',
-        conditions: '示範資料：需透過麥當勞 APP 領取優惠券，每筆交易限用一次，不適用於部分特殊門市。',
-        isDemo: true
-      },
-      {
-        id: 'deal-f9-1',
-        brandId: 'f9',
-        tag: '買一送一',
-        title: '好友分享日 大杯以上飲品買一送一',
-        endDate: '2026-12-22',
-        code: 'STARBUCKS-11',
-        conditions: '示範資料：活動期間 11:00–20:00 至門市購買兩杯大杯(含)以上容量/冰熱/口味皆一致的飲料，其中一杯由星巴克招待。',
-        isDemo: true
-      },
-      {
-        id: 'deal-f3-1',
-        brandId: 'f3',
-        tag: '折扣券',
-        title: '脆雞蛋撻個人餐 現省 $45 優惠代碼',
-        endDate: '2026-12-31',
-        code: '40599',
-        conditions: '示範資料：包含咔啦脆雞×2、原味蛋撻×1、無糖綠茶(小)×1，臨櫃或預訂快取輸入代碼適用。',
-        isDemo: true
-      },
-      {
-        id: 'deal-f13-1',
-        brandId: 'f13',
-        tag: '折扣券',
-        title: '外帶大比薩 $199 平日限定快閃',
-        endDate: '2026-12-28',
-        code: 'PIZZA199',
-        conditions: '示範資料：限週一至週五外帶指定口味大比薩，不可與其他優惠併用。',
-        isDemo: true
-      },
-      {
-        id: 'deal-f17-1',
-        brandId: 'f17',
-        tag: '買一送一',
-        title: '年末激省優惠券：小華堡、雞塊買一送一',
-        endDate: '2026-12-31',
-        code: 'BK2026',
-        conditions: '示範資料：於自助點餐機或官網結帳輸入優惠代碼即可享有買一送一與雙人激省餐折扣。',
-        isDemo: true
-      },
-      {
-        id: 'deal-f8-1',
-        brandId: 'f8',
-        tag: '常態/會員優惠',
-        title: '黑卡會員 早上11點前咖啡第二杯半價',
-        endDate: '2026-12-31',
-        code: '',
-        conditions: '示範資料：出示路易莎黑卡享指定莊園系列咖啡第二杯半價，寄杯與外送不適用。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d1-1',
-        brandId: 'd1',
-        tag: '常態/會員優惠',
-        title: '門市來店買五送一（加贈基礎茶飲）',
-        endDate: '2026-12-31',
-        code: '',
-        conditions: '示範資料：部分門市常態活動，購買五杯飲品贈送一杯指定價格內茶飲，依各分店公告為準。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d2-1',
-        brandId: 'd2',
-        tag: '第二杯/份半價',
-        title: '冬季果粒茶系列 第二杯半價',
-        endDate: '2026-12-24',
-        code: '',
-        conditions: '示範資料：活動期間購買指定果粒茶同品項，享第二杯半價優惠，每人每次限購兩組。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d3-1',
-        brandId: 'd3',
-        tag: '買一送一',
-        title: 'LINE 官方帳號領券：焙烏龍奶茶買一送一',
-        endDate: '2026-12-21',
-        code: 'DEZHENG-TEA',
-        conditions: '示範資料：加入官方 LINE 好友即可領取單張電子優惠券，限來店自取使用。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d4-1',
-        brandId: 'd4',
-        tag: '常態/會員優惠',
-        title: '自備環保杯 享每杯現折 $5 元',
-        endDate: '2026-12-31',
-        code: '',
-        conditions: '示範資料：全台門市響應環保政策，凡自備非一次用飲料杯購買飲品即折抵 5 元。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d5-1',
-        brandId: 'd5',
-        tag: '折扣券',
-        title: '迷點 APP 新會員送 $20 折價券',
-        endDate: '2026-12-31',
-        code: 'MILKSHA20',
-        conditions: '示範資料：下載並註冊迷客夏線上點餐會員，即可獲得新戶專屬飲品折抵券。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d6-1',
-        brandId: 'd6',
-        tag: '第二杯/份半價',
-        title: '紅柚翡翠／蘋果紅萱 第二杯半價',
-        endDate: '2026-12-27',
-        code: '',
-        conditions: '示範資料：指定熱門品項同品項第二杯半價，數量有限售完為止。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d7-1',
-        brandId: 'd7',
-        tag: '折扣券',
-        title: '線上點餐滿 $150 折 $20',
-        endDate: '2026-12-29',
-        code: 'KEBUKE20',
-        conditions: '示範資料：透過官方線上點餐平台結帳輸入折扣碼適用，外送與部分百貨櫃位除外。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d8-1',
-        brandId: 'd8',
-        tag: '常態/會員優惠',
-        title: '購買指定大杯飲品 免費加珍珠/椰果',
-        endDate: '2026-12-31',
-        code: '',
-        conditions: '示範資料：活動依各地區門市公告為主，詳情請洽鄰近清心福全門市。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d9-1',
-        brandId: 'd9',
-        tag: '第二杯/份半價',
-        title: '無咖啡因和風穀麥茶 第二杯半價',
-        endDate: '2026-12-26',
-        code: '',
-        conditions: '示範資料：推薦搭配柚香覺醒307或83蜂巢奶茶，限現場來店消費。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d10-1',
-        brandId: 'd10',
-        tag: '買一送一',
-        title: 'APP 會員週三好友日 鮮果飲買一送一',
-        endDate: '2026-12-23',
-        code: '',
-        conditions: '示範資料：每週三開放於大苑子 APP 限量領取買一送一優惠券，每人限領乙張。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d12-1',
-        brandId: 'd12',
-        tag: '第二杯/份半價',
-        title: '鶴頂紅茶／芝麻糊凍 第二杯半價',
-        endDate: '2026-12-25',
-        code: '',
-        conditions: '示範資料：限同品項冰熱皆可，每人每次限購兩組，不與其他優惠併用。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d13-1',
-        brandId: 'd13',
-        tag: '買一送一',
-        title: '外送平台限定 杏仁凍五桐茶買一送一',
-        endDate: '2026-12-20',
-        code: '',
-        conditions: '示範資料：限於指定外送平台點購活動專區品項，實際庫存依門市為準。',
-        isDemo: true
-      },
-      {
-        id: 'deal-d14-1',
-        brandId: 'd14',
-        tag: '買一送一',
-        title: '週三好友日 百香雙響炮第二杯 $0',
-        endDate: '2026-12-23',
-        code: 'COCO-WED',
-        conditions: '示範資料：透過 CoCo 都可訂線上領券購買，每人可領兩張優惠券。',
-        isDemo: true
-      }
-    ];
-
-    // =========================================================================
-    // 3. 應用程式狀態 (State) 與 LocalStorage 管理
+    // 2. 應用程式狀態 (State) 與 LocalStorage 管理
     // =========================================================================
     const STORAGE_FAVS_KEY = 'tw_deal_radar_favs_v1';
     const STORAGE_CUSTOM_DEALS_KEY = 'tw_deal_radar_custom_deals_v1';
@@ -715,6 +519,7 @@
       onlyActive: false,
       sort: 'rank',    // 'rank' | 'expiring'
       favorites: loadFromStorage(STORAGE_FAVS_KEY, []),
+      liveDeals: [],   // 由 ./deals.json 自動同步的真實優惠
       customDeals: loadFromStorage(STORAGE_CUSTOM_DEALS_KEY, []),
       currentModalBrandId: null
     };
@@ -736,19 +541,49 @@
       }
     }
 
+    // 合併使用者本機回報與自動抓取的真實優惠
     function getAllDeals() {
-      return [...state.customDeals, ...DEFAULT_DEALS];
+      return [...state.customDeals, ...state.liveDeals];
     }
 
     function getDealsByBrand(brandId) {
       return getAllDeals().filter(d => d.brandId === brandId);
     }
 
-    // 取得品牌最近到期日（無日期則排在最後）
+    // 智慧品牌名稱配對（將 deals.json 的簡稱對應到 100 大品牌 ID）
+    function findBrandIdByName(rawName) {
+      if (!rawName) return null;
+      const target = rawName.toLowerCase().trim();
+      const exact = BRANDS.find(b => b.name.toLowerCase() === target);
+      if (exact) return exact.id;
+      const partial = BRANDS.find(b =>
+        b.name.toLowerCase().includes(target) ||
+        target.includes(b.name.split(' (')[0].split(' / ')[0].toLowerCase())
+      );
+      return partial ? partial.id : null;
+    }
+
+    // 格式化卡片上的日期顯示（相容 YYYY-MM-DD、MM-DD、近期）
+    function formatShortDate(endDate) {
+      if (!endDate) return '';
+      if (endDate === '近期') return '近期優惠';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(endDate)) return `至 ${endDate.slice(5)}`;
+      if (/^\d{1,2}-\d{1,2}$/.test(endDate)) return `至 ${endDate}`;
+      return endDate;
+    }
+
+    // 取得排序用的到期日字串
     function getEarliestEndDate(brandId) {
       const deals = getDealsByBrand(brandId).filter(d => d.endDate);
       if (deals.length === 0) return '9999-12-31';
-      return deals.map(d => d.endDate).sort()[0];
+      return deals.map(d => {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d.endDate)) return d.endDate;
+        if (/^\d{1,2}-\d{1,2}$/.test(d.endDate)) {
+          const [m, day] = d.endDate.split('-');
+          return `2026-${m.padStart(2, '0')}-${day.padStart(2, '0')}`;
+        }
+        return '9998-12-31';
+      }).sort()[0];
     }
 
     // 標籤樣式對照
@@ -764,6 +599,66 @@
           return 'bg-sky-50 text-sky-700 border-sky-200';
         default:
           return 'bg-stone-100 text-stone-700 border-stone-200';
+      }
+    }
+
+    // =========================================================================
+    // 3. 自動讀取外部 ./deals.json
+    // =========================================================================
+    async function loadLiveDeals() {
+      const banner = document.getElementById('statusBanner');
+      try {
+        const res = await fetch(`./deals.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const rawDeals = Array.isArray(data) ? data : (Array.isArray(data.deals) ? data.deals : []);
+        const mapped = [];
+
+        rawDeals.forEach((d, idx) => {
+          const brandId = d.brandId || findBrandIdByName(d.brand);
+          if (!brandId) return;
+          mapped.push({
+            id: d.id || `live-${idx}`,
+            brandId,
+            tag: d.tag || d.type || '常態/會員優惠',
+            title: d.title || '優惠活動',
+            endDate: d.endDate || d.end_date || '近期',
+            code: d.code || '',
+            conditions: d.conditions || (data.updated_at ? `自動情報來源更新於 ${data.updated_at}，詳細規則與適用門市請點擊下方新聞連結確認。` : '詳細規則請依各品牌官方公告為準。'),
+            sourceUrl: d.source_url || d.sourceUrl || '',
+            isLive: true
+          });
+        });
+
+        state.liveDeals = mapped;
+
+        // 更新頂部提示條
+        if (banner) {
+          banner.className = 'bg-emerald-50 border-b border-emerald-200/80 text-emerald-800 text-xs sm:text-sm py-2 px-4 text-center transition-colors';
+          const modeLabel = data.mode === 'openrouter-ai' ? 'OpenRouter AI' : (data.mode === 'rule-fallback' ? '自動規則引擎' : '自動同步');
+          const updatedText = data.updated_at ? `最後更新：${escapeHtml(data.updated_at)}` : '已完成同步';
+          banner.innerHTML = `
+            <span class="inline-flex items-center gap-1.5 font-medium">
+              <span>✨</span>
+              <span>已自動同步 <b>${mapped.length}</b> 筆最新真實優惠情報（${updatedText} · ${modeLabel}）</span>
+            </span>
+          `;
+        }
+
+        render();
+      } catch (err) {
+        console.warn('讀取 deals.json 失敗：', err);
+        if (banner) {
+          banner.className = 'bg-amber-50 border-b border-amber-200/80 text-amber-800 text-xs sm:text-sm py-2 px-4 text-center transition-colors';
+          banner.innerHTML = `
+            <span class="inline-flex items-center gap-1.5 font-medium">
+              <span>💡</span>
+              <span>尚未讀取到 <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono text-amber-900">deals.json</code>，請確認 GitHub Actions 已成功執行，或點擊「＋ 回報優惠」手動新增。</span>
+            </span>
+          `;
+        }
+        render();
       }
     }
 
@@ -810,6 +705,7 @@
       });
 
       render();
+      loadLiveDeals();
     });
 
     // =========================================================================
@@ -869,7 +765,6 @@
       saveToStorage(STORAGE_FAVS_KEY, state.favorites);
       render();
 
-      // 若詳情 Modal 正開啟著該品牌，同步更新按鈕狀態
       if (state.currentModalBrandId === brandId) {
         updateModalFavButton(brandId);
       }
@@ -889,7 +784,6 @@
         }
       });
 
-      // 更新收藏數量
       document.getElementById('favCountBadge').textContent = state.favorites.length;
 
       // 更新優惠標籤按鈕樣式
@@ -905,23 +799,19 @@
       // 篩選品牌
       const kw = state.search.toLowerCase();
       let filtered = BRANDS.filter(brand => {
-        // 分類篩選
         if (state.category === 'food' && brand.category !== 'food') return false;
         if (state.category === 'drink' && brand.category !== 'drink') return false;
         if (state.category === 'favorite' && !state.favorites.includes(brand.id)) return false;
 
         const brandDeals = getDealsByBrand(brand.id);
 
-        // 只顯示有進行中優惠
         if (state.onlyActive && brandDeals.length === 0) return false;
 
-        // 優惠標籤篩選
         if (state.tag !== 'all') {
           const hasTag = brandDeals.some(d => d.tag === state.tag);
           if (!hasTag) return false;
         }
 
-        // 關鍵字搜尋（品牌名稱、描述、優惠標題、優惠內容、優惠標籤、優惠代碼）
         if (kw) {
           const matchBrand =
             brand.name.toLowerCase().includes(kw) ||
@@ -941,7 +831,6 @@
       // 排序
       if (state.sort === 'rank') {
         filtered.sort((a, b) => {
-          // 同分類依排名排序；全部顯示時，先依排名再依類別
           if (a.rank !== b.rank) return a.rank - b.rank;
           return a.category.localeCompare(b.category);
         });
@@ -954,7 +843,6 @@
         });
       }
 
-      // 更新統計與重設按鈕
       document.getElementById('resultCount').textContent = filtered.length;
       const withDealsCount = filtered.filter(b => getDealsByBrand(b.id).length > 0).length;
       document.getElementById('activeDealCountWrap').textContent =
@@ -963,7 +851,6 @@
       const isFiltered = state.search || state.category !== 'all' || state.tag !== 'all' || state.onlyActive;
       document.getElementById('resetBtn').classList.toggle('hidden', !isFiltered);
 
-      // 渲染卡片網格
       const grid = document.getElementById('brandGrid');
       const emptyState = document.getElementById('emptyState');
 
@@ -989,7 +876,6 @@
             onclick="openDetailModal('${brand.id}')"
             class="card-hover cursor-pointer bg-white rounded-2xl border ${primaryDeal ? 'border-orange-200/90' : 'border-stone-200/80'} p-4 flex flex-col justify-between relative overflow-hidden"
           >
-            <!-- 上半部：徽章、收藏、品牌名與簡述 -->
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <div class="flex items-center gap-1.5">
@@ -1020,14 +906,13 @@
                 ${escapeHtml(brand.desc)}
               </p>
 
-              <!-- 優惠活動顯示區塊 -->
               ${primaryDeal ? `
                 <div class="bg-orange-50/70 border border-orange-100 rounded-xl p-2.5 mb-3">
                   <div class="flex items-center justify-between gap-1 mb-1">
                     <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold border ${getTagBadgeClass(primaryDeal.tag)}">
                       ${escapeHtml(primaryDeal.tag)}
                     </span>
-                    ${primaryDeal.endDate ? `<span class="text-[10px] font-medium text-stone-500">至 ${escapeHtml(primaryDeal.endDate.slice(5))}</span>` : ''}
+                    ${primaryDeal.endDate ? `<span class="text-[10px] font-medium text-stone-500">${escapeHtml(formatShortDate(primaryDeal.endDate))}</span>` : ''}
                   </div>
                   <p class="text-xs font-bold text-stone-800 leading-snug line-clamp-2">
                     ${escapeHtml(primaryDeal.title)}
@@ -1041,7 +926,6 @@
               `}
             </div>
 
-            <!-- 下半部：快速操作列 -->
             <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-stone-100">
               <span class="text-[11px] font-bold text-orange-600 group-hover:underline">
                 查看詳情 →
@@ -1080,7 +964,6 @@
 
       updateModalFavButton(brandId);
 
-      // 渲染該品牌所有優惠
       const deals = getDealsByBrand(brandId);
       const listEl = document.getElementById('modalDealsList');
 
@@ -1095,37 +978,53 @@
         `;
       } else {
         listEl.innerHTML = deals.map(deal => `
-          <div class="p-4 rounded-xl border ${deal.isDemo ? 'border-amber-200/80 bg-amber-50/30' : 'border-emerald-200 bg-emerald-50/30'}">
+          <div class="p-4 rounded-xl border ${deal.isLive ? 'border-orange-200/80 bg-orange-50/30' : 'border-emerald-200 bg-emerald-50/30'}">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div class="flex items-center gap-1.5">
                 <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${getTagBadgeClass(deal.tag)}">
                   ${escapeHtml(deal.tag)}
                 </span>
-                ${deal.isDemo
-                  ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-800">示範資料</span>'
+                ${deal.isLive
+                  ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-orange-100 text-orange-800">自動情報</span>'
                   : '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">本機回報</span>'
                 }
               </div>
-              ${deal.endDate ? `<span class="text-xs font-semibold text-stone-500">活動至 ${escapeHtml(deal.endDate)}</span>` : ''}
+              ${deal.endDate ? `<span class="text-xs font-semibold text-stone-500">${escapeHtml(formatShortDate(deal.endDate))}</span>` : ''}
             </div>
 
             <h4 class="text-sm sm:text-base font-extrabold text-stone-900 mb-1.5">${escapeHtml(deal.title)}</h4>
             <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-3">${escapeHtml(deal.conditions)}</p>
 
-            ${deal.code ? `
-              <div class="flex items-center justify-between gap-2 bg-white border border-stone-200 rounded-lg px-3 py-2">
-                <div class="flex items-center gap-2 overflow-hidden">
-                  <span class="text-[11px] font-semibold text-stone-400 whitespace-nowrap">優惠碼</span>
-                  <code class="text-sm font-extrabold font-mono text-orange-600 tracking-wide truncate">${escapeHtml(deal.code)}</code>
-                </div>
-                <button
-                  onclick="copyCode('${escapeHtml(deal.code)}')"
-                  class="px-2.5 py-1 rounded-md bg-stone-900 hover:bg-stone-700 text-white text-xs font-bold whitespace-nowrap transition-colors"
+            <div class="flex flex-wrap items-center gap-2">
+              ${deal.sourceUrl ? `
+                <a
+                  href="${escapeHtml(deal.sourceUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-colors"
                 >
-                  複製代碼
-                </button>
-              </div>
-            ` : ''}
+                  <span>查看新聞原文</span>
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              ` : ''}
+
+              ${deal.code ? `
+                <div class="flex items-center justify-between gap-2 bg-white border border-stone-200 rounded-lg px-3 py-1.5 flex-1 min-w-[180px]">
+                  <div class="flex items-center gap-2 overflow-hidden">
+                    <span class="text-[11px] font-semibold text-stone-400 whitespace-nowrap">優惠碼</span>
+                    <code class="text-xs sm:text-sm font-extrabold font-mono text-orange-600 tracking-wide truncate">${escapeHtml(deal.code)}</code>
+                  </div>
+                  <button
+                    onclick="copyCode('${escapeHtml(deal.code)}')"
+                    class="px-2.5 py-1 rounded-md bg-stone-900 hover:bg-stone-700 text-white text-xs font-bold whitespace-nowrap transition-colors"
+                  >
+                    複製
+                  </button>
+                </div>
+              ` : ''}
+            </div>
           </div>
         `).join('');
       }
@@ -1200,7 +1099,7 @@
         endDate,
         code,
         conditions,
-        isDemo: false
+        isLive: false
       };
 
       state.customDeals.unshift(newDeal);
@@ -1230,7 +1129,24 @@
     }
 
     function exportDealsJson() {
-      const dataStr = JSON.stringify(getAllDeals(), null, 2);
+      const payload = {
+        updated_at: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        mode: 'manual-export',
+        deals: getAllDeals().map(d => {
+          const brand = BRANDS.find(b => b.id === d.brandId);
+          return {
+            brand: brand ? brand.name : d.brandId,
+            brandId: d.brandId,
+            title: d.title,
+            type: d.tag,
+            end_date: d.endDate,
+            code: d.code || '',
+            conditions: d.conditions || '',
+            source_url: d.sourceUrl || ''
+          };
+        })
+      };
+      const dataStr = JSON.stringify(payload, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1240,7 +1156,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('已匯出 deals.json，可直接上傳至 GitHub 覆蓋更新！');
+      showToast('已匯出 deals.json！');
     }
 
     function clearCustomDeals() {
@@ -1254,7 +1170,6 @@
       render();
     }
 
-    // 簡易安全跳脫 HTML
     function escapeHtml(str) {
       if (!str) return '';
       return String(str)

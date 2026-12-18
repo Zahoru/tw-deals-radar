@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>台灣美食．手搖飲優惠雷達</title>
   <meta name="description" content="收錄台灣 104 大連鎖飲食、手搖飲與超商品牌，自動同步最新優惠活動、買一送一、第二杯半價與折扣券。" />
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -35,31 +33,16 @@
     }
   </script>
   <style>
-    /* 自訂捲軸與動畫效果 */
-    html {
-      scroll-behavior: smooth;
-    }
-    body {
-      background-color: #faf9f7;
-      color: #1f2937;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    html { scroll-behavior: smooth; }
+    body { background-color: #faf9f7; color: #1f2937; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-in {
-      animation: fadeIn 0.22s ease-out forwards;
-    }
-    .card-hover {
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
+    .animate-fade-in { animation: fadeIn 0.22s ease-out forwards; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
     .card-hover:hover {
       transform: translateY(-2px);
       box-shadow: 0 12px 24px -8px rgba(234, 88, 12, 0.12), 0 4px 10px -4px rgba(0, 0, 0, 0.05);
@@ -68,7 +51,6 @@
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
 
-  <!-- 頂部狀態提示條（載入 deals.json 後自動更新） -->
   <div id="statusBanner" class="bg-amber-50 border-b border-amber-200/80 text-amber-800 text-xs sm:text-sm py-2 px-4 text-center transition-colors">
     <span class="inline-flex items-center gap-1.5 font-medium">
       <span>⏳</span>
@@ -76,11 +58,9 @@
     </span>
   </div>
 
-  <!-- 頂部導覽列 (Sticky Header) -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <!-- 品牌 Logo 與標題 -->
         <div class="flex items-center justify-between">
           <button onclick="resetAllFilters()" class="flex items-center gap-2.5 text-left group focus:outline-none">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-white flex items-center justify-center shadow-md shadow-orange-500/20 group-hover:scale-105 transition-transform">
@@ -96,14 +76,12 @@
             </div>
           </button>
 
-          <!-- 手機版新增按鈕 -->
           <button onclick="openReportModal()" class="md:hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-sm transition-colors">
             <span>＋</span>
             <span>回報優惠</span>
           </button>
         </div>
 
-        <!-- 搜尋框與桌機版操作按鈕 -->
         <div class="flex items-center gap-2.5 flex-1 md:max-w-xl justify-end">
           <div class="relative flex-1">
             <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -115,73 +93,40 @@
               placeholder="搜尋品牌、品項或優惠 (如：買一送一、星巴克、50嵐、7-11)..."
               class="w-full pl-10 pr-9 py-2.5 bg-stone-100/80 hover:bg-stone-100 focus:bg-white border border-stone-200 focus:border-orange-400 rounded-xl text-sm text-stone-800 placeholder-stone-400 outline-none focus:ring-2 focus:ring-orange-100 transition-all"
             />
-            <button
-              id="clearSearchBtn"
-              onclick="clearSearch()"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-1 rounded-full"
-              aria-label="清除搜尋"
-            >
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 p-1 rounded-full" aria-label="清除搜尋">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
           </div>
 
-          <button
-            onclick="openReportModal()"
-            class="hidden md:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-sm font-bold shadow-md shadow-orange-500/20 hover:shadow-orange-500/30 transition-all whitespace-nowrap"
-          >
+          <button onclick="openReportModal()" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-sm font-bold shadow-md shadow-orange-500/20 hover:shadow-orange-500/30 transition-all whitespace-nowrap">
             <span>＋</span>
             <span>回報優惠</span>
           </button>
         </div>
       </div>
 
-      <!-- 分類切換頁籤 -->
       <div class="flex items-center justify-between gap-3 mt-3 pt-2.5 border-t border-stone-100 overflow-x-auto no-scrollbar">
         <div class="flex items-center gap-1.5 sm:gap-2" role="tablist">
-          <button
-            data-category="all"
-            onclick="setCategory('all')"
-            class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
-          >
+          <button data-category="all" onclick="setCategory('all')" class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap">
             全部 <span class="opacity-80 font-medium ml-0.5">104</span>
           </button>
-          <button
-            data-category="food"
-            onclick="setCategory('food')"
-            class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
-          >
+          <button data-category="food" onclick="setCategory('food')" class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap">
             🍔 連鎖飲食 <span class="opacity-80 font-medium ml-0.5">50</span>
           </button>
-          <button
-            data-category="drink"
-            onclick="setCategory('drink')"
-            class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
-          >
+          <button data-category="drink" onclick="setCategory('drink')" class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap">
             🧋 連鎖手搖飲 <span class="opacity-80 font-medium ml-0.5">50</span>
           </button>
-          <button
-            data-category="cvs"
-            onclick="setCategory('cvs')"
-            class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
-          >
+          <button data-category="cvs" onclick="setCategory('cvs')" class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap">
             🏪 連鎖超商 <span class="opacity-80 font-medium ml-0.5">4</span>
           </button>
-          <button
-            data-category="favorite"
-            onclick="setCategory('favorite')"
-            class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
-          >
+          <button data-category="favorite" onclick="setCategory('favorite')" class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap">
             ❤️ 我的收藏 <span id="favCountBadge" class="opacity-80 font-medium ml-0.5">0</span>
           </button>
         </div>
 
-        <button
-          onclick="exportDealsJson()"
-          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-orange-600 px-2.5 py-1.5 rounded-lg hover:bg-orange-50 transition-colors whitespace-nowrap"
-          title="下載目前的優惠資料為 deals.json"
-        >
+        <button onclick="exportDealsJson()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 hover:text-orange-600 px-2.5 py-1.5 rounded-lg hover:bg-orange-50 transition-colors whitespace-nowrap" title="下載目前的優惠資料為 deals.json">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
           </svg>
@@ -191,13 +136,9 @@
     </div>
   </header>
 
-  <!-- 主要內容區 -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
-
-    <!-- 優惠篩選與排序列 -->
     <section class="bg-white rounded-2xl border border-stone-200/80 p-3.5 sm:p-4 mb-6 shadow-sm">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-        <!-- 優惠標籤篩選 -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
           <span class="text-xs font-semibold text-stone-400 mr-1 whitespace-nowrap">優惠類型：</span>
           <button data-tag="all" onclick="setTag('all')" class="tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">全部</button>
@@ -208,25 +149,15 @@
           <button data-tag="has_code" onclick="setTag('has_code')" class="tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">🎟️ 有優惠碼</button>
         </div>
 
-        <!-- 排序與勾選開關 -->
         <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 pt-2.5 lg:pt-0 border-t lg:border-t-0 border-stone-100">
           <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-            <input
-              id="onlyActiveCheckbox"
-              type="checkbox"
-              onchange="toggleOnlyActive()"
-              class="w-4 h-4 rounded border-stone-300 text-orange-500 focus:ring-orange-400 accent-orange-500 cursor-pointer"
-            />
+            <input id="onlyActiveCheckbox" type="checkbox" onchange="toggleOnlyActive()" class="w-4 h-4 rounded border-stone-300 text-orange-500 focus:ring-orange-400 accent-orange-500 cursor-pointer" />
             <span class="text-xs sm:text-sm font-medium text-stone-700">只顯示有優惠活動</span>
           </label>
 
           <div class="flex items-center gap-2">
             <span class="text-xs font-semibold text-stone-400">排序：</span>
-            <select
-              id="sortSelect"
-              onchange="setSort(this.value)"
-              class="text-xs sm:text-sm font-semibold text-stone-700 bg-stone-50 border border-stone-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-orange-400 cursor-pointer"
-            >
+            <select id="sortSelect" onchange="setSort(this.value)" class="text-xs sm:text-sm font-semibold text-stone-700 bg-stone-50 border border-stone-200 rounded-lg px-2.5 py-1.5 outline-none focus:border-orange-400 cursor-pointer">
               <option value="rank">人氣排名</option>
               <option value="expiring">即將到期</option>
             </select>
@@ -235,27 +166,18 @@
       </div>
     </section>
 
-    <!-- 結果統計列 -->
     <div class="flex items-center justify-between mb-4 px-1">
       <p class="text-xs sm:text-sm text-stone-500">
         共顯示 <span id="resultCount" class="font-bold text-stone-900">104</span> 個品牌
         <span id="activeDealCountWrap" class="ml-1.5 text-orange-600 font-medium"></span>
       </p>
-      <button
-        id="resetBtn"
-        onclick="resetAllFilters()"
-        class="hidden text-xs font-semibold text-orange-600 hover:text-orange-700 hover:underline"
-      >
+      <button id="resetBtn" onclick="resetAllFilters()" class="hidden text-xs font-semibold text-orange-600 hover:text-orange-700 hover:underline">
         重設篩選條件
       </button>
     </div>
 
-    <!-- 品牌卡片網格 -->
-    <section id="brandGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-      <!-- 由 JavaScript 動態渲染 -->
-    </section>
+    <section id="brandGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></section>
 
-    <!-- 查無結果提示 -->
     <div id="emptyState" class="hidden py-16 text-center bg-white rounded-2xl border border-dashed border-stone-300 mt-4">
       <div class="text-4xl mb-3">🔍</div>
       <h3 class="text-base font-bold text-stone-800 mb-1">找不到符合條件的品牌或優惠</h3>
@@ -266,12 +188,9 @@
     </div>
   </main>
 
-  <!-- 頁尾 -->
   <footer class="mt-12 bg-white border-t border-stone-200/80 py-6 px-4 text-center">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
-      <p>
-        <strong class="text-stone-700">台灣美食．手搖飲優惠雷達</strong> — 2024–2026 百大人氣連鎖品牌清單（僅供參考，實際優惠請以各品牌官方公告為準）
-      </p>
+      <p><strong class="text-stone-700">台灣美食．手搖飲優惠雷達</strong> — 2024–2026 百大人氣連鎖品牌清單（僅供參考，實際優惠請以各品牌官方公告為準）</p>
       <div class="flex items-center gap-4">
         <button onclick="exportDealsJson()" class="hover:text-orange-600 font-medium transition-colors">匯出 deals.json</button>
         <button onclick="clearCustomDeals()" class="hover:text-red-600 font-medium transition-colors">清除本機自訂優惠</button>
@@ -279,10 +198,9 @@
     </div>
   </footer>
 
-  <!-- 品牌詳情與優惠條款 Modal -->
+  <!-- 詳情 Modal -->
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm" onclick="handleBackdropClick(event, 'detailModal')">
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-fade-in max-h-[90vh] flex flex-col">
-      <!-- Modal Header -->
       <div class="p-5 pb-4 border-b border-stone-100 flex items-start justify-between gap-3 bg-gradient-to-br from-orange-50/80 to-amber-50/40">
         <div>
           <div class="flex items-center gap-2 mb-1.5">
@@ -299,31 +217,21 @@
         </button>
       </div>
 
-      <!-- Modal Body -->
       <div class="p-5 overflow-y-auto space-y-4 flex-1">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-stone-800 flex items-center gap-1.5">
             <span>🎟️</span>
             <span>目前收錄優惠活動</span>
           </h3>
-          <button
-            onclick="openReportForCurrentBrand()"
-            class="text-xs font-bold text-orange-600 hover:text-orange-700 bg-orange-50 hover:bg-orange-100 px-2.5 py-1 rounded-lg transition-colors"
-          >
+          <button onclick="openReportForCurrentBrand()" class="text-xs font-bold text-orange-600 hover:text-orange-700 bg-orange-50 hover:bg-orange-100 px-2.5 py-1 rounded-lg transition-colors">
             ＋ 新增此品牌優惠
           </button>
         </div>
-
-        <div id="modalDealsList" class="space-y-3">
-          <!-- 動態填入優惠清單 -->
-        </div>
+        <div id="modalDealsList" class="space-y-3"></div>
       </div>
 
-      <!-- Modal Footer -->
       <div class="p-4 border-t border-stone-100 bg-stone-50 flex items-center justify-between gap-2">
-        <button id="modalFavBtn" onclick="toggleFavoriteFromModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs sm:text-sm font-bold text-stone-700 transition-colors">
-          <!-- 動態文字 -->
-        </button>
+        <button id="modalFavBtn" onclick="toggleFavoriteFromModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-xs sm:text-sm font-bold text-stone-700 transition-colors"></button>
         <a id="modalSearchLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-bold transition-colors">
           <span>Google 搜最新優惠</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -334,7 +242,7 @@
     </div>
   </div>
 
-  <!-- 「＋ 回報優惠」Modal -->
+  <!-- 回報 Modal -->
   <div id="reportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm" onclick="handleBackdropClick(event, 'reportModal')">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden animate-fade-in max-h-[90vh] flex flex-col">
       <div class="p-5 pb-3.5 border-b border-stone-100 flex items-center justify-between">
@@ -352,11 +260,8 @@
       <form id="reportForm" onsubmit="submitReportForm(event)" class="p-5 space-y-3.5 overflow-y-auto flex-1">
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">選擇品牌 <span class="text-red-500">*</span></label>
-          <select id="reportBrandId" required class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:bg-white">
-            <!-- 動態填入 104 個品牌 -->
-          </select>
+          <select id="reportBrandId" required class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:bg-white"></select>
         </div>
-
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">優惠標籤 <span class="text-red-500">*</span></label>
           <select id="reportTag" required class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:bg-white">
@@ -366,12 +271,10 @@
             <option value="常態/會員優惠">常態/會員優惠</option>
           </select>
         </div>
-
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">活動標題 <span class="text-red-500">*</span></label>
           <input id="reportTitle" type="text" required placeholder="例如：好友分享日 飲品買一送一" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:bg-white" />
         </div>
-
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-stone-700 mb-1">結束日期</label>
@@ -382,32 +285,21 @@
             <input id="reportCode" type="text" placeholder="如：BUY1GET1" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm font-mono outline-none focus:border-orange-400 focus:bg-white" />
           </div>
         </div>
-
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">活動條件與說明 <span class="text-red-500">*</span></label>
           <textarea id="reportConditions" rows="3" required placeholder="例如：每日 11:00-20:00，兩杯冰熱與口味需一致，不適用於外送平台。" class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:bg-white resize-none"></textarea>
         </div>
-
         <div class="pt-2 flex items-center justify-end gap-2">
-          <button type="button" onclick="closeModal('reportModal')" class="px-4 py-2 rounded-xl border border-stone-200 text-sm font-bold text-stone-600 hover:bg-stone-50 transition-colors">
-            取消
-          </button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm transition-colors">
-            儲存優惠
-          </button>
+          <button type="button" onclick="closeModal('reportModal')" class="px-4 py-2 rounded-xl border border-stone-200 text-sm font-bold text-stone-600 hover:bg-stone-50 transition-colors">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm transition-colors">儲存優惠</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast 通知訊息 -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-medium shadow-xl transition-all">
-  </div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-medium shadow-xl transition-all"></div>
 
   <script>
-    // =========================================================================
-    // 1. 完整 104 大品牌資料庫（50 連鎖飲食 + 50 連鎖手搖飲 + 4 連鎖超商）
-    // =========================================================================
     const BRANDS = [
       // 一、連鎖飲食品牌 (50名)
       { id: 'f1', rank: 1, category: 'food', name: "麥當勞 (McDonald's)", desc: '速食界絕對龍頭，早餐、薯條與期間限定品項長年霸榜。' },
@@ -520,20 +412,17 @@
       { id: 'c4', rank: 4, category: 'cvs', name: 'OKmart', desc: 'OKCAFE 現煮咖啡、莊園級美式與不定期快閃折扣。' },
     ];
 
-    // =========================================================================
-    // 2. 應用程式狀態 (State) 與 LocalStorage 管理
-    // =========================================================================
     const STORAGE_FAVS_KEY = 'tw_deal_radar_favs_v1';
     const STORAGE_CUSTOM_DEALS_KEY = 'tw_deal_radar_custom_deals_v1';
 
     let state = {
       search: '',
-      category: 'all', // 'all' | 'food' | 'drink' | 'cvs' | 'favorite'
-      tag: 'all',      // 'all' | '買一送一' | '第二杯/份半價' | '折扣券' | '常態/會員優惠' | 'has_code'
+      category: 'all',
+      tag: 'all',
       onlyActive: false,
-      sort: 'rank',    // 'rank' | 'expiring'
+      sort: 'rank',
       favorites: loadFromStorage(STORAGE_FAVS_KEY, []),
-      liveDeals: [],   // 由 ./deals.json 自動同步的真實優惠
+      liveDeals: [],
       customDeals: loadFromStorage(STORAGE_CUSTOM_DEALS_KEY, []),
       currentModalBrandId: null
     };
@@ -542,20 +431,13 @@
       try {
         const raw = localStorage.getItem(key);
         return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
+      } catch (e) { return fallback; }
     }
 
     function saveToStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {
-        console.warn('無法寫入 localStorage', e);
-      }
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
     }
 
-    // 合併使用者本機回報與自動抓取的真實優惠
     function getAllDeals() {
       return [...state.customDeals, ...state.liveDeals];
     }
@@ -564,7 +446,6 @@
       return getAllDeals().filter(d => d.brandId === brandId);
     }
 
-    // 智慧品牌名稱配對（將 deals.json 的簡稱對應到 104 大品牌 ID）
     function findBrandIdByName(rawName) {
       if (!rawName) return null;
       const target = rawName.toLowerCase().trim();
@@ -579,7 +460,6 @@
       return partial ? partial.id : null;
     }
 
-    // 格式化卡片上的日期顯示（相容 YYYY-MM-DD、MM-DD、近期）
     function formatShortDate(endDate) {
       if (!endDate) return '';
       if (endDate === '近期') return '近期優惠';
@@ -588,7 +468,6 @@
       return endDate;
     }
 
-    // 取得排序用的到期日字串
     function getEarliestEndDate(brandId) {
       const deals = getDealsByBrand(brandId).filter(d => d.endDate);
       if (deals.length === 0) return '9999-12-31';
@@ -602,36 +481,22 @@
       }).sort()[0];
     }
 
-    // 標籤樣式對照
     function getTagBadgeClass(tag) {
       switch (tag) {
-        case '買一送一':
-          return 'bg-rose-50 text-rose-700 border-rose-200';
-        case '第二杯/份半價':
-          return 'bg-amber-50 text-amber-700 border-amber-200';
-        case '折扣券':
-          return 'bg-emerald-50 text-emerald-700 border-emerald-200';
-        case '常態/會員優惠':
-          return 'bg-sky-50 text-sky-700 border-sky-200';
-        default:
-          return 'bg-stone-100 text-stone-700 border-stone-200';
+        case '買一送一': return 'bg-rose-50 text-rose-700 border-rose-200';
+        case '第二杯/份半價': return 'bg-amber-50 text-amber-700 border-amber-200';
+        case '折扣券': return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        case '常態/會員優惠': return 'bg-sky-50 text-sky-700 border-sky-200';
+        default: return 'bg-stone-100 text-stone-700 border-stone-200';
       }
     }
 
-    // 分類標籤名稱與樣式
     function getCategoryMeta(category) {
-      if (category === 'food') {
-        return { label: '連鎖飲食', badgeClass: 'bg-orange-50 text-orange-700' };
-      }
-      if (category === 'cvs') {
-        return { label: '連鎖超商', badgeClass: 'bg-emerald-50 text-emerald-700' };
-      }
+      if (category === 'food') return { label: '連鎖飲食', badgeClass: 'bg-orange-50 text-orange-700' };
+      if (category === 'cvs') return { label: '連鎖超商', badgeClass: 'bg-emerald-50 text-emerald-700' };
       return { label: '手搖飲', badgeClass: 'bg-amber-50 text-amber-800' };
     }
 
-    // =========================================================================
-    // 3. 自動讀取外部 ./deals.json
-    // =========================================================================
     async function loadLiveDeals() {
       const banner = document.getElementById('statusBanner');
       try {
@@ -652,7 +517,7 @@
             title: d.title || '優惠活動',
             endDate: d.endDate || d.end_date || '近期',
             code: d.code || '',
-            conditions: d.conditions || (data.updated_at ? `自動情報來源更新於 ${data.updated_at}，詳細規則與適用門市請點擊下方新聞連結確認。` : '詳細規則請依各品牌官方公告為準。'),
+            conditions: d.conditions || (data.updated_at ? `自動情報來源更新於 ${data.updated_at}，詳細規則與適用門市請點擊下方連結確認。` : '詳細規則請依各品牌官方公告為準。'),
             sourceUrl: d.source_url || d.sourceUrl || '',
             isLive: true,
             sourceType: d.source_type || 'news',
@@ -665,25 +530,22 @@
 
         if (banner) {
           banner.className = 'bg-emerald-50 border-b border-emerald-200/80 text-emerald-800 text-xs sm:text-sm py-2 px-4 text-center transition-colors';
-          const modeLabel = data.mode === 'openrouter-ai' ? 'OpenRouter AI' : (data.mode === 'rule-fallback' ? '自動規則引擎' : '自動同步');
           const updatedText = data.updated_at ? `最後更新：${escapeHtml(data.updated_at)}` : '已完成同步';
           banner.innerHTML = `
             <span class="inline-flex items-center gap-1.5 font-medium">
               <span>✨</span>
-              <span>已自動同步 <b>${mapped.length}</b> 筆最新真實優惠情報（${updatedText} · ${modeLabel}）</span>
+              <span>已自動同步 <b>${mapped.length}</b> 筆最新優惠情報（${updatedText} · 新聞×官網交叉比對）</span>
             </span>
           `;
         }
-
         render();
       } catch (err) {
-        console.warn('讀取 deals.json 失敗：', err);
         if (banner) {
           banner.className = 'bg-amber-50 border-b border-amber-200/80 text-amber-800 text-xs sm:text-sm py-2 px-4 text-center transition-colors';
           banner.innerHTML = `
             <span class="inline-flex items-center gap-1.5 font-medium">
               <span>💡</span>
-              <span>尚未讀取到 <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono text-amber-900">deals.json</code>，請確認 GitHub Actions 已成功執行，或點擊「＋ 回報優惠」手動新增。</span>
+              <span>尚未讀取到 <code class="bg-amber-100 px-1.5 py-0.5 rounded font-mono text-amber-900">deals.json</code>，請確認 GitHub Actions 已成功執行。</span>
             </span>
           `;
         }
@@ -691,9 +553,6 @@
       }
     }
 
-    // =========================================================================
-    // 4. 初始化與事件綁定
-    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       const searchInput = document.getElementById('searchInput');
       searchInput.addEventListener('input', (e) => {
@@ -702,7 +561,6 @@
         render();
       });
 
-      // 初始化回報表單中的品牌下拉選單
       const reportBrandSelect = document.getElementById('reportBrandId');
       const foodGroup = document.createElement('optgroup');
       foodGroup.label = '連鎖飲食 50 名';
@@ -723,7 +581,6 @@
       reportBrandSelect.appendChild(drinkGroup);
       reportBrandSelect.appendChild(cvsGroup);
 
-      // 預設結束日期為 7 天後
       const nextWeek = new Date();
       nextWeek.setDate(nextWeek.getDate() + 7);
       document.getElementById('reportEndDate').value = nextWeek.toISOString().split('T')[0];
@@ -739,28 +596,10 @@
       loadLiveDeals();
     });
 
-    // =========================================================================
-    // 5. 篩選控制函式
-    // =========================================================================
-    function setCategory(cat) {
-      state.category = cat;
-      render();
-    }
-
-    function setTag(tag) {
-      state.tag = tag;
-      render();
-    }
-
-    function toggleOnlyActive() {
-      state.onlyActive = document.getElementById('onlyActiveCheckbox').checked;
-      render();
-    }
-
-    function setSort(sortVal) {
-      state.sort = sortVal;
-      render();
-    }
+    function setCategory(cat) { state.category = cat; render(); }
+    function setTag(tag) { state.tag = tag; render(); }
+    function toggleOnlyActive() { state.onlyActive = document.getElementById('onlyActiveCheckbox').checked; render(); }
+    function setSort(sortVal) { state.sort = sortVal; render(); }
 
     function clearSearch() {
       state.search = '';
@@ -794,34 +633,24 @@
       }
       saveToStorage(STORAGE_FAVS_KEY, state.favorites);
       render();
-
-      if (state.currentModalBrandId === brandId) {
-        updateModalFavButton(brandId);
-      }
+      if (state.currentModalBrandId === brandId) updateModalFavButton(brandId);
     }
 
-    // =========================================================================
-    // 6. 渲染主介面
-    // =========================================================================
     function render() {
       document.querySelectorAll('.category-tab').forEach(btn => {
         const isActive = btn.dataset.category === state.category;
-        if (isActive) {
-          btn.className = 'category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-stone-900 text-white shadow-sm';
-        } else {
-          btn.className = 'category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-stone-100 text-stone-600 hover:bg-stone-200/80';
-        }
+        btn.className = isActive
+          ? 'category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-stone-900 text-white shadow-sm'
+          : 'category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-stone-100 text-stone-600 hover:bg-stone-200/80';
       });
 
       document.getElementById('favCountBadge').textContent = state.favorites.length;
 
       document.querySelectorAll('.tag-pill').forEach(btn => {
         const isActive = btn.dataset.tag === state.tag;
-        if (isActive) {
-          btn.className = 'tag-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap bg-orange-500 text-white shadow-sm';
-        } else {
-          btn.className = 'tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap bg-stone-100 text-stone-600 hover:bg-orange-50 hover:text-orange-600';
-        }
+        btn.className = isActive
+          ? 'tag-pill px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap bg-orange-500 text-white shadow-sm'
+          : 'tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap bg-stone-100 text-stone-600 hover:bg-orange-50 hover:text-orange-600';
       });
 
       const kw = state.search.toLowerCase();
@@ -832,22 +661,16 @@
         if (state.category === 'favorite' && !state.favorites.includes(brand.id)) return false;
 
         const brandDeals = getDealsByBrand(brand.id);
-
         if (state.onlyActive && brandDeals.length === 0) return false;
 
         if (state.tag === 'has_code') {
-          // 只保留有抓到優惠碼（非空字串）的品牌
-          const hasCode = brandDeals.some(d => d.code && d.code.trim() !== '');
-          if (!hasCode) return false;
+          if (!brandDeals.some(d => d.code && d.code.trim() !== '')) return false;
         } else if (state.tag !== 'all') {
-          const hasTag = brandDeals.some(d => d.tag === state.tag);
-          if (!hasTag) return false;
+          if (!brandDeals.some(d => d.tag === state.tag)) return false;
         }
 
         if (kw) {
-          const matchBrand =
-            brand.name.toLowerCase().includes(kw) ||
-            brand.desc.toLowerCase().includes(kw);
+          const matchBrand = brand.name.toLowerCase().includes(kw) || brand.desc.toLowerCase().includes(kw);
           const matchDeal = brandDeals.some(d =>
             d.title.toLowerCase().includes(kw) ||
             d.conditions.toLowerCase().includes(kw) ||
@@ -856,28 +679,22 @@
           );
           if (!matchBrand && !matchDeal) return false;
         }
-
         return true;
       });
 
       if (state.sort === 'rank') {
-        filtered.sort((a, b) => {
-          if (a.rank !== b.rank) return a.rank - b.rank;
-          return a.category.localeCompare(b.category);
-        });
+        filtered.sort((a, b) => (a.rank !== b.rank ? a.rank - b.rank : a.category.localeCompare(b.category)));
       } else if (state.sort === 'expiring') {
         filtered.sort((a, b) => {
           const dateA = getEarliestEndDate(a.id);
           const dateB = getEarliestEndDate(b.id);
-          if (dateA !== dateB) return dateA.localeCompare(dateB);
-          return a.rank - b.rank;
+          return dateA !== dateB ? dateA.localeCompare(dateB) : a.rank - b.rank;
         });
       }
 
       document.getElementById('resultCount').textContent = filtered.length;
       const withDealsCount = filtered.filter(b => getDealsByBrand(b.id).length > 0).length;
-      document.getElementById('activeDealCountWrap').textContent =
-        withDealsCount > 0 ? `（其中 ${withDealsCount} 個有收錄優惠）` : '';
+      document.getElementById('activeDealCountWrap').textContent = withDealsCount > 0 ? `（其中 ${withDealsCount} 個有收錄優惠）` : '';
 
       const isFiltered = state.search || state.category !== 'all' || state.tag !== 'all' || state.onlyActive;
       document.getElementById('resetBtn').classList.toggle('hidden', !isFiltered);
@@ -894,59 +711,43 @@
       emptyState.classList.add('hidden');
       grid.innerHTML = filtered.map(brand => {
         const deals = getDealsByBrand(brand.id);
-        const primaryDeal = deals[0];
+        const primaryDeal = deals.find(d => d.code) || deals[0];
         const isFav = state.favorites.includes(brand.id);
         const catMeta = getCategoryMeta(brand.category);
         const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(brand.name + ' 優惠 買一送一')}`;
 
         return `
-          <article
-            onclick="openDetailModal('${brand.id}')"
-            class="card-hover cursor-pointer bg-white rounded-2xl border ${primaryDeal ? 'border-orange-200/90' : 'border-stone-200/80'} p-4 flex flex-col justify-between relative overflow-hidden"
-          >
+          <article onclick="openDetailModal('${brand.id}')" class="card-hover cursor-pointer bg-white rounded-2xl border ${primaryDeal ? 'border-orange-200/90' : 'border-stone-200/80'} p-4 flex flex-col justify-between relative overflow-hidden">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <div class="flex items-center gap-1.5">
-                  <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-extrabold ${brand.rank <= 10 ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-sm' : 'bg-stone-100 text-stone-700'}">
-                    NO.${brand.rank}
-                  </span>
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${catMeta.badgeClass}">
-                    ${catMeta.label}
-                  </span>
+                  <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-extrabold ${brand.rank <= 10 ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-sm' : 'bg-stone-100 text-stone-700'}">NO.${brand.rank}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${catMeta.badgeClass}">${catMeta.label}</span>
                 </div>
-
-                <button
-                  onclick="toggleFavorite('${brand.id}', event)"
-                  class="p-1.5 -mr-1 -mt-1 rounded-full hover:bg-rose-50 transition-colors"
-                  aria-label="收藏品牌"
-                  title="${isFav ? '取消收藏' : '加入收藏'}"
-                >
+                <button onclick="toggleFavorite('${brand.id}', event)" class="p-1.5 -mr-1 -mt-1 rounded-full hover:bg-rose-50 transition-colors" aria-label="收藏品牌" title="${isFav ? '取消收藏' : '加入收藏'}">
                   <svg class="w-5 h-5 ${isFav ? 'text-rose-500 fill-rose-500' : 'text-stone-300 hover:text-rose-400'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                   </svg>
                 </button>
               </div>
 
-              <h3 class="text-base font-extrabold text-stone-900 leading-snug mb-1.5">
-                ${escapeHtml(brand.name)}
-              </h3>
-              <p class="text-xs text-stone-500 leading-relaxed line-clamp-2 mb-3.5">
-                ${escapeHtml(brand.desc)}
-              </p>
+              <h3 class="text-base font-extrabold text-stone-900 leading-snug mb-1.5">${escapeHtml(brand.name)}</h3>
+              <p class="text-xs text-stone-500 leading-relaxed line-clamp-2 mb-3.5">${escapeHtml(brand.desc)}</p>
 
               ${primaryDeal ? `
                 <div class="bg-orange-50/70 border border-orange-100 rounded-xl p-2.5 mb-3">
                   <div class="flex items-center justify-between gap-1 mb-1">
-                    <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold border ${getTagBadgeClass(primaryDeal.tag)}">
-                      ${escapeHtml(primaryDeal.tag)}
-                    </span>
+                    <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold border ${getTagBadgeClass(primaryDeal.tag)}">${escapeHtml(primaryDeal.tag)}</span>
                     ${primaryDeal.endDate ? `<span class="text-[10px] font-medium text-stone-500">${escapeHtml(formatShortDate(primaryDeal.endDate))}</span>` : ''}
                   </div>
-                  <p class="text-xs font-bold text-stone-800 leading-snug line-clamp-2">
-                    ${escapeHtml(primaryDeal.title)}
-                  </p>
-                  ${primaryDeal.code ? `<p class="text-[10px] font-bold font-mono text-orange-700 mt-1">優惠碼：${escapeHtml(primaryDeal.code)}</p>` : ''}
-                  ${deals.length > 1 ? `<p class="text-[10px] font-semibold text-orange-600 mt-1">另有 ${deals.length - 1} 筆優惠活動…</p>` : ''}
+                  <p class="text-xs font-bold text-stone-800 leading-snug line-clamp-2">${escapeHtml(primaryDeal.title)}</p>
+                  ${primaryDeal.code ? `
+                    <div class="mt-2 flex items-center justify-between gap-1.5 bg-white border border-orange-200 rounded-lg px-2 py-1">
+                      <code class="text-[11px] font-extrabold font-mono text-orange-700 truncate">${escapeHtml(primaryDeal.code)}</code>
+                      <button type="button" onclick="event.stopPropagation(); copyCode('${escapeHtml(primaryDeal.code)}')" class="px-2 py-0.5 rounded bg-orange-500 hover:bg-orange-600 text-white text-[10px] font-bold whitespace-nowrap transition-colors">複製</button>
+                    </div>
+                  ` : ''}
+                  ${deals.length > 1 ? `<p class="text-[10px] font-semibold text-orange-600 mt-1.5">另有 ${deals.length - 1} 筆優惠活動…</p>` : ''}
                 </div>
               ` : `
                 <div class="bg-stone-50 border border-dashed border-stone-200 rounded-xl p-2.5 mb-3 text-center">
@@ -956,16 +757,8 @@
             </div>
 
             <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-stone-100">
-              <span class="text-[11px] font-bold text-orange-600 group-hover:underline">
-                查看詳情 →
-              </span>
-              <a
-                href="${googleSearchUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                onclick="event.stopPropagation()"
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-semibold transition-colors"
-              >
+              <span class="text-[11px] font-bold text-orange-600 group-hover:underline">查看詳情 →</span>
+              <a href="${googleSearchUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-[11px] font-semibold transition-colors">
                 <span>搜最新優惠</span>
                 <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -977,9 +770,6 @@
       }).join('');
     }
 
-    // =========================================================================
-    // 7. Modal 互動邏輯
-    // =========================================================================
     function openDetailModal(brandId) {
       const brand = BRANDS.find(b => b.id === brandId);
       if (!brand) return;
@@ -1000,9 +790,7 @@
         listEl.innerHTML = `
           <div class="p-6 text-center bg-stone-50 rounded-xl border border-dashed border-stone-200">
             <p class="text-sm font-medium text-stone-500 mb-2">目前還沒有收錄這個品牌的優惠活動</p>
-            <button onclick="openReportForCurrentBrand()" class="text-xs font-bold text-orange-600 hover:underline">
-              成為第一個回報的人 →
-            </button>
+            <button onclick="openReportForCurrentBrand()" class="text-xs font-bold text-orange-600 hover:underline">成為第一個回報的人 →</button>
           </div>
         `;
       } else {
@@ -1010,9 +798,7 @@
           <div class="p-4 rounded-xl border ${deal.isLive ? 'border-orange-200/80 bg-orange-50/30' : 'border-emerald-200 bg-emerald-50/30'}">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${getTagBadgeClass(deal.tag)}">
-                  ${escapeHtml(deal.tag)}
-                </span>
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${getTagBadgeClass(deal.tag)}">${escapeHtml(deal.tag)}</span>
                 ${deal.isLive
                   ? (deal.verified
                       ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">✅ 官網×新聞雙確認</span>'
@@ -1030,13 +816,8 @@
 
             <div class="flex flex-wrap items-center gap-2">
               ${deal.sourceUrl ? `
-                <a
-                  href="${escapeHtml(deal.sourceUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-colors"
-                >
-                  <span>查看新聞原文</span>
+                <a href="${escapeHtml(deal.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-colors">
+                  <span>${deal.sourceType === 'official' ? '查看官網公告' : '查看新聞原文'}</span>
                   <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                   </svg>
@@ -1049,12 +830,7 @@
                     <span class="text-[11px] font-semibold text-stone-400 whitespace-nowrap">優惠碼</span>
                     <code class="text-xs sm:text-sm font-extrabold font-mono text-orange-600 tracking-wide truncate">${escapeHtml(deal.code)}</code>
                   </div>
-                  <button
-                    onclick="copyCode('${escapeHtml(deal.code)}')"
-                    class="px-2.5 py-1 rounded-md bg-stone-900 hover:bg-stone-700 text-white text-xs font-bold whitespace-nowrap transition-colors"
-                  >
-                    複製
-                  </button>
+                  <button onclick="copyCode('${escapeHtml(deal.code)}')" class="px-2.5 py-1 rounded-md bg-stone-900 hover:bg-stone-700 text-white text-xs font-bold whitespace-nowrap transition-colors">複製</button>
                 </div>
               ` : ''}
             </div>
@@ -1070,8 +846,7 @@
 
     function updateModalFavButton(brandId) {
       const isFav = state.favorites.includes(brandId);
-      const btn = document.getElementById('modalFavBtn');
-      btn.innerHTML = isFav
+      document.getElementById('modalFavBtn').innerHTML = isFav
         ? '<span class="text-rose-500">❤️</span><span>已收藏</span>'
         : '<span>🤍</span><span>加入收藏</span>';
     }
@@ -1082,9 +857,7 @@
     }
 
     function openReportModal(preselectBrandId = null) {
-      if (preselectBrandId) {
-        document.getElementById('reportBrandId').value = preselectBrandId;
-      }
+      if (preselectBrandId) document.getElementById('reportBrandId').value = preselectBrandId;
       const modal = document.getElementById('reportModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1105,14 +878,9 @@
     }
 
     function handleBackdropClick(event, modalId) {
-      if (event.target.id === modalId) {
-        closeModal(modalId);
-      }
+      if (event.target.id === modalId) closeModal(modalId);
     }
 
-    // =========================================================================
-    // 8. 表單送出、複製代碼、匯出 deals.json
-    // =========================================================================
     function submitReportForm(e) {
       e.preventDefault();
       const brandId = document.getElementById('reportBrandId').value;
@@ -1121,27 +889,17 @@
       const endDate = document.getElementById('reportEndDate').value;
       const code = document.getElementById('reportCode').value.trim();
       const conditions = document.getElementById('reportConditions').value.trim();
-
       if (!title || !conditions) return;
 
-      const newDeal = {
+      state.customDeals.unshift({
         id: 'custom-' + Date.now(),
-        brandId,
-        tag,
-        title,
-        endDate,
-        code,
-        conditions,
-        isLive: false
-      };
-
-      state.customDeals.unshift(newDeal);
+        brandId, tag, title, endDate, code, conditions, isLive: false
+      });
       saveToStorage(STORAGE_CUSTOM_DEALS_KEY, state.customDeals);
 
       document.getElementById('reportTitle').value = '';
       document.getElementById('reportCode').value = '';
       document.getElementById('reportConditions').value = '';
-
       closeModal('reportModal');
       showToast('已成功新增優惠活動！🎉');
       render();
@@ -1179,8 +937,7 @@
           };
         })
       };
-      const dataStr = JSON.stringify(payload, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1205,12 +962,7 @@
 
     function escapeHtml(str) {
       if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     let toastTimer = null;
@@ -1219,9 +971,7 @@
       toast.textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2600);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
     }
   </script>
 </body>

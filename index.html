@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>台灣美食．手搖飲優惠雷達</title>
-  <meta name="description" content="收錄台灣 100 大連鎖飲食與手搖飲品牌，自動同步最新優惠活動、買一送一、第二杯半價與折扣券。" />
+  <meta name="description" content="收錄台灣 104 大連鎖飲食、手搖飲與超商品牌，自動同步最新優惠活動、買一送一、第二杯半價與折扣券。" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Noto Sans TC -->
@@ -112,7 +112,7 @@
             <input
               id="searchInput"
               type="text"
-              placeholder="搜尋品牌、品項或優惠 (如：買一送一、星巴克、50嵐)..."
+              placeholder="搜尋品牌、品項或優惠 (如：買一送一、星巴克、50嵐、7-11)..."
               class="w-full pl-10 pr-9 py-2.5 bg-stone-100/80 hover:bg-stone-100 focus:bg-white border border-stone-200 focus:border-orange-400 rounded-xl text-sm text-stone-800 placeholder-stone-400 outline-none focus:ring-2 focus:ring-orange-100 transition-all"
             />
             <button
@@ -145,7 +145,7 @@
             onclick="setCategory('all')"
             class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
           >
-            全部 <span class="opacity-80 font-medium ml-0.5">100</span>
+            全部 <span class="opacity-80 font-medium ml-0.5">104</span>
           </button>
           <button
             data-category="food"
@@ -160,6 +160,13 @@
             class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
           >
             🧋 連鎖手搖飲 <span class="opacity-80 font-medium ml-0.5">50</span>
+          </button>
+          <button
+            data-category="cvs"
+            onclick="setCategory('cvs')"
+            class="category-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all whitespace-nowrap"
+          >
+            🏪 連鎖超商 <span class="opacity-80 font-medium ml-0.5">4</span>
           </button>
           <button
             data-category="favorite"
@@ -230,7 +237,7 @@
     <!-- 結果統計列 -->
     <div class="flex items-center justify-between mb-4 px-1">
       <p class="text-xs sm:text-sm text-stone-500">
-        共顯示 <span id="resultCount" class="font-bold text-stone-900">100</span> 個品牌
+        共顯示 <span id="resultCount" class="font-bold text-stone-900">104</span> 個品牌
         <span id="activeDealCountWrap" class="ml-1.5 text-orange-600 font-medium"></span>
       </p>
       <button
@@ -345,7 +352,7 @@
         <div>
           <label class="block text-xs font-bold text-stone-700 mb-1">選擇品牌 <span class="text-red-500">*</span></label>
           <select id="reportBrandId" required class="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-sm outline-none focus:border-orange-400 focus:bg-white">
-            <!-- 動態填入 100 個品牌 -->
+            <!-- 動態填入 104 個品牌 -->
           </select>
         </div>
 
@@ -398,7 +405,7 @@
 
   <script>
     // =========================================================================
-    // 1. 完整 100 大品牌資料庫（50 連鎖飲食 + 50 連鎖手搖飲）
+    // 1. 完整 104 大品牌資料庫（50 連鎖飲食 + 50 連鎖手搖飲 + 4 連鎖超商）
     // =========================================================================
     const BRANDS = [
       // 一、連鎖飲食品牌 (50名)
@@ -504,6 +511,12 @@
       { id: 'd48', rank: 48, category: 'drink', name: '樺達奶茶', desc: '高雄鹽埕起家的老字號，以普洱與紅茶調配、固定甜度冰塊聞名。' },
       { id: 'd49', rank: 49, category: 'drink', name: '阿甘綠茶', desc: '早期中南部極具代表性的平價茶飲連鎖，現仍擁有一批老顧客。' },
       { id: 'd50', rank: 50, category: 'drink', name: '薆茶 / 叮哥茶飲', desc: '花東地區霸主「叮哥茶飲」（洛神花茶、柳橙綠茶）東部旅遊必喝經典。' },
+
+      // 三、連鎖超商 (4名)
+      { id: 'c1', rank: 1, category: 'cvs', name: '7-ELEVEN', desc: 'CITY CAFE、CITY TEA、霜淇淋與 OPENPOINT 寄杯優惠最密集。' },
+      { id: 'c2', rank: 2, category: 'cvs', name: '全家 (FamilyMart)', desc: "Let's Café、Fami!ce 霜淇淋、康康五買一送一與隨買跨店取。" },
+      { id: 'c3', rank: 3, category: 'cvs', name: '萊爾富 (Hi-Life)', desc: 'Hi Café 咖啡優惠、超值五六日買一送一。' },
+      { id: 'c4', rank: 4, category: 'cvs', name: 'OKmart', desc: 'OKCAFE 現煮咖啡、莊園級美式與不定期快閃折扣。' },
     ];
 
     // =========================================================================
@@ -514,7 +527,7 @@
 
     let state = {
       search: '',
-      category: 'all', // 'all' | 'food' | 'drink' | 'favorite'
+      category: 'all', // 'all' | 'food' | 'drink' | 'cvs' | 'favorite'
       tag: 'all',      // 'all' | '買一送一' | '第二杯/份半價' | '折扣券' | '常態/會員優惠'
       onlyActive: false,
       sort: 'rank',    // 'rank' | 'expiring'
@@ -550,10 +563,12 @@
       return getAllDeals().filter(d => d.brandId === brandId);
     }
 
-    // 智慧品牌名稱配對（將 deals.json 的簡稱對應到 100 大品牌 ID）
+    // 智慧品牌名稱配對（將 deals.json 的簡稱對應到 104 大品牌 ID）
     function findBrandIdByName(rawName) {
       if (!rawName) return null;
       const target = rawName.toLowerCase().trim();
+      if (target === '7-11' || target === '7-eleven') return 'c1';
+      if (target === 'ok超商' || target === 'okmart') return 'c4';
       const exact = BRANDS.find(b => b.name.toLowerCase() === target);
       if (exact) return exact.id;
       const partial = BRANDS.find(b =>
@@ -602,6 +617,17 @@
       }
     }
 
+    // 分類標籤名稱與樣式
+    function getCategoryMeta(category) {
+      if (category === 'food') {
+        return { label: '連鎖飲食', badgeClass: 'bg-orange-50 text-orange-700' };
+      }
+      if (category === 'cvs') {
+        return { label: '連鎖超商', badgeClass: 'bg-emerald-50 text-emerald-700' };
+      }
+      return { label: '手搖飲', badgeClass: 'bg-amber-50 text-amber-800' };
+    }
+
     // =========================================================================
     // 3. 自動讀取外部 ./deals.json
     // =========================================================================
@@ -633,7 +659,6 @@
 
         state.liveDeals = mapped;
 
-        // 更新頂部提示條
         if (banner) {
           banner.className = 'bg-emerald-50 border-b border-emerald-200/80 text-emerald-800 text-xs sm:text-sm py-2 px-4 text-center transition-colors';
           const modeLabel = data.mode === 'openrouter-ai' ? 'OpenRouter AI' : (data.mode === 'rule-fallback' ? '自動規則引擎' : '自動同步');
@@ -666,7 +691,6 @@
     // 4. 初始化與事件綁定
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
-      // 綁定搜尋輸入框
       const searchInput = document.getElementById('searchInput');
       searchInput.addEventListener('input', (e) => {
         state.search = e.target.value.trim();
@@ -680,23 +704,26 @@
       foodGroup.label = '連鎖飲食 50 名';
       const drinkGroup = document.createElement('optgroup');
       drinkGroup.label = '連鎖手搖飲 50 名';
+      const cvsGroup = document.createElement('optgroup');
+      cvsGroup.label = '連鎖超商 4 家';
 
       BRANDS.forEach(b => {
         const opt = document.createElement('option');
         opt.value = b.id;
         opt.textContent = `#${b.rank} ${b.name}`;
         if (b.category === 'food') foodGroup.appendChild(opt);
+        else if (b.category === 'cvs') cvsGroup.appendChild(opt);
         else drinkGroup.appendChild(opt);
       });
       reportBrandSelect.appendChild(foodGroup);
       reportBrandSelect.appendChild(drinkGroup);
+      reportBrandSelect.appendChild(cvsGroup);
 
       // 預設結束日期為 7 天後
       const nextWeek = new Date();
       nextWeek.setDate(nextWeek.getDate() + 7);
       document.getElementById('reportEndDate').value = nextWeek.toISOString().split('T')[0];
 
-      // 鍵盤 ESC 關閉 Modal
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeModal('detailModal');
@@ -751,7 +778,6 @@
       render();
     }
 
-    // 切換收藏
     function toggleFavorite(brandId, event) {
       if (event) event.stopPropagation();
       const idx = state.favorites.indexOf(brandId);
@@ -774,7 +800,6 @@
     // 6. 渲染主介面
     // =========================================================================
     function render() {
-      // 更新分類頁籤樣式
       document.querySelectorAll('.category-tab').forEach(btn => {
         const isActive = btn.dataset.category === state.category;
         if (isActive) {
@@ -786,7 +811,6 @@
 
       document.getElementById('favCountBadge').textContent = state.favorites.length;
 
-      // 更新優惠標籤按鈕樣式
       document.querySelectorAll('.tag-pill').forEach(btn => {
         const isActive = btn.dataset.tag === state.tag;
         if (isActive) {
@@ -796,11 +820,11 @@
         }
       });
 
-      // 篩選品牌
       const kw = state.search.toLowerCase();
       let filtered = BRANDS.filter(brand => {
         if (state.category === 'food' && brand.category !== 'food') return false;
         if (state.category === 'drink' && brand.category !== 'drink') return false;
+        if (state.category === 'cvs' && brand.category !== 'cvs') return false;
         if (state.category === 'favorite' && !state.favorites.includes(brand.id)) return false;
 
         const brandDeals = getDealsByBrand(brand.id);
@@ -828,7 +852,6 @@
         return true;
       });
 
-      // 排序
       if (state.sort === 'rank') {
         filtered.sort((a, b) => {
           if (a.rank !== b.rank) return a.rank - b.rank;
@@ -865,10 +888,7 @@
         const deals = getDealsByBrand(brand.id);
         const primaryDeal = deals[0];
         const isFav = state.favorites.includes(brand.id);
-        const catLabel = brand.category === 'food' ? '連鎖飲食' : '手搖飲';
-        const catClass = brand.category === 'food'
-          ? 'bg-orange-50 text-orange-700'
-          : 'bg-amber-50 text-amber-800';
+        const catMeta = getCategoryMeta(brand.category);
         const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(brand.name + ' 優惠 買一送一')}`;
 
         return `
@@ -882,8 +902,8 @@
                   <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-md text-[11px] font-extrabold ${brand.rank <= 10 ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-sm' : 'bg-stone-100 text-stone-700'}">
                     NO.${brand.rank}
                   </span>
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${catClass}">
-                    ${catLabel}
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${catMeta.badgeClass}">
+                    ${catMeta.label}
                   </span>
                 </div>
 
@@ -917,6 +937,7 @@
                   <p class="text-xs font-bold text-stone-800 leading-snug line-clamp-2">
                     ${escapeHtml(primaryDeal.title)}
                   </p>
+                  ${primaryDeal.code ? `<p class="text-[10px] font-bold font-mono text-orange-700 mt-1">優惠碼：${escapeHtml(primaryDeal.code)}</p>` : ''}
                   ${deals.length > 1 ? `<p class="text-[10px] font-semibold text-orange-600 mt-1">另有 ${deals.length - 1} 筆優惠活動…</p>` : ''}
                 </div>
               ` : `
@@ -957,7 +978,7 @@
       state.currentModalBrandId = brandId;
 
       document.getElementById('modalRankBadge').textContent = `NO.${brand.rank}`;
-      document.getElementById('modalCategoryBadge').textContent = brand.category === 'food' ? '連鎖飲食' : '連鎖手搖飲';
+      document.getElementById('modalCategoryBadge').textContent = getCategoryMeta(brand.category).label;
       document.getElementById('modalBrandName').textContent = brand.name;
       document.getElementById('modalBrandDesc').textContent = brand.desc;
       document.getElementById('modalSearchLink').href = `https://www.google.com/search?q=${encodeURIComponent(brand.name + ' 優惠 買一送一')}`;

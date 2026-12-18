@@ -205,6 +205,7 @@
           <button data-tag="第二杯/份半價" onclick="setTag('第二杯/份半價')" class="tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">第二杯/份半價</button>
           <button data-tag="折扣券" onclick="setTag('折扣券')" class="tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">折扣券</button>
           <button data-tag="常態/會員優惠" onclick="setTag('常態/會員優惠')" class="tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">常態/會員優惠</button>
+          <button data-tag="has_code" onclick="setTag('has_code')" class="tag-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">🎟️ 有優惠碼</button>
         </div>
 
         <!-- 排序與勾選開關 -->
@@ -834,7 +835,11 @@
 
         if (state.onlyActive && brandDeals.length === 0) return false;
 
-        if (state.tag !== 'all') {
+        if (state.tag === 'has_code') {
+           // 只保留有抓到優惠碼（非空字串）的品牌
+           const hasCode = brandDeals.some(d => d.code && d.code.trim() !== '');
+           if (!hasCode) return false;
+         } else if (state.tag !== 'all') {
           const hasTag = brandDeals.some(d => d.tag === state.tag);
           if (!hasTag) return false;
         }

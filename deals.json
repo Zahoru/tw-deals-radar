@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-18 23:52",
+  "updated_at": "2026-12-18 23:59",
   "mode": "cross-check",
   "stats": {
     "total": 139,
-    "verified_both": 40,
+    "verified_both": 41,
     "official_only": 45,
-    "news_only": 54,
+    "news_only": 53,
     "with_code": 3
   },
   "deals": [
@@ -237,6 +237,17 @@
       "source_type": "both",
       "verified": true,
       "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFA2a1UxNmlpQXBsWXI4YWplRm45U0FEZFRrT0dTVlFKaWd5ZGtMb1lraGZYV0FUa01qVHA2ODRqbTZUOEJLN2JiSXFrT2E?oc=5"
+    },
+    {
+      "brand": "CoCo",
+      "title": "今天喝！星巴克、CoCo都可買1送1 大苑子抽1公斤草莓",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQZ2trYmt0X3IzN3pkOWpoM1Jhall2YTRUTEF5azVHbEZ1di1iSEhIVnpJbjRCLW5SSFRZeXZ0NmI0WUtvXzdZX2lfMkkzOGFWNEpSX3FGNFBKM3pvRXY4T1JEeGRHZDhiU19HNDRzQjdKSVYwdGo3TEl4WkJ6dVpyYzVUVW1GRnpEVk94TVc3b19faWg4YmpFM0otYnZIS253TEhZTGZJNkJMSkVCekdoODc3ZzBLUkpIUHBoZkhJS3ZsQW9YdWpPd3dGVXJoUE80TnFLSUFCcG01eGFTQ3QtdzA1RHlZUUt2ZlA0YlAzWm0yQmktcEJaZnllZldkSWFJTUJ2ZTZwTW9BQUlxdVNFbkxQNUNvQU9WVC1yOE9JWk1xSDJGMTV6dHlKQlRQNDc4NWN5Q0lHMUM?oc=5",
+      "source_type": "both",
+      "verified": true,
+      "news_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1SMkJaMHVteXJ4YWpwUVVFUEdVbGQzMXFRRXBHYVVqQldhM2NfT0VMOWN0UXhRS205YlpyOXBOT1c1M1hNT196UEVYNzc2amZMQ0huUTRhV1ZRQlJ5SjhZWHczSG81OEVwWFBiRFlB?oc=5"
     },
     {
       "brand": "7-ELEVEN",
@@ -871,21 +882,21 @@
     },
     {
       "brand": "全家",
-      "title": "餃皮Q彈 鮮甜多汁推薦",
+      "title": "熊熊 抽取式衛生紙推薦",
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOEtFWEg3YTZUUFpVRUFjNGx4SDU3U1ZiQ3ktUTZaOEo4UVdveUM3VFFrYW12NUZkUGpSM3FSVlpScU5BUWlEdXRSSlFtUkRMeWpIRTdXenFqbFpFQ1dRdzJOdG14dmhYbVQ1X0xYWWZoV3dHcGJOdTN1cS1HWDdqc2Q1OWpzODhjMFA5QmdJTENpSFNVVXY1QXc4RDJCdWxyQThxT2RTbVlaS1hzTFQ2aEdTaVQ0cG1lZUVRY1ZvWXZBR2kxR1o5Sw?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNYVlwN0tfWlBiWWkzeHhtcXFCdHplVmRjcjFjVTdVYkF5ZXlOZlJwU0N0LWVUNjliQ1B6ZFZPNlNTMVRXblI4bXVHZ1VpYVQ0amFfTi1iVWJJZXNXUjN3aUhzODlYTGtWbnJoM3dYYmlFRkpuRExUTGgwZ0t0aWZXSWRHaVo2MXZid0NteEdLWFdaaXNqWUJGM011WDVEby00cFpCTnh5akwyYkJlMTBtT0tlQUdYc3JnUkg0T0VsYXRnXzhSWDJGX3hTdmdhSk54MXJZ?oc=5",
       "source_type": "official",
       "verified": false
     },
     {
       "brand": "全家",
-      "title": "KINYO 按摩器推薦",
+      "title": "餃皮Q彈 鮮甜多汁推薦",
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQnhkc2FFdWp6bzl5a1RuWjJlX3FGUmFRX2Q3YVhPRldlbkJOLW02SVhVOVdTdi1qZ0VXdXZIdVdsSVRpMUhEa3V6bWFubkFISkhRdU1na3NybWswVjFYekVDV0N4R0o0d2FIVU9MRGRGNV9PZlA4OEozd2IwSDVIVjY4aTZwR3BITWs4X21yMU5RX24tekhTRVJyNWk5dzFTVjhBUm1kelBTZw?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOEtFWEg3YTZUUFpVRUFjNGx4SDU3U1ZiQ3ktUTZaOEo4UVdveUM3VFFrYW12NUZkUGpSM3FSVlpScU5BUWlEdXRSSlFtUkRMeWpIRTdXenFqbFpFQ1dRdzJOdG14dmhYbVQ1X0xYWWZoV3dHcGJOdTN1cS1HWDdqc2Q1OWpzODhjMFA5QmdJTENpSFNVVXY1QXc4RDJCdWxyQThxT2RTbVlaS1hzTFQ2aEdTaVQ0cG1lZUVRY1ZvWXZBR2kxR1o5Sw?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -1001,16 +1012,6 @@
     },
     {
       "brand": "大苑子",
-      "title": "今天喝！星巴克、CoCo都可買1送1 大苑子抽1公斤草莓",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQZ2trYmt0X3IzN3pkOWpoM1Jhall2YTRUTEF5azVHbEZ1di1iSEhIVnpJbjRCLW5SSFRZeXZ0NmI0WUtvXzdZX2lfMkkzOGFWNEpSX3FGNFBKM3pvRXY4T1JEeGRHZDhiU19HNDRzQjdKSVYwdGo3TEl4WkJ6dVpyYzVUVW1GRnpEVk94TVc3b19faWg4YmpFM0otYnZIS253TEhZTGZJNkJMSkVCekdoODc3ZzBLUkpIUHBoZkhJS3ZsQW9YdWpPd3dGVXJoUE80TnFLSUFCcG01eGFTQ3QtdzA1RHlZUUt2ZlA0YlAzWm0yQmktcEJaZnllZldkSWFJTUJ2ZTZwTW9BQUlxdVNFbkxQNUNvQU9WVC1yOE9JWk1xSDJGMTV6dHlKQlRQNDc4NWN5Q0lHMUM?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "CoCo",
       "title": "今天喝！星巴克、CoCo都可買1送1 大苑子抽1公斤草莓",
       "type": "買一送一",
       "end_date": "近期",
@@ -1141,16 +1142,6 @@
     },
     {
       "brand": "八曜和茶",
-      "title": "「八曜和茶」台北首店終於來了！這天旗內湖江南街，「柚香覺醒307」買…",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAtcGg4UEpqZVJNYlpobXJfMnJhV2t5dEFMZnBMbEkzYTZSeWUyaHBJUnVmbU0yUF9EbW9xQmE4U0V4TWlBYUdyZE1mb2lsNThMdG9BOA?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "八曜和茶",
       "title": "草莓手搖冬季新品登場 大苑子12月12日開賣、八曜和茶、CoCo優惠…",
       "type": "常態/會員優惠",
       "end_date": "近期",
@@ -1176,6 +1167,16 @@
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBlRUFZcXhMUWJVRVpXTWpQVV9EeXRqa1lGdGlFVTRhNWpSZVVPRGxBQTNPWWNLejVHSlhWUm1KczlfQnM2SVh3UmlaWU1vWFE?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
+      "brand": "85度C",
+      "title": "天冷喝熱飲！CoCo都可買1送1、2杯70元快搶 85度C暖飲50元…",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1SMkJaMHVteXJ4YWpwUVVFUEdVbGQzMXFRRXBHYVVqQldhM2NfT0VMOWN0UXhRS205YlpyOXBOT1c1M1hNT196UEVYNzc2amZMQ0huUTRhV1ZRQlJ5SjhZWHczSG81OEVwWFBiRFlB?oc=5",
       "source_type": "news",
       "verified": false
     },

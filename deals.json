@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-18 23:43",
+  "updated_at": "2026-12-18 23:52",
   "mode": "cross-check",
   "stats": {
     "total": 139,
-    "verified_both": 39,
+    "verified_both": 40,
     "official_only": 45,
-    "news_only": 55,
-    "with_code": 4
+    "news_only": 54,
+    "with_code": 3
   },
   "deals": [
     {
@@ -27,16 +27,6 @@
       "end_date": "近期",
       "code": "27358",
       "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1wZGhNYTN1YXhpSDVBcjBmX0RvdXpuZHdCNmpFUUVsbmNUUzRBY05TdWJBc09jb2NqVi1Tek9uTEY3VlhlNUxfTDBxVVlUUnli?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "必勝客",
-      "title": "94116-APP專屬-雙12限定！醬燒鮮蛤/炙燒豬肉/熱帶鳳梨 $…",
-      "type": "折扣券",
-      "end_date": "近期",
-      "code": "94116",
-      "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE90YUVzZWRPMmxNRVhXNHBnaEdLVGZxY1hZbE53ak85bWJwSnBPLVJTaXhOZU5WYjg2cEtnTHp4azVXNURCOFB5Y1dPa3hkdFlsLXpaUGRyUnpHby1QMHlwYzltbk1vZnhIekN4Rmlkbm9zZFd0bmxtMg?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -202,7 +192,7 @@
       "source_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE94S1ItZGdpd2UwU3RnVmRiOUFGcXlXZ01ERzRzQ2hleFZrWW5INkYyMUhZLWU2YVk0NFFjQU51V1FuRHVrWlE0QUlIWHVJdlh5cVZGelYxOWNJZUZXUTRBZFQwaUg4S0NvbUJz?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9TZmxaVHlPSmVoMmZVOE83V1lWYlY3SEVubVhXWTUwd01CRVRkWnc5RV9tSDM1YlhtLU84ZzNsLTJXYmpYNmgtNtIBTEFVX3lxTE1KN0RST19tZzlYMW9Ua2VzLTF1eU01ZXFjdVhxc2JPNUpMSW5yLXJXRFlGV2pENEUxZ1VDR2VWQlNYQWlsQU15MlM4RW0?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9lb0I1ck9PajBNVWpjZjJpZTA0NFlNLXhLdHZiNFVtYUdiS1F6WlQtXzF4eGtrNldLNzNHS3d0RklVclJDa0JOT2ZCaVVjUQ?oc=5"
     },
     {
       "brand": "星巴克",
@@ -280,6 +270,17 @@
       "source_type": "both",
       "verified": true,
       "news_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5fOGpNNDFhaGFzcTByOEU3dk9MUjY0YlMxeE5HdlcwQVVWN3ZfRlU2UE1YZ2ZTN1J6ajBCN3daQ3pVb29HOVBzUmExYnQxZw?oc=5"
+    },
+    {
+      "brand": "星巴克",
+      "title": "星巴克買一送一「限時1天」！太妃核果那堤、棉花糖燕麥摩卡、香烤蘋果那…",
+      "type": "買一送一",
+      "end_date": "12-7",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUzdwcmJzVWxnNDNLSGx1VFNOOVFiLXZBckxWM3NEZWNfQlpYaFhyUkJkMHcyVTU2NWgwNENwU0c0NnhYR0Z0dEdwUFprQVBpYzJRNFZkdnZwRERVZFF0QTdUb0Z2RDI0a2hBYjdWbFVBZ0lNVnZNaXRJaTlIQnA5OQ?oc=5",
+      "source_type": "both",
+      "verified": true,
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5ucld6c21oVjNXT3IzYUZGYXRlWlVBeVNGNHEydDJDbS00TXFPa0x6NFpjSDl3c2thVTFYY2o1WWpabWJERUJPU2pOUFg?oc=5"
     },
     {
       "brand": "漢堡王",
@@ -620,6 +621,16 @@
     },
     {
       "brand": "必勝客",
+      "title": "APP專屬-雙12限定！醬燒鮮蛤/炙燒豬肉/熱帶鳳梨 $199",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9sNHctZDJfcmZiWWhzSXJtaU45ZTZ5bmNrYmtoOGVZQnp1aUlnZGQ5MU1fVjFRMHlSZndSd05aa3Ayczl1b1VNalphYVNPdnhzZUtyb0tKaVlTdUFlc0xzNHdtQlVfUFdQ?oc=5",
+      "source_type": "official",
+      "verified": false
+    },
+    {
+      "brand": "必勝客",
       "title": "指定口味個人比薩買二送一 特惠$219",
       "type": "常態/會員優惠",
       "end_date": "近期",
@@ -860,21 +871,21 @@
     },
     {
       "brand": "全家",
-      "title": "熊熊 抽取式衛生紙推薦",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNYVlwN0tfWlBiWWkzeHhtcXFCdHplVmRjcjFjVTdVYkF5ZXlOZlJwU0N0LWVUNjliQ1B6ZFZPNlNTMVRXblI4bXVHZ1VpYVQ0amFfTi1iVWJJZXNXUjN3aUhzODlYTGtWbnJoM3dYYmlFRkpuRExUTGgwZ0t0aWZXSWRHaVo2MXZid0NteEdLWFdaaXNqWUJGM011WDVEby00cFpCTnh5akwyYkJlMTBtT0tlQUdYc3JnUkg0T0VsYXRnXzhSWDJGX3hTdmdhSk54MXJZ?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "全家",
       "title": "餃皮Q彈 鮮甜多汁推薦",
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOEtFWEg3YTZUUFpVRUFjNGx4SDU3U1ZiQ3ktUTZaOEo4UVdveUM3VFFrYW12NUZkUGpSM3FSVlpScU5BUWlEdXRSSlFtUkRMeWpIRTdXenFqbFpFQ1dRdzJOdG14dmhYbVQ1X0xYWWZoV3dHcGJOdTN1cS1HWDdqc2Q1OWpzODhjMFA5QmdJTENpSFNVVXY1QXc4RDJCdWxyQThxT2RTbVlaS1hzTFQ2aEdTaVQ0cG1lZUVRY1ZvWXZBR2kxR1o5Sw?oc=5",
+      "source_type": "official",
+      "verified": false
+    },
+    {
+      "brand": "全家",
+      "title": "KINYO 按摩器推薦",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQnhkc2FFdWp6bzl5a1RuWjJlX3FGUmFRX2Q3YVhPRldlbkJOLW02SVhVOVdTdi1qZ0VXdXZIdVdsSVRpMUhEa3V6bWFubkFISkhRdU1na3NybWswVjFYekVDV0N4R0o0d2FIVU9MRGRGNV9PZlA4OEozd2IwSDVIVjY4aTZwR3BITWs4X21yMU5RX24tekhTRVJyNWk5dzFTVjhBUm1kelBTZw?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -1259,16 +1270,6 @@
       "verified": false
     },
     {
-      "brand": "星巴克",
-      "title": "星巴克買一送一「限時1天」！太妃核果那堤、棉花糖燕麥摩卡、香烤蘋果那…",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUzdwcmJzVWxnNDNLSGx1VFNOOVFiLXZBckxWM3NEZWNfQlpYaFhyUkJkMHcyVTU2NWgwNENwU0c0NnhYR0Z0dEdwUFprQVBpYzJRNFZkdnZwRERVZFF0QTdUb0Z2RDI0a2hBYjdWbFVBZ0lNVnZNaXRJaTlIQnA5OQ?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
       "brand": "85度C",
       "title": "平安夜大優惠！85度C大杯咖啡第二杯30元、麵包坊全品項麵包第2件半…",
       "type": "第二杯/份半價",
@@ -1400,21 +1401,21 @@
     },
     {
       "brand": "全家",
-      "title": "限5天！7-11買一送一 全家半價餅乾15元、美廉社大罐洗碗精34元…",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5TS2NtV09VZGdjdjdrLUgzbFhuTXNRMkhyTFBNNWJtUEEzNlVtbV9TNUVQQ254OFdKcFpuUkZYeWp1ZktxeVlBSmVTTy0?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "全家",
       "title": "霜淇淋買1送1來了！萊爾富雪糕買2送2 全家2支只要55元",
       "type": "買一送一",
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9FbDVrdEJCVzVDNXc4R3NwMXZLMXBCdkpVUnF0MkJZa2xtbTV1MldjMlFnMjZRQndoVG5TVVFwOEFDV0Fic0t4NGVrZ0dVMDZB?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
+      "brand": "全家",
+      "title": "限5天！7-11買一送一 全家半價餅乾15元、美廉社大罐洗碗精34元…",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5TS2NtV09VZGdjdjdrLUgzbFhuTXNRMkhyTFBNNWJtUEEzNlVtbV9TNUVQQ254OFdKcFpuUkZYeWp1ZktxeVlBSmVTTy0?oc=5",
       "source_type": "news",
       "verified": false
     },

@@ -18,63 +18,63 @@
       c.height = 180;
       const ctx = c.getContext('2d');
 
-      // 1. 橘色漸層背景（不設圓角，交給 iOS 自動裁切）
+      // 1. 橘色漸層背景
       const bg = ctx.createLinearGradient(0, 0, 180, 180);
       bg.addColorStop(0, '#f97316');
       bg.addColorStop(1, '#ea580c');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 180, 180);
 
-      // 2. 黃色吸管
-      ctx.save();
-      ctx.translate(96, 28);
-      ctx.rotate(0.2);
+      // 2. 上層麵包（金黃半圓弧）
       ctx.fillStyle = '#fde047';
       ctx.beginPath();
-      ctx.roundRect(-6, 0, 12, 46, 5);
+      ctx.moveTo(38, 86);
+      ctx.quadraticCurveTo(38, 42, 90, 42);
+      ctx.quadraticCurveTo(142, 42, 142, 86);
+      ctx.closePath();
       ctx.fill();
-      ctx.restore();
 
-      // 3. 白色杯身外框
+      // 3. 白色芝麻
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.moveTo(54, 62);
-      ctx.lineTo(126, 62);
-      ctx.lineTo(116, 142);
-      ctx.quadraticCurveTo(114, 152, 104, 152);
-      ctx.lineTo(76, 152);
-      ctx.quadraticCurveTo(66, 152, 64, 142);
-      ctx.closePath();
-      ctx.fill();
-
-      // 4. 杯蓋橫條
-      ctx.beginPath();
-      ctx.roundRect(48, 56, 84, 14, 7);
-      ctx.fill();
-
-      // 5. 杯內奶茶液面
-      ctx.fillStyle = '#fdba74';
-      ctx.beginPath();
-      ctx.moveTo(62, 92);
-      ctx.lineTo(118, 92);
-      ctx.lineTo(111, 138);
-      ctx.quadraticCurveTo(110, 144, 103, 144);
-      ctx.lineTo(77, 144);
-      ctx.quadraticCurveTo(70, 144, 69, 138);
-      ctx.closePath();
-      ctx.fill();
-
-      // 6. 黑色珍珠
-      ctx.fillStyle = '#1c1917';
-      const pearls = [
-        [78, 134], [90, 136], [102, 134],
-        [84, 124], [96, 124]
+      const seeds = [
+        [66, 60], [84, 54], [102, 58],
+        [76, 72], [96, 70], [116, 68]
       ];
-      for (const [x, y] of pearls) {
+      for (const [x, y] of seeds) {
         ctx.beginPath();
-        ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+        ctx.ellipse(x, y, 4.5, 2.5, -0.3, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      // 4. 生菜（亮綠波浪）
+      ctx.fillStyle = '#4ade80';
+      ctx.beginPath();
+      ctx.roundRect(34, 88, 112, 12, 6);
+      ctx.fill();
+
+      // 5. 起司（鮮黃融化一角）
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.roundRect(38, 100, 104, 8, 4);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(106, 100);
+      ctx.lineTo(126, 100);
+      ctx.lineTo(116, 114);
+      ctx.closePath();
+      ctx.fill();
+
+      // 6. 漢堡肉排（深咖啡）
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath();
+      ctx.roundRect(36, 108, 108, 18, 8);
+      ctx.fill();
+
+      // 7. 下層麵包（金黃圓角）
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.roundRect(38, 128, 104, 18, [4, 4, 12, 12]);
+      ctx.fill();
 
       const dataUrl = c.toDataURL('image/png');
       document.getElementById('faviconLink').href = dataUrl;

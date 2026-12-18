@@ -529,7 +529,7 @@
     let state = {
       search: '',
       category: 'all', // 'all' | 'food' | 'drink' | 'cvs' | 'favorite'
-      tag: 'all',      // 'all' | '買一送一' | '第二杯/份半價' | '折扣券' | '常態/會員優惠'
+      tag: 'all',      // 'all' | '買一送一' | '第二杯/份半價' | '折扣券' | '常態/會員優惠' | 'has_code'
       onlyActive: false,
       sort: 'rank',    // 'rank' | 'expiring'
       favorites: loadFromStorage(STORAGE_FAVS_KEY, []),
@@ -654,7 +654,7 @@
             code: d.code || '',
             conditions: d.conditions || (data.updated_at ? `自動情報來源更新於 ${data.updated_at}，詳細規則與適用門市請點擊下方新聞連結確認。` : '詳細規則請依各品牌官方公告為準。'),
             sourceUrl: d.source_url || d.sourceUrl || '',
-            isLive: true
+            isLive: true,
             sourceType: d.source_type || 'news',
             verified: Boolean(d.verified),
             newsUrl: d.news_url || '',
@@ -836,10 +836,10 @@
         if (state.onlyActive && brandDeals.length === 0) return false;
 
         if (state.tag === 'has_code') {
-           // 只保留有抓到優惠碼（非空字串）的品牌
-           const hasCode = brandDeals.some(d => d.code && d.code.trim() !== '');
-           if (!hasCode) return false;
-         } else if (state.tag !== 'all') {
+          // 只保留有抓到優惠碼（非空字串）的品牌
+          const hasCode = brandDeals.some(d => d.code && d.code.trim() !== '');
+          if (!hasCode) return false;
+        } else if (state.tag !== 'all') {
           const hasTag = brandDeals.some(d => d.tag === state.tag);
           if (!hasTag) return false;
         }
@@ -1014,13 +1014,13 @@
                   ${escapeHtml(deal.tag)}
                 </span>
                 ${deal.isLive
-                 ? (deal.verified
-                     ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">✅ 官網×新聞雙確認</span>'
-                     : (deal.sourceType === 'official'
-                         ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800">🏛️ 官網公告</span>'
-                         : '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-orange-100 text-orange-800">📰 新聞情報</span>'))
-                   : '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">本機回報</span>'
-                 }
+                  ? (deal.verified
+                      ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">✅ 官網×新聞雙確認</span>'
+                      : (deal.sourceType === 'official'
+                          ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800">🏛️ 官網公告</span>'
+                          : '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-orange-100 text-orange-800">📰 新聞情報</span>'))
+                  : '<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-100 text-emerald-800">本機回報</span>'
+                }
               </div>
               ${deal.endDate ? `<span class="text-xs font-semibold text-stone-500">${escapeHtml(formatShortDate(deal.endDate))}</span>` : ''}
             </div>

@@ -10,11 +10,15 @@ from datetime import datetime, timezone, timedelta
 TW_TZ = timezone(timedelta(hours=8))
 TODAY_STR = datetime.now(TW_TZ).strftime("%Y-%m-%d")
 
-# Google News RSS 搜尋來源
+# Google News RSS 搜尋來源（涵蓋飲料、速食、火鍋、燒肉、壽司、咖啡與懶人包）
 RSS_URLS = [
-    "https://news.google.com/rss/search?q=%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80+%E9%A3%B2%E6%96%99+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
-    "https://news.google.com/rss/search?q=%E6%89%8B%E6%90%96%E9%A3%B2+%E5%84%AA%E6%83%A0+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
-    "https://news.google.com/rss/search?q=%E9%BA%A5%E7%95%B6%E5%8B%9E+OR+%E8%82%AF%E5%BE%B7%E5%9F%BA+OR+%E6%98%9F%E5%B7%B4%E5%85%8B+%E5%84%AA%E6%83%A0+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+    "https://news.google.com/rss/search?q=%E8%B2%B7%E4%B8%80%E9%80%81%E4%B8%80+%E9%A3%B2%E6%96%99+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+    "https://news.google.com/rss/search?q=%E6%89%8B%E6%90%96%E9%A3%B2+%E5%84%AA%E6%83%A0+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+    "https://news.google.com/rss/search?q=%E9%80%9F%E9%A3%9F+%E5%84%AA%E6%83%A0+OR+%E5%84%AA%E6%83%A0%E5%88%B8+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+    "https://news.google.com/rss/search?q=%E7%81%AB%E9%8D%8B+OR+%E7%87%92%E8%82%89+OR+%E5%A3%BD%E5%8F%B8+%E5%84%AA%E6%83%A0+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+    "https://news.google.com/rss/search?q=%E6%98%9F%E5%B7%B4%E5%85%8B+OR+%E8%B7%AF%E6%98%93%E8%8E%8E+OR+85%E5%BA%A6C+OR+cama+%E5%84%AA%E6%83%A0+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+    "https://news.google.com/rss/search?q=%E5%BF%85%E5%8B%9D%E5%AE%A2+OR+%E6%8B%BF%E5%9D%A1%E9%87%8C+OR+%E6%BC%A2%E5%A0%A1%E7%8E%8B+OR+%E6%91%A9%E6%96%AF+%E5%84%AA%E6%83%A0+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+    "https://news.google.com/rss/search?q=%E5%84%AA%E6%83%A0%E6%87%B6%E4%BA%BA%E5%8C%85+%E9%A4%90%E9%A3%B2+OR+%E7%BE%8E%E9%A3%9F+when:14d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
 ]
 
 # 100 大品牌關鍵字（供 B 方案純 Python 備援比對）
@@ -31,7 +35,12 @@ BRANDS = [
     "發發", "甲文青", "有飲", "水巷茶弄", "紅太陽", "布萊恩紅茶", "樺達奶茶", "阿甘綠茶", "叮哥"
 ]
 
-def fetch_rss_items(urls: list[str], limit_per_feed: int = 15) -> list[dict]:
+# 優惠關鍵字（供 B 方案篩選標題）
+DEAL_KEYWORDS = ("買一送一", "買1送1", "半價", "優惠", "免費", "折", "特價", "送")
+
+
+def fetch_rss_items(urls: list[str], limit_per_feed: int = 30) -> list[dict]:
+    """抓取多個 Google News RSS 來源並去除重複標題"""
     items = []
     seen = set()
     headers = {"User-Agent": "Mozilla/5.0"}
@@ -52,8 +61,10 @@ def fetch_rss_items(urls: list[str], limit_per_feed: int = 15) -> list[dict]:
             print(f"[警告] RSS 讀取失敗: {e}")
     return items
 
+
 # --- 方案 A：OpenRouter AI 解析 ---
 def parse_with_openrouter(news_items: list[dict], api_key: str) -> list[dict]:
+    """呼叫 OpenRouter 免費模型將新聞標題整理成結構化 JSON"""
     url = "https://openrouter.ai/api/v1/chat/completions"
     prompt = f"""
 今天是 {TODAY_STR}。請從以下台灣新聞標題中，篩選出連鎖餐飲與手搖飲的「優惠活動」，整理成合法的 JSON 陣列。
@@ -94,39 +105,50 @@ def parse_with_openrouter(news_items: list[dict], api_key: str) -> list[dict]:
     deals = json.loads(content)
     return deals if isinstance(deals, list) else []
 
+
 # --- 方案 B：純 Python 規則備援 ---
 def detect_deal_type(text: str) -> str:
+    """依標題關鍵字分類優惠類型"""
     if "買一送一" in text or "買1送1" in text:
         return "買一送一"
-    if any(k in text for k in ["第二杯半價", "第2杯半價", "第二份半價", "第2份半價", "半價"]):
+    if any(k in text for k in ("第二杯半價", "第2杯半價", "第二份半價", "第2份半價", "半價")):
         return "第二杯/份半價"
-    if any(k in text for k in ["優惠券", "折扣碼", "代碼", "現折", "現省", "折價"]):
+    if any(k in text for k in ("優惠券", "折扣碼", "代碼", "現折", "現省", "折價")):
         return "折扣券"
     return "常態/會員優惠"
 
+
 def extract_end_date(text: str) -> str:
+    """從標題擷取日期（格式：MM-DD）"""
     m = re.search(r"(\d{1,2}/\d{1,2})", text)
     return m.group(1).replace("/", "-") if m else "近期"
 
+
 def parse_with_rules(news_items: list[dict]) -> list[dict]:
+    """純 Python 關鍵字比對，支援同一則懶人包新聞配對多個品牌"""
     deals = []
-    seen_brands = set()
+    seen_brand_titles = set()
     for item in news_items:
         title = item["title"]
-        if not any(k in title for k in ["買一送一", "買1送1", "半價", "優惠", "免費", "折"]):
+        if not any(k in title for k in DEAL_KEYWORDS):
             continue
+        title_lower = title.lower()
         for brand in BRANDS:
-            if brand.lower() in title.lower() and brand not in seen_brands:
-                seen_brands.add(brand)
+            if brand.lower() in title_lower:
+                key = (brand, title)
+                if key in seen_brand_titles:
+                    continue
+                seen_brand_titles.add(key)
                 deals.append({
                     "brand": brand,
-                    "title": title[:26] + ("…" if len(title) > 26 else ""),
+                    "title": title[:32] + ("…" if len(title) > 32 else ""),
                     "type": detect_deal_type(title),
                     "end_date": extract_end_date(title),
                     "source_url": item["link"],
                 })
-                break
+                # 不中斷迴圈，讓懶人包內提到的其他品牌也能一併收錄
     return deals
+
 
 def main():
     print(f"開始抓取優惠情報 ({TODAY_STR})...")
@@ -161,6 +183,7 @@ def main():
     }
     with open("deals.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
+
 
 if __name__ == "__main__":
     main()

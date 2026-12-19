@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 10:44",
+  "updated_at": "2026-12-19 11:45",
   "mode": "cross-check",
   "stats": {
     "total": 126,
@@ -225,7 +225,7 @@
       "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOc1Y5bzh4dHV3akFWUlBYa0NrSXFFcUEtcnpzOUNWWW94eG1jM2pkdzhFNXVvRTRXZlBDZHFHcGZaZ1Y1aGw3WUZOaUtZM3d4V191cUFpcHhkNl9zbWlPNUxJM05hQzVfRUJrcURYZU9LdDFfSjBreER6ZXRUZmt2S0R1OC0tckFhYXhiZEcyeC1RbENJdFNBQ1BJeFcxUDVtMjBGbzVLWmtTYjBsUUNMU2hGVHR4VnEtZVBsejkwTDBVb3c?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE8yRXRNTzRMbUdvcElYLVQwWkxManFaZkJEUGJFRWFmcVVGTmNnc01pT3doaTd3U3I5MUVVOFozNjJMcW5yZWc2dWU0azM?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1fTkd3WWhETmxwdTBGWUlWNkZoUTczeURtNURMc2diU1Z1dk4wbXhvUzBLRDV0WWxGVnlUUjZqWmlMU3RSMkRrR0xyTHk?oc=5"
     },
     {
       "brand": "必勝客",
@@ -507,21 +507,21 @@
     },
     {
       "brand": "麥當勞",
-      "title": "外酥內綿，飽滿內餡，五七地瓜球期間限定",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1ibzJNWS1HNlMwRE1nbEJmNUlVV3hUM0xlS2pZa3F5ZURiTHpIaXQ4WUsxT0d2Wm9EZUEtaF9Na0VBMDFrZDZmNkpkR0thSUs0azUzaTRCM29nUVg5bVl2TGhJN2loYTE4ZVVrNERzbVpfX05oSzhINVV3?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "麥當勞",
       "title": "明太子鮭魚堡【奢華海陸饗宴】限時邀您入席！",
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA1TkljSENBMms3YXBOZllqWWltbzlKbVhlZHBRQTFITkJfX0FxRUJ2V1FGbHJTXzl5S1JRXzRldmUzSGtSQUtmc1lFXzBFUFlxSzdJckEzQnZCNDI2UFFEY1dfOVBUNy10ak5pV25oUlUxYlNC?oc=5",
+      "source_type": "official",
+      "verified": false
+    },
+    {
+      "brand": "麥當勞",
+      "title": "外酥內綿，飽滿內餡，五七地瓜球期間限定",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1ibzJNWS1HNlMwRE1nbEJmNUlVV3hUM0xlS2pZa3F5ZURiTHpIaXQ4WUsxT0d2Wm9EZUEtaF9Na0VBMDFrZDZmNkpkR0thSUs0azUzaTRCM29nUVg5bVl2TGhJN2loYTE4ZVVrNERzbVpfX05oSzhINVV3?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -827,6 +827,16 @@
     },
     {
       "brand": "全家",
+      "title": "蒜香 佐餐推薦",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSG9yLU5IWlpmRGNmRkQyekQ4XzU3X3VKUlFwaEJnSnRsWld3Wk0yWmhlSW91cnZuNU4wQXE1QmtZcTB5ZUxtejEtcE5zdDlNMjZncUJXeTRVSG95QTdaUFRLaWl2bkNBdDdQMkZFcVpqMDRaRXhEdzRhak9lY2pKNXpqaHJ3N2JYYnlOalEtMTBDRkFDZzRJQVVmaDBTNVJQa01J?oc=5",
+      "source_type": "official",
+      "verified": false
+    },
+    {
+      "brand": "全家",
       "title": "熊熊 抽取式衛生紙推薦",
       "type": "常態/會員優惠",
       "end_date": "近期",
@@ -842,16 +852,6 @@
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZk5RN3M5RXRveUlXaVJGWXllYnp3UmVhX1k0R1VfV1lFZmg2MkI4R3FScWFfcUh2dEd6NmJSS254allYc0tpYTNMd0JxRGhIWnM0cE81WXQ1cmNTWUVSNHlwQ0dMQUJNX25wMmM2Rjk3WXI2Q1hOMXkzV3V3ZlUyVnA1VkxYVnNVUDB0V3RXLTdGYkJHbk1raDZQd1k5SUlzZWV0RlZTeE5TOEY2VVdz?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "全家",
-      "title": "餃皮Q彈 鮮甜多汁推薦",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOEtFWEg3YTZUUFpVRUFjNGx4SDU3U1ZiQ3ktUTZaOEo4UVdveUM3VFFrYW12NUZkUGpSM3FSVlpScU5BUWlEdXRSSlFtUkRMeWpIRTdXenFqbFpFQ1dRdzJOdG14dmhYbVQ1X0xYWWZoV3dHcGJOdTN1cS1HWDdqc2Q1OWpzODhjMFA5QmdJTENpSFNVVXY1QXc4RDJCdWxyQThxT2RTbVlaS1hzTFQ2aEdTaVQ0cG1lZUVRY1ZvWXZBR2kxR1o5Sw?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -1147,6 +1147,16 @@
     },
     {
       "brand": "王品",
+      "title": "年底聚餐必收｜麻辣鍋／吃到飽／涮涮鍋／獨享鍋優惠總整理｜王品旗下滿千抽1元吃鍋、無老鍋餐券$1,999起、青花驕A5和牛四人餐$3,999、平日不限時$299起自助吧吃到飽，連SJ始源最愛鼎王也在列！",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMinAhBVV95cUxOYzJ1czFFenUzRHl0aHcxRGFEblVJeDk1YngwYjVUU1FzaXZ4MUptWTZQVWpCNks2RGVRRXlqTk5VSHV1U042WVU5bWNDcUhKeWRhdVlkWG4taHRlVVh0SG5pNVE0dU9HbVlVQUVjOEdaWkRGS1VFa1RscDd2SGlVMkNSZHFTZlVYdUNwZEFnaVoxWXEtRmYyQVJuNWNicVI4c2xUeFRvdkVCQzdGMldleDNlOGc1TTlBRzdyTkZUdGgxN2JERmtHMEdCWXNsd0hjSHBKTkV3UDRHX0hQSDNfZVRlcm1sX09ySVNJV25PWU9lODdrTFJHMmNZS0FiMlZQbVppQks2THNQVFcxbjNiWi10ZU42Zng0eWJrUFRjOXpQSTNBdzZvdDRjTGxKM1p2Z0xHaXNXdXNfZVhDeXBtODFWYm54MzFPVTF0dTZWeHBaODhfd3ZYQl92RGpzcTk3RUg1aG45UFlyQ3pic2pUWnNhNV9rdnAtSkxpeGdnRUtHNVg3ZzJmdEJycWtIZkxmTUNUa0Z6RmJuVlhkQXhRYnR4MU1WbTgyWE5Rd1RFOU1OVEo3OTBaRVFyY1h3c1dEMnV1Tmg4OWh2MkpweGVyV1FsNEJwX2YwOG4yUTVOb1NjeHhfb29FWm15VzY0NUpQeGR5azNkdEhKa3dwenVEbEJ6TzlsbEFKb0dSSXpDaUpqamdZX2p0SVMtNmxWMjBLcDExVVhpX0ZaQndJdDU2NFpjTTVCVWNIejE4MXI0dzZYMG5OTmdrTHJLd2hHaDZqaHVrVGlTOEdSOFNWaVlnWjNZczZ5a1FnZzIzYUJlN01xUDA1Vkd1c0ZUQmpJZmh5S3lyNjVQNHpZTUI0dU1aZDFVcktGMFVEYlV3MUVNZldjTFNKVFNSSGt4OVJHaS1BRjV2TzZYRVpJZzRGb2ZnWW9hX243RUNYU1dmOWpHUDdYdzAtWnluLVBEZ0JYTVlyRDlISzFvTWpRN1lHNVBwLTR1c1plRHN3cTNaQmVuVE0ybFJRVmEwUWtDdWhOUG5zeHhvRjlKWEdmVWN4MWNuZTJVTGNuSUQtOE1NbnRXQXp6LXU5SFFsZ2I4ZTBDSjRVc0VLOXZtZ01xZDR2VmpvZ0hiN2ZCLTZIRmpTTWI3QlBFdzZ4M0ZtRFNWZzljU0QxZzdKOF9zVkZUOTk4U3dyQ1VYYk4wTU03ZmhsY1RaMmIwZEwwUmpOcFNmZlBkZ2dwS05Camw5aDlNanJGaGU4NVZwQlh5Q0NndGdsa3paUnpOU2tOZzdIaVd2WU1oWkpiRmJodWgzS25SZE8xYzAzWnNydzBENExNcnBBVHZrWjZVQ3dBNC1KYTBBTDF0bnBmYlBwX3pzamdOX2lVS1lseUNhT3BVMlpvYlpQVw?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
+      "brand": "王品",
       "title": "免費吃龍蝦、海陸雙饗！王品４品牌推年末優惠，姓名對中「這４字」享75折",
       "type": "常態/會員優惠",
       "end_date": "近期",
@@ -1157,21 +1167,11 @@
     },
     {
       "brand": "王品",
-      "title": "年底聚餐必收｜麻辣鍋／吃到飽／涮涮鍋／獨享鍋優惠總整理｜王品旗下滿千抽1元吃鍋、無老鍋餐券$1,999起、青花驕A5和牛四人餐$3,999、平日不限時$299起自助吧吃到飽，連SJ始源最愛鼎王也在列！",
+      "title": "身分證對起來！5碼中任一數字「火鍋送整盤肉」 王品鐵板燒優惠",
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMinAhBVV95cUxOYzJ1czFFenUzRHl0aHcxRGFEblVJeDk1YngwYjVUU1FzaXZ4MUptWTZQVWpCNks2RGVRRXlqTk5VSHV1U042WVU5bWNDcUhKeWRhdVlkWG4taHRlVVh0SG5pNVE0dU9HbVlVQUVjOEdaWkRGS1VFa1RscDd2SGlVMkNSZHFTZlVYdUNwZEFnaVoxWXEtRmYyQVJuNWNicVI4c2xUeFRvdkVCQzdGMldleDNlOGc1TTlBRzdyTkZUdGgxN2JERmtHMEdCWXNsd0hjSHBKTkV3UDRHX0hQSDNfZVRlcm1sX09ySVNJV25PWU9lODdrTFJHMmNZS0FiMlZQbVppQks2THNQVFcxbjNiWi10ZU42Zng0eWJrUFRjOXpQSTNBdzZvdDRjTGxKM1p2Z0xHaXNXdXNfZVhDeXBtODFWYm54MzFPVTF0dTZWeHBaODhfd3ZYQl92RGpzcTk3RUg1aG45UFlyQ3pic2pUWnNhNV9rdnAtSkxpeGdnRUtHNVg3ZzJmdEJycWtIZkxmTUNUa0Z6RmJuVlhkQXhRYnR4MU1WbTgyWE5Rd1RFOU1OVEo3OTBaRVFyY1h3c1dEMnV1Tmg4OWh2MkpweGVyV1FsNEJwX2YwOG4yUTVOb1NjeHhfb29FWm15VzY0NUpQeGR5azNkdEhKa3dwenVEbEJ6TzlsbEFKb0dSSXpDaUpqamdZX2p0SVMtNmxWMjBLcDExVVhpX0ZaQndJdDU2NFpjTTVCVWNIejE4MXI0dzZYMG5OTmdrTHJLd2hHaDZqaHVrVGlTOEdSOFNWaVlnWjNZczZ5a1FnZzIzYUJlN01xUDA1Vkd1c0ZUQmpJZmh5S3lyNjVQNHpZTUI0dU1aZDFVcktGMFVEYlV3MUVNZldjTFNKVFNSSGt4OVJHaS1BRjV2TzZYRVpJZzRGb2ZnWW9hX243RUNYU1dmOWpHUDdYdzAtWnluLVBEZ0JYTVlyRDlISzFvTWpRN1lHNVBwLTR1c1plRHN3cTNaQmVuVE0ybFJRVmEwUWtDdWhOUG5zeHhvRjlKWEdmVWN4MWNuZTJVTGNuSUQtOE1NbnRXQXp6LXU5SFFsZ2I4ZTBDSjRVc0VLOXZtZ01xZDR2VmpvZ0hiN2ZCLTZIRmpTTWI3QlBFdzZ4M0ZtRFNWZzljU0QxZzdKOF9zVkZUOTk4U3dyQ1VYYk4wTU03ZmhsY1RaMmIwZEwwUmpOcFNmZlBkZ2dwS05Camw5aDlNanJGaGU4NVZwQlh5Q0NndGdsa3paUnpOU2tOZzdIaVd2WU1oWkpiRmJodWgzS25SZE8xYzAzWnNydzBENExNcnBBVHZrWjZVQ3dBNC1KYTBBTDF0bnBmYlBwX3pzamdOX2lVS1lseUNhT3BVMlpvYlpQVw?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "壽司郎",
-      "title": "今日消費優惠｜壽司郎指定時段免費送生三文魚壽司+限定碟 茉酸奶、鴻福堂齊推買1送1",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMingRBVV95cUxQckpmWVVDSjRlRlRmZlItaExiV1lQb01xUUN2cWZHVmhpNWFUTVNPZDdaeGtLcXEzZ2xPbm4wSTA1WGtzS0haTzNSZ3B3OWdaMXRqRmVaUXQzQUZKMlQzYzFKeW9CUkRwZnB0Y0pLeUp2Tm1KUzVXdkp4c0Z1MDZNR292aFQxOVBocmVfTUxXZDlFVWVZLW9uVDBUdXRPSXZZM2t3Qlp2d1ozOWFhVWhxNUlDZFozdXZfUHUyM0pXb09zbTNRUUptb3ZRSjluOS1RcnlPTkxaM1ljbDFiMDBUdlZQQ0ZoNmdJejJxbGEtN2daYVdyQTZGUE5QRFR2blAzY3U2RWJ3MF9fTVhoNUFLdkZQc1RJNERBdWthQ0tsTENWWDI4VXJRVDFHemE4V2U4c3NZdHB5YXVXMjZsamFkQUtLT3ZGcjl3dTVKVm1GSFRqbE12VFF1bDZFNmFoV1N2TzlRUWRzMEREd2hYcmVFR0toLVFGQ0x2bTA4b1RrUjFRM1R1bGRZbDYyNzQ0eGs5UzJaMlZpemFMdElfYjlpTkRQXzhDWFZLbncwSmUzRE96cU1Obm1uM2l3UkdYVk9GdDRSYVRKNTZjbW9TZ1k2ZjVPbHlycEQzRVRBcFU0emtiUWZ0ZEhMQ2VZbmVqWExzMUdGN1NzRDBJSEthdEgtUXI3cm53elVWSHo2RUZKQnVIVXJHRG9JQlNMbG5pQQ?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1TaHpucFpjWEtFb3FpSTNITi1aNmh5YVJVUFZXTUF6NEJUVkhvZGJnMlVBTElNWk1iYTZzekZnU1c5NGpybHdGbGZGYXk2dw?oc=5",
       "source_type": "news",
       "verified": false
     },

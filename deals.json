@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-24 20:33",
+  "updated_at": "2026-12-25 12:31",
   "mode": "cross-check",
   "stats": {
-    "total": 125,
-    "verified_both": 39,
-    "official_only": 46,
-    "news_only": 40,
-    "with_code": 3
+    "total": 122,
+    "verified_both": 42,
+    "official_only": 42,
+    "news_only": 38,
+    "with_code": 1
   },
   "deals": [
     {
@@ -16,26 +16,6 @@
       "end_date": "近期",
       "code": "50497",
       "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE12bDZvQ1lja3BBNVJrRTdvT3BQaHBWZjE3VWRzVzNuUWl2bnlEaXRjZUtlSF9Wa29YcnJKZXZaWU94b0pqSGhRajJyWlJzbW8yemVYcmpHMzZ6N0U?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "肯德基",
-      "title": "50567-買花生大堡送花生小堡",
-      "type": "折扣券",
-      "end_date": "近期",
-      "code": "50567",
-      "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1DSHRRaC14SmxWZy1odWhqaGllelo1eDJhcEtmODRnMWhpcUxNZUhfNXozTUJfVm5TMndBUFptTEMtVDIyc1dYTDA4dXVvQQ?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "萊爾富",
-      "title": "20261209-20270105 果C果昔 優惠活動",
-      "type": "折扣券",
-      "end_date": "近期",
-      "code": "20261209",
-      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE02djBmYUlFaEM1ZXl4QkJCMTFERDJReUl2ZXhHX1dxWVdvQkhhak1yNngzU0g3dmtDY1VVX1ZTdGlnUWNtcjVtSlNpdEUzRXozNjF6SWR6cUh0YUE5cTJXb2RXblNFbGdX?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -59,7 +39,7 @@
       "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1UWkd2amkxZnhsckpTQXVpU0FXUWxTV091WFMwSHBHRVJsQV9KNkZiTkFsZ2drV3luVFdkQUk3WjRES2QtNFBGeEdMZklxcnBMYlhENg?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAwMnFXallrWWVtSnVJYW13YmpHV2ItdXBaY2tMMG53VnZHcGgtN1pNRnVTVElrZTRTZWp5QUEzM1RMUVZveTNaR0dBOG0?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE82UXdYREpieEEtZ0Fqb01IOF9zb1BBODk2RFdaa1FIWGttMkZHY2dsdzY2QS1aMjNvWlg3NmotZXBYd2QwRmFjbk1VTjhfYzA?oc=5"
     },
     {
       "brand": "全家",
@@ -71,17 +51,6 @@
       "source_type": "both",
       "verified": true,
       "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE53Z0JMN0lSX00ySlhaMWx5Z0dvdjVhUDdFMlVCUkY5OG81X2RyWFdBdE5LSEM5OE82bmVYTHBydWVxcThjdkNYWDdKLTc?oc=5"
-    },
-    {
-      "brand": "萊爾富",
-      "title": "萊爾富｜萊購物",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQU3JpYzh0SW5rZUhzdUhEcjFsbkJLM0wyeXluSVZBYkluUk9Rb0pZZkp6d0ZUeTEtc0JReEtCZ1Q4TTFJNjVZVldnTWFxVXFCT095OEFJNzh5Qk10SmhqV3VnZ1Z5cHc5WEdNamxPbzN6Z243RkdSYVZUR2Z3RzhoTnJjRkxWanZpWXB4ZE5aVzRrQ21jU1FUNTc5SQ?oc=5",
-      "source_type": "both",
-      "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1SS1RGWFd5MGhRMF9TRWE1NUlVSW5mTFRfS2s4NnozajNGWGM0bU9lRGxsd2V3LXBCZnVVZEp0S1VLWXp2eHYwVkdLbXk?oc=5"
     },
     {
       "brand": "麻古",
@@ -128,17 +97,6 @@
       "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE90QlBoXy0zckRMSFpKVm9udUdwR2JOODhYYWZoMUNEdmFlNDFsLTRaWjRJVk9keDJNWlI5RWkyVkNkQXZueGRJNTlieEo?oc=5"
     },
     {
-      "brand": "COMEBUY",
-      "title": "CoCo珍奶39元、五桐號買一送一！聖誕節「手搖飲優惠」14間，COMEBUY第２杯５折",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5tSU50YnJjVVU5NnJjNnhvWGdCaGJ4a0tUVFU4Z29XLV9CdHNFQjFnXzJudVNjcDBwWlZCeGZiMGNNZHhMQlgwWXdlWlNncS1jZVVfeQ?oc=5",
-      "source_type": "both",
-      "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5oWmg1VXg2X2JaSVRTckR6XzR5b19BNEJVa1poT0x1TTVHQjBaeXdOQk5DMWFCQnJhbEZET1Bvd2oxTlBkN1RZZ0Y0S3BKY0xldlRNdVZR?oc=5"
-    },
-    {
       "brand": "麥當勞",
       "title": "2026雙12美食優惠懶人包！超商咖啡買12送12、一公尺派對盒1,212元肯德基、麥當勞、手搖飲買一送一",
       "type": "買一送一",
@@ -147,7 +105,7 @@
       "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1nNW9YRHNzcFpGZGdkUzUxY1YzVUFQSEt1elhhMmt3WHQ3TmNidjdDcUJnODF4dlRLeTZQU3k1X3lVZ1NLTDJSdHB0M09WaWxCUEgxdlpOUnZDYzJ1?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1vbWtvMWVhZTFEM3FRT3B6SUdvUjMzNDdDaVAxeERCME95b0FZZmhEM2gzbHhfd1VVVlpNOGRxM0s3V1Q4bGFfNUlTYkQ0R0lWRlF2dF9aVjhwY0gy?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE90d1FiQmVzbzdFM0hBWEZuWWdyOG01Vk1lWUZHTnoyM0tFODNvT3FnOUtFNlBXdG1RdnNxbVdidmRIWnNOUVpyZVlCc2dZcVU?oc=5"
     },
     {
       "brand": "肯德基",
@@ -158,7 +116,18 @@
       "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1nNW9YRHNzcFpGZGdkUzUxY1YzVUFQSEt1elhhMmt3WHQ3TmNidjdDcUJnODF4dlRLeTZQU3k1X3lVZ1NLTDJSdHB0M09WaWxCUEgxdlpOUnZDYzJ1?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1vbWtvMWVhZTFEM3FRT3B6SUdvUjMzNDdDaVAxeERCME95b0FZZmhEM2gzbHhfd1VVVlpNOGRxM0s3V1Q4bGFfNUlTYkQ0R0lWRlF2dF9aVjhwY0gy?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE90d1FiQmVzbzdFM0hBWEZuWWdyOG01Vk1lWUZHTnoyM0tFODNvT3FnOUtFNlBXdG1RdnNxbVdidmRIWnNOUVpyZVlCc2dZcVU?oc=5"
+    },
+    {
+      "brand": "迷客夏",
+      "title": "不用對身分證！「手搖飲買一送一、半價」CoCo/迷客夏/可不可都優惠，12 月聖誕節全台飲料店特價",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1LN0w0SjBwZVhEc3pjQkk2Mll1bTA5STFWZGFpLVlQZ1NnSzlDUHd0bEtOXzIwVjR0SlRiaVE2OWZWTG9yMnVNN2x6TGwtYWJx?oc=5",
+      "source_type": "both",
+      "verified": true,
+      "news_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1uUXM2NDA0a0ZlRzRJb3B4UVVMMlh6c3dxc0drWW9ES1F2dzJFRjBUaGh0dzRxTDVWUVI1bU9STXFqek9ac20xZG1xRjF2NnhMSGc?oc=5"
     },
     {
       "brand": "星巴克",
@@ -180,18 +149,7 @@
       "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1YVVk1UE9mZFhfai03Mi1ZT3NKSEIxd2s4OEk2RWhxdkwxdjNjOEpjSGxVVGFXQUZacWxhcjd1VlpQcUQzVVdhQ0k3TVNSclhEZVE?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBSeU01ZndvTHhKd2FkMnBobFJtSjg5UHQ4MWxRUDdwVU9oZ0lFUGxFWjYyaUdsczQzSzl4dGlMYlVzZzFvS0pEd3JuTkNoR0hzVUZOcw?oc=5"
-    },
-    {
-      "brand": "迷客夏",
-      "title": "不用對身分證！「手搖飲買一送一、半價」CoCo/迷客夏/可不可都優惠，12 月聖誕節全台飲料店特價",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1LN0w0SjBwZVhEc3pjQkk2Mll1bTA5STFWZGFpLVlQZ1NnSzlDUHd0bEtOXzIwVjR0SlRiaVE2OWZWTG9yMnVNN2x6TGwtYWJx?oc=5",
-      "source_type": "both",
-      "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1uUXM2NDA0a0ZlRzRJb3B4UVVMMlh6c3dxc0drWW9ES1F2dzJFRjBUaGh0dzRxTDVWUVI1bU9STXFqek9ac20xZG1xRjF2NnhMSGc?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUzdwcmJzVWxnNDNLSGx1VFNOOVFiLXZBckxWM3NEZWNfQlpYaFhyUkJkMHcyVTU2NWgwNENwU0c0NnhYR0Z0dEdwUFprQVBpYzJRNFZkdnZwRERVZFF0QTdUb0Z2RDI0a2hBYjdWbFVBZ0lNVnZNaXRJaTlIQnA5OQ?oc=5"
     },
     {
       "brand": "珍煮丹",
@@ -206,25 +164,58 @@
     },
     {
       "brand": "CoCo",
-      "title": "耶誕省錢喝爆！ 星巴克買1送1今限9小時、明搶CoCo百香雙響炮、大苑子2杯119元、迷客夏甜蜜99元",
+      "title": "CoCo、先喝道買一送一！「百香雙響炮」第２杯０元，珍奶、芒果綠29元起",
       "type": "買一送一",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBvMGI4UFBoVFJQdHFOb09OUEZQNHlVNHljV2tGYk13U3VHcTJMUUtWOUxkVHpzQy1QWnE5X2FsWUh6QTl0UjZpeF85TlF3aTFycjRCdTN5azR0cmJZ?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RcEJfQ2E5VEp2WDlsLVJwUXRkUnRwWUM3VHRCVTVFUnVWWWFJMHZzNzZtMHhSc3JTZXF0Y0lIaFpXVUc3S3JLMk1FWVdaMUVTZU1YMQ?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RcEJfQ2E5VEp2WDlsLVJwUXRkUnRwWUM3VHRCVTVFUnVWWWFJMHZzNzZtMHhSc3JTZXF0Y0lIaFpXVUc3S3JLMk1FWVdaMUVTZU1YMQ?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAzSWVpVXZIVGVoV2kzTHk4blBQckI3U2FhR2JDaG1WZFg2NGJjTnd0dVlMaGdMVkVPZlktMVNBRjk1YkM3Mjl1X2JmQnZqajQ?oc=5"
     },
     {
       "brand": "星巴克",
-      "title": "星巴克買一送一！星沁爽單杯99元、買星冰樂送餅乾 聖誕咖啡優惠 | 美食旅遊 | 生活",
+      "title": "星巴克買一送一倒數！星沁爽99元，跨年限定大餐還能賞101煙火",
       "type": "買一送一",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFA0UDF0ZFhaRmZIUjRFUjZKLUZBbjZjR0tUYTdIb25DbmJXc0tBeWRRMTBwOVZJVXpWaHNqcFBEcmYza1hoaktBNEpzbWI?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9qWEJRTkQwcDN5R2NXbU44NlJ3TlRBeEZudDdGWTVzQ3FLMVNCR3dCdFFFRzZIbTRPZWNPVkpmWEJTZmZGQ09kTS0wdl9LZmtUNjN0Ug?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5aMWtsdUlNMF9zampDR2Z0eC1ZY2wxYnJJUW5GOElIaG5JRXJHVmJIY0pPNC1kUTg5N1dDTEZSZW9iUU9NeWZxblhERG4?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFB2LVd0enBsQzRydUdLN19EeHFpWE96ekZxZW9sMzdqR2gwekZaRk9CRUdsUXdtWV8wdlJNTHZGZGVFUlpaLV8zeGlpbmI?oc=5"
+    },
+    {
+      "brand": "萊爾富",
+      "title": "聖誕咖啡優惠懶人包！星巴克買一送一、萊爾富第２杯５元，買10送10快囤貨",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBwd1ZGcEthUnU3eVhkelRwaXFqWnVMSVF0V2ZTRjFPUl83V3d4ZVRIYW9OVlFGSTBrWk03U2Fwbl9USDl0ZE1ZVWdrdWVuLXNJMVVnbg?oc=5",
+      "source_type": "both",
+      "verified": true,
+      "news_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOc1Y5bzh4dHV3akFWUlBYa0NrSXFFcUEtcnpzOUNWWW94eG1jM2pkdzhFNXVvRTRXZlBDZHFHcGZaZ1Y1aGw3WUZOaUtZM3d4V191cUFpcHhkNl9zbWlPNUxJM05hQzVfRUJrcURYZU9LdDFfSjBreER6ZXRUZmt2S0R1OC0tckFhYXhiZEcyeC1RbENJdFNBQ1BJeFcxUDVtMjBGbzVLWmtTYjBsUUNMU2hGVHR4VnEtZVBsejkwTDBVb3c?oc=5"
+    },
+    {
+      "brand": "可不可",
+      "title": "2026手搖飲連假優惠總整理！ CoCo珍奶39元一路喝到跨年可不可指定飲品享第二杯6折｜熱門話題",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5CTkhSWG5YSEdXRG5yR09talF2MEl2U2JZaE5Gdy1pcWZpZUl0NlY5eWlUZnRoWkVqa3Z5akhzM2pPU2thWG11YklSbGxxckZyNTA4?oc=5",
+      "source_type": "both",
+      "verified": true,
+      "news_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1YTVFIX09sSHBPZHhGTVNhbzNWQVJUY3BkUkhrdjUxb3pSYlVySFlaZnJ4MVBWYkVMdl85dkFKYlA4TTE0SzJ3ek1IQ2E5WVUweUtHcA?oc=5"
+    },
+    {
+      "brand": "CoCo",
+      "title": "2026手搖飲連假優惠總整理！ CoCo珍奶39元一路喝到跨年可不可指定飲品享第二杯6折｜熱門話題",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5CTkhSWG5YSEdXRG5yR09talF2MEl2U2JZaE5Gdy1pcWZpZUl0NlY5eWlUZnRoWkVqa3Z5akhzM2pPU2thWG11YklSbGxxckZyNTA4?oc=5",
+      "source_type": "both",
+      "verified": true,
+      "news_url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOR0tMemVITGpTZ2JfX3NCVzE0VVFGSEtPYUJ0RF9xMWluQk43RGhCVUFoM0Z6NW8zSEdZam9scGtVNGRjbmhpNlFKVFRvLVRFeTMxUWk2NmNWblZRQXhEeFd0cWh3RkU0TlYxOHdHWkpJQTZhME5iVWxfdFUyNW5wVVBqVXRYYmhYWEZLbmFWejBFb196bWszSTY1cVcwMkJ2Y2JaU3Y2STM5dmZENzNDdzhOdk92dWlHQ2xhMDR1b2MxM1FBTTBUaUN4LWsxUU1JdTVMV1RvdGk2ejF6aHdHeUZXZjM3bmpVX2Rid1RHR0w4djlEZlVrRWl1eEJXMXF0cllJa25mRndoT1U?oc=5"
     },
     {
       "brand": "大苑子",
@@ -249,17 +240,6 @@
       "news_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAzSWVpVXZIVGVoV2kzTHk4blBQckI3U2FhR2JDaG1WZFg2NGJjTnd0dVlMaGdMVkVPZlktMVNBRjk1YkM3Mjl1X2JmQnZqajQ?oc=5"
     },
     {
-      "brand": "CoCo",
-      "title": "手搖飲聖誕優惠　迷客夏1+1組合99元、CoCo推39元珍奶",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1FVFd0aDdnTkNuMWpmQXk1UHZXWGZialZvdjBHNTA0d2Uyb2NKaURNV0JJN0pTMDFCX2tJMmRjRXJka3JOaDVJYkVOM1l2NzBPSGdaRnl4RlFqZ9IBT0FVX3lxTE53Yk85Y0hfYXVFYThMdkNvcC1tdHdCdnA2MTE3WWdvcVBEV0ViNGhOU1NFQVJLMV9fSUVqZGhPNnhlWXdEczhQNDVPZWRhaVk?oc=5",
-      "source_type": "both",
-      "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAzSWVpVXZIVGVoV2kzTHk4blBQckI3U2FhR2JDaG1WZFg2NGJjTnd0dVlMaGdMVkVPZlktMVNBRjk1YkM3Mjl1X2JmQnZqajQ?oc=5"
-    },
-    {
       "brand": "7-ELEVEN",
       "title": "雙12飲品優惠 7-ELEVEN美式買12送12、CoCo珍奶39元",
       "type": "常態/會員優惠",
@@ -268,18 +248,18 @@
       "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1EOXBDdTdKOUgwMlpsTzNRU2RaN0dVTzVFMnhQT2pkRFBrdkdEQ0RDUVRJUDBqUjd0QUg4SmFpRmRtSEZkbmN4Tm4xbnVSUG8?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPakVUN3ZjMURleVRxVGpIVHBGQlFLdllTR3FMM0RjYjhMU3QwSmxKc2JNbFpzWXNBSWQwWTZZRlNNSEFsSDFWb1F1MnV0blFEOW01emdTeHFlc1VuVzlPNzdNZlpsZXlNQTI2MzlEa2w2eUxUWk5LT1FJZVhkMFp2Mg?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQb0ZRVUNmWDdsR1dSbmF1cjlUYllNaXNtc0J6SjhNeDVTRmFmd1RpY1BlbXd5MVVTMjRZZ2lIMGNKTEhLcGc5emk0NHpYSjRwa2dGM2RvY1B1U01BTXJ0MzU5eUZTcHo1RTFvZVJ1NnR0VnlSeHc5dkVYUG1zVU5QXw?oc=5"
     },
     {
       "brand": "CoCo",
-      "title": "CoCo、珍煮丹奶茶買一送一！「奶茶三兄弟」第２杯０元，免費送紅茶拿鐵",
+      "title": "2026聖誕節美食優惠20家up懶人包！ 超商咖啡買30送30、CoCo珍奶39元、麥當勞大薯買1送1、肯德基炸雞送蛋撻",
       "type": "買一送一",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE02RHFWM0hnUkx6bXFBSnExMTI4T2hYZ0dTaGdVb19iaXk0YnN2WGxoY0ZWZXRXWDZ1X191cllsRzBIVTlaMzNRdHB4S3h4TjhJSXlsZA?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1vbWtvMWVhZTFEM3FRT3B6SUdvUjMzNDdDaVAxeERCME95b0FZZmhEM2gzbHhfd1VVVlpNOGRxM0s3V1Q4bGFfNUlTYkQ0R0lWRlF2dF9aVjhwY0gy?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBlQzVuZFhIcFFCM3FEOV9SVjlUT1Q3clNVWEF6dTBqT1BXWDJmS3BuVzhhVGtNMExodmlKNjhkWnF5enIwSkpneHNtNUZPQmNHZjYwSmJiNUxMSFg3cGVHSmdR?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOXhoNjdIMUc4OGFGSkFCR21jc3F0ajBmdnM0VGRTVXY2Wl9NLVE5ZjZKSXFBZHhpYnBnR0NPZHpLY0xpWWZ0X0twdmttZXV4RjZsWFVaOGRUa3N1NWZzM3dJMVN1d2xoV1MzemVZYUFaWmowZ3UtSGZySGhFbVJsR19mNjc1ejFfRlZxeXNUbFpEanVHZFhKVkdGTUNzVWJpS2pocnQwYWxiNnZIZmRYVk1uU1ZOUk0?oc=5"
     },
     {
       "brand": "必勝客",
@@ -301,29 +281,29 @@
       "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBJVmI0SWtNRFBJZ3d4dTV3SHJwS2hCejlZOVRZSTM1X25tbXo4SWNyUXZFNnk0UVhOeDltN0dfVnVTc3pWaWxOSWF3M3E2M3FKYTN2b1doWFUzWEV6?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5uMlV1Z3Y3blIwRlJpUmYxSTlKX3dTVG9RdDJXYUdjQ1lKajhWSUx1UDVvUzI0T3E0a291V013ZjNPUjR4cUpiWDRQR2F2dw?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMUVo5OWNHSXNCdzl6cGhaV3B5cnBDeDNUbjkxWVFKcmExUkh1cEU4Mzc3ckNGZG04VDB0VHR2QUdtbTMwUkZuVTF2TWJ6X285ckJ1ZQ?oc=5"
     },
     {
       "brand": "麥當勞",
-      "title": "麥當勞「大薯、６塊雞塊」買一送一！OREO冰炫風、薯餅也有，連７天免費送麥脆雞腿",
+      "title": "【聖誕節速食優惠】披薩、大薯、麥克雞塊買一送一！麥當勞、必勝客、達美樂、頂呱呱等6 家好康懶人包",
       "type": "買一送一",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE02ZEQ4N1Y3OWtnVXFMZWRDMGwzSXN0dExSYmdHamFnZGNENHk2V3VRV1oyejJqVWdzUGJuWkFlYWJFOTBjSmoyTjNrT2lwanpTMzJEUA?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5qOVFEY3dUblFoUXJWNzlkMDdIWnVYRGZPdEZfTkR1a3pKX0hWNG5TbGh0SzBzVDJqQ2lFUjBSeXR0TXJSaUNkWjQ1cXRreUI0VU9tZmhWMHNueXM?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQa2cxWFBVZHV6a2JYQTRXU0ZsM29WNFlJQkpZZ1dHWU1XUVJLUDlNRkZ0TGNib01HRnozQ0dEODRJbkxtTEcwT1VQZHFRS2s5TTJleTMySXF0NERZVVBONEpjUGVRc0xVVVo0Ql80eEFGNVlBNHJsOVlWZnJ1WS1OVA?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE02ZEQ4N1Y3OWtnVXFMZWRDMGwzSXN0dExSYmdHamFnZGNENHk2V3VRV1oyejJqVWdzUGJuWkFlYWJFOTBjSmoyTjNrT2lwanpTMzJEUA?oc=5"
     },
     {
-      "brand": "拿坡里",
-      "title": "肯德基蛋塔、香草紙包雞買一送一！48元開吃咔啦雞腿堡，拿坡里炸雞也特價",
+      "brand": "麥當勞",
+      "title": "麥當勞「中薯買一送一」快衝！免費送雞塊，全新「明太子鮭魚辣鷄堡」登場",
       "type": "買一送一",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMUVo5OWNHSXNCdzl6cGhaV3B5cnBDeDNUbjkxWVFKcmExUkh1cEU4Mzc3ckNGZG04VDB0VHR2QUdtbTMwUkZuVTF2TWJ6X285ckJ1ZQ?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBRZlAwM3l6cEVNU01jYkRRTVQwaVNEeWtBUDV6U3dwZFJCczRyNDZTUzM3bi1wNlJJTTF0QXZ1ajJhU3BIaXFsbTNWeTliQ2pTdzhuMg?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5uMlV1Z3Y3blIwRlJpUmYxSTlKX3dTVG9RdDJXYUdjQ1lKajhWSUx1UDVvUzI0T3E0a291V013ZjNPUjR4cUpiWDRQR2F2dw?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1CSDlPTDZ0Z21EaW5iUTUzZjJoZ2JrdWltSGF0TDJaVmFPT0ItMm4xTUZCZW9IbWhKdUNZYmtxWlVrRDFicGgzeEtONkU?oc=5"
     },
     {
       "brand": "星巴克",
@@ -356,7 +336,7 @@
       "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAwMnFXallrWWVtSnVJYW13YmpHV2ItdXBaY2tMMG53VnZHcGgtN1pNRnVTVElrZTRTZWp5QUEzM1RMUVZveTNaR0dBOG0?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1aS3J4SGM2Vzc2VXRPeW4tRGdWS01FcFoyWVRhbFNCUDdhVDI0by1FNzdfaTBjcXpSbVVXOWtkVUd5LUh4MGZuajFUT3M?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9FLUx6Y3d2ZEFoRmNReFBFTnVXaWlMcWJEaG1tRXFFR0EtN3poSTJ6VmppSDl1Zk9kTTlzNU9VNnpNUDg5SVdWektXY3pQRV9r?oc=5"
     },
     {
       "brand": "85度C",
@@ -368,6 +348,17 @@
       "source_type": "both",
       "verified": true,
       "news_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE42eHBfbm54N21FR29ETWRUMU5Ob0FjUEVPWFgzMlNCczdGNlhrLVQ4S25xbDVaTjlZU2xWc0RYcmRzeDc4cGI2WDhQcTVEOGJGOU0tZWFn?oc=5"
+    },
+    {
+      "brand": "星巴克",
+      "title": "星巴克買一送一剩今天！大杯55元起 今「購物85折」送好友分享券 | 美食旅遊 | 生活",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9salJsY19XTDdnaDdlTElVakFLQUxFRG1hRm1JbXkxdWh1R0VjWk9sUWlIR19SYU5RRjlNTXk0dEJ5YS1VT0tCMllFTGs?oc=5",
+      "source_type": "both",
+      "verified": true,
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5aMWtsdUlNMF9zampDR2Z0eC1ZY2wxYnJJUW5GOElIaG5JRXJHVmJIY0pPNC1kUTg5N1dDTEZSZW9iUU9NeWZxblhERG4?oc=5"
     },
     {
       "brand": "拿坡里",
@@ -393,47 +384,58 @@
     },
     {
       "brand": "7-ELEVEN",
-      "title": "冬至超商週末優惠！7-11湯圓買２送１、全家霜淇淋第２支６元，萊爾富咖啡優惠",
-      "type": "常態/會員優惠",
+      "title": "限5天！7-11買一送一巧克力9元 全家冰棒18元、美廉社牙刷10元 | 生活消費 | 生活",
+      "type": "買一送一",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9WeU11ekotMUstZUhtRE5XZ3I0Y0RtQlJYUk1LVmo4c0xzaFNTa1I2LWN2WWcyR3RTeFZ3Vy00MEdDdUdOek1PTDAwZVZhZjRhQ0oxcg?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9wdjcxLTg4QkpQNENLMC1FQnBNMUl2anFKak56VVZ4am45U0gxYlROOGtqLWxLSnFlZWV2ZkhyY3ltcFlOQ0pDYmo2eTA?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE15OS01Z1g2d2JlbWtYaWdlMzBoT2FGUTJ2M1BoajBVM3FJN3hZYzREMVFwUVFiMkh4YXZwUzZGcU1JTDJKdURicWJwblc?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBXSFkxUkpPMDZYcV82Tk1Mc1JhMUcyRy1KTUw3Z0VhQTh4dmw2RkQ4T0JHT0JxM1NyTmtPZm9aOGk3T3hoSjlPdHFaTVk?oc=5"
     },
     {
       "brand": "全家",
-      "title": "冬至超商週末優惠！7-11湯圓買２送１、全家霜淇淋第２支６元，萊爾富咖啡優惠",
-      "type": "常態/會員優惠",
+      "title": "限5天！7-11買一送一巧克力9元 全家冰棒18元、美廉社牙刷10元 | 生活消費 | 生活",
+      "type": "買一送一",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9WeU11ekotMUstZUhtRE5XZ3I0Y0RtQlJYUk1LVmo4c0xzaFNTa1I2LWN2WWcyR3RTeFZ3Vy00MEdDdUdOek1PTDAwZVZhZjRhQ0oxcg?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9wdjcxLTg4QkpQNENLMC1FQnBNMUl2anFKak56VVZ4am45U0gxYlROOGtqLWxLSnFlZWV2ZkhyY3ltcFlOQ0pDYmo2eTA?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE15OS01Z1g2d2JlbWtYaWdlMzBoT2FGUTJ2M1BoajBVM3FJN3hZYzREMVFwUVFiMkh4YXZwUzZGcU1JTDJKdURicWJwblc?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAtbEtUdzg2Mk5LSFEzbWtaMWk5UF9QUUpIRjhhOC1pMTdZS01ySDlITUc5b1JSVTZqXzY1bWh0WTdtcmdIb3g3SnJoTEc?oc=5"
     },
     {
       "brand": "7-ELEVEN",
-      "title": "限5天！7-11買一送一巧克力9元 全家冰棒18元、美廉社牙刷10元 | 生活消費 | 生活",
-      "type": "買一送一",
+      "title": "2027跨年超商優惠》咖啡第2杯5元、元旦還能寄早餐！7-11、全家、OKmart、萊爾富好康大比拼",
+      "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9wdjcxLTg4QkpQNENLMC1FQnBNMUl2anFKak56VVZ4am45U0gxYlROOGtqLWxLSnFlZWV2ZkhyY3ltcFlOQ0pDYmo2eTA?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE82UXdYREpieEEtZ0Fqb01IOF9zb1BBODk2RFdaa1FIWGttMkZHY2dsdzY2QS1aMjNvWlg3NmotZXBYd2QwRmFjbk1VTjhfYzA?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBXSFkxUkpPMDZYcV82Tk1Mc1JhMUcyRy1KTUw3Z0VhQTh4dmw2RkQ4T0JHT0JxM1NyTmtPZm9aOGk3T3hoSjlPdHFaTVk?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE15OS01Z1g2d2JlbWtYaWdlMzBoT2FGUTJ2M1BoajBVM3FJN3hZYzREMVFwUVFiMkh4YXZwUzZGcU1JTDJKdURicWJwblc?oc=5"
+    },
+    {
+      "brand": "萊爾富",
+      "title": "2027跨年超商優惠》咖啡第2杯5元、元旦還能寄早餐！7-11、全家、OKmart、萊爾富好康大比拼",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE82UXdYREpieEEtZ0Fqb01IOF9zb1BBODk2RFdaa1FIWGttMkZHY2dsdzY2QS1aMjNvWlg3NmotZXBYd2QwRmFjbk1VTjhfYzA?oc=5",
+      "source_type": "both",
+      "verified": true,
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE15OS01Z1g2d2JlbWtYaWdlMzBoT2FGUTJ2M1BoajBVM3FJN3hZYzREMVFwUVFiMkh4YXZwUzZGcU1JTDJKdURicWJwblc?oc=5"
     },
     {
       "brand": "全家",
-      "title": "限5天！7-11買一送一巧克力9元 全家冰棒18元、美廉社牙刷10元 | 生活消費 | 生活",
-      "type": "買一送一",
+      "title": "冬至超商咖啡優惠》7-11精品2杯99元、全家限時5折、萊爾富美式22.5元",
+      "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9wdjcxLTg4QkpQNENLMC1FQnBNMUl2anFKak56VVZ4am45U0gxYlROOGtqLWxLSnFlZWV2ZkhyY3ltcFlOQ0pDYmo2eTA?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0zRlNoc29CUmw3WWxkTEdTZnNIcFZMaElCaXNRTVA4QVY1WnJyMFFRR2JCWGZFMEtjTWJEamp4UUdqXzFhU0RhV3llYUo3M3N2NUpIQTNzVlhuUjVwN1dV?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBXSFkxUkpPMDZYcV82Tk1Mc1JhMUcyRy1KTUw3Z0VhQTh4dmw2RkQ4T0JHT0JxM1NyTmtPZm9aOGk3T3hoSjlPdHFaTVk?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE15OS01Z1g2d2JlbWtYaWdlMzBoT2FGUTJ2M1BoajBVM3FJN3hZYzREMVFwUVFiMkh4YXZwUzZGcU1JTDJKdURicWJwblc?oc=5"
     },
     {
       "brand": "全家",
@@ -444,7 +446,7 @@
       "source_url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE96d1JtaEpxWnZnVTZWRXA2TVhiV1VWajVsTVhmVnBJTHNFLXhxZWk3TzRfSnQyQlFOTHgyY1hSNEt6WVFhOFVCVDVTa3dIdw?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1aS3J4SGM2Vzc2VXRPeW4tRGdWS01FcFoyWVRhbFNCUDdhVDI0by1FNzdfaTBjcXpSbVVXOWtkVUd5LUh4MGZuajFUT3M?oc=5"
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9xU1ktcHExU1RNaE9kQkpPVk9nWkJsTW5jRFBpN2NjMWtrQW1ONkh4dExhZUhqYzFzTWxSckdIc1RTdlo4cVBsT28yUFI?oc=5"
     },
     {
       "brand": "7-ELEVEN",
@@ -458,6 +460,17 @@
       "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1SS1RGWFd5MGhRMF9TRWE1NUlVSW5mTFRfS2s4NnozajNGWGM0bU9lRGxsd2V3LXBCZnVVZEp0S1VLWXp2eHYwVkdLbXk?oc=5"
     },
     {
+      "brand": "萊爾富",
+      "title": "冬至優惠／7-11特選拿鐵買2送2 萊爾富大杯美式買30送30",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9FLUx6Y3d2ZEFoRmNReFBFTnVXaWlMcWJEaG1tRXFFR0EtN3poSTJ6VmppSDl1Zk9kTTlzNU9VNnpNUDg5SVdWektXY3pQRV9r?oc=5",
+      "source_type": "both",
+      "verified": true,
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1SS1RGWFd5MGhRMF9TRWE1NUlVSW5mTFRfS2s4NnozajNGWGM0bU9lRGxsd2V3LXBCZnVVZEp0S1VLWXp2eHYwVkdLbXk?oc=5"
+    },
+    {
       "brand": "7-ELEVEN",
       "title": "聖誕節全家咖啡10元「只有5天」！仙女奶茶10元 7-11美式拿鐵6折 | 生活消費 | 生活",
       "type": "常態/會員優惠",
@@ -466,27 +479,7 @@
       "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE53Z0JMN0lSX00ySlhaMWx5Z0dvdjVhUDdFMlVCUkY5OG81X2RyWFdBdE5LSEM5OE82bmVYTHBydWVxcThjdkNYWDdKLTc?oc=5",
       "source_type": "both",
       "verified": true,
-      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1xMlRVdmpfcmtXSWV2ckZ1dkVad080MEo3R1ozdEh3SUk5dzZDYmdra09lWHltRHpCWFNPRUdkcWJ4NGlla1d4MUZDOVQ?oc=5"
-    },
-    {
-      "brand": "星巴克",
-      "title": "門市最新活動|星巴克| Starbucks Taiwan",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE53dER4NWJKRVJRcF9YNWQ2c2JMUDZGR3ZzZER2Vi1NSXhZZzljdVduX1Z1YVBCSUIzeGE5eXU0SkpabTMtZlktQlRvM0FkcWJ4Q1dZbGYwUmF3NFg3TE5QbnRmRnZCR1ZTczZGOXZ3?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "星巴克",
-      "title": "聖誕星願 雙倍成真 | 星禮程會員專屬雙倍贈星(不含飲料)",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5qWmNpczJZbzE5UHBoZG1Vd01iOHZDUXItLUV5NWFOZDBCeTZuOUtPSjVYNlFKaUpTV2dERTlPdzFtQTBySlJxMGpIdnRlM2MtSnBXNS05bXFPN1doem5iUWRNMWNQS1p0OFJWckRR?oc=5",
-      "source_type": "official",
-      "verified": false
+      "news_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFAtbEtUdzg2Mk5LSFEzbWtaMWk5UF9QUUpIRjhhOC1pMTdZS01ySDlITUc5b1JSVTZqXzY1bWh0WTdtcmdIb3g3SnJoTEc?oc=5"
     },
     {
       "brand": "星巴克",
@@ -569,6 +562,26 @@
       "verified": false
     },
     {
+      "brand": "星巴克",
+      "title": "星巴克典藏DREAM PLAZA台北｜星禮程會員專屬回饋＿起司拼盤佐紅白酒",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5CSml3UWszd0FPaks1cWRwcVFfS243VXU5M0xPU2NvdjRzckE5SG5KMzc0c1YyaEg3Mzd5eTNrYkZHMXM3U3hOSk16Sm16RzFldTNoU3VwelFhZFl5NkNVQlpONDJhakY5RXQ0a3d3?oc=5",
+      "source_type": "official",
+      "verified": false
+    },
+    {
+      "brand": "星巴克",
+      "title": "星禮程會員獨享 新品搶先喝 | 星巴克紫耀系列、草莓優格星冰樂 、鹹焦糖奶油爆米花風味那堤",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBoZTVacjF5bWRfWWxyc3JFeEMxUGM3QkJ5Tmk2bE1pOWNuV1hidWx1eHQzUGhja3FxSGt2WlF0SFVBckFuS2ZDR1I2RGlzR3ZoTWpGVC1ENGxNRm1MR2tLWUlQbkpOdVlzVTc1QnlB?oc=5",
+      "source_type": "official",
+      "verified": false
+    },
+    {
       "brand": "麥當勞",
       "title": "2027冬季小麥麥體驗營 邀你一起童樂",
       "type": "常態/會員優惠",
@@ -600,31 +613,21 @@
     },
     {
       "brand": "肯德基",
-      "title": "鱈魚圈圈第二件半價- 肯德基 www.kfcclub.com.tw",
-      "type": "第二杯/份半價",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5RZ2E4QnRiTWpXOWRydDJmRUhOeGV3Wk9Ba2oxd0p1TVRUOW4zZkZmb3QxT3BBVy1tdXh4MUprUkk2YnVQbkJEelhscDl0NlllZ3R2STNJdExhUVhW?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "肯德基",
-      "title": "末日嚼起可樂無骨霸XL全明星餐- 肯德基 www.kfcclub.com.tw",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE03M21wZXVEWWNQdkZhMGZ5UVNYR0d6R1JjZHhwSkRpZTY3amtBbTlXeVRwWGpabHJQZHNJdFliUmFua2JxRVhhVGQ1UXI2bVJmbFNrUFJON1YzN1U3b2c?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "肯德基",
       "title": "末日漢堡XL全明星餐",
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5MeV9KS0lVMV81YjZIQmh2eXd4YWdsVWtybVhUZ245LXJqMnpDZG0yaTZIRENSbnFXMDVDTFZTTHY3cVJjR1pxRWJKaVMwUXVaLTFCamtLVXdJdXVkdFE?oc=5",
+      "source_type": "official",
+      "verified": false
+    },
+    {
+      "brand": "肯德基",
+      "title": "鱈魚圈圈第二件半價- 肯德基 www.kfcclub.com.tw",
+      "type": "第二杯/份半價",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5RZ2E4QnRiTWpXOWRydDJmRUhOeGV3Wk9Ba2oxd0p1TVRUOW4zZkZmb3QxT3BBVy1tdXh4MUprUkk2YnVQbkJEelhscDl0NlllZ3R2STNJdExhUVhW?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -640,11 +643,11 @@
     },
     {
       "brand": "肯德基",
-      "title": "末日派對盒(12塊雞半半盒)",
+      "title": "末日蛋撻禮盒",
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE84NFVmLWpLUDUxSVV2dmJxa3FSRU1FRHNGWlFsajluSjBmNGxaNWpiUFN0LUppRk9qSVh2R1ZPUFR5Y1gyNWtQY01SNFJ4Z2U2TzNiQThvbDVKMlJ4?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9acWlaWE02dW1BV3g2ajFTQUJuSERpenlvTGtTcTNaaGpNeVZQSjFGTUVCeUFFM2dUUHR4V2VXNFk2b0toUFBsd3d1cmFzdktVb1RIVE5BUUFxRXF0?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -685,6 +688,16 @@
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBGRzJoek1fZG5XTWNmTHRHR3BwMkRDRUlRQ1FwZ0VYT1RNSWViamN3WUlsOE9uQW40Smk1NlFYWjlkM0JiVENfR3JHUUtTSHlQT2o2QnROdUJFd0VOdFFJYW1oQndyckhP?oc=5",
+      "source_type": "official",
+      "verified": false
+    },
+    {
+      "brand": "必勝客",
+      "title": "單買比薩娃娃零錢包一入(海鮮/夏威夷共兩款可自選)",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1nSVZmMU5ybG1OT3VaZWVrZU0tWlBtNTBCeVRDdkxxalBaNVZpVUtZMDZrMzMwRnpvY0k4YTBSRjVQY2V5Mm52XzlGS2RaRjdnNWJTaXJ5WndDX3JqY0U5a0dISVNJM1lx?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -784,7 +797,7 @@
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZE9KcFRrT3BQWURlY05fSFc2T05rTWRxUEhhOVZEeklyNFJRVDZidHBFQWFpRGxXN3FfZU5hNHVTaXl0TEZJRHdUY3E0Rk1jS2x3VnBHMWZFaEg3b281dEs3ZlM2MzMzaHBnaU5wLWV6Tzk4MThDc0R6SFRyZmZMQk9JRjhrRlcyM2lZ?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUjVxTU93QVZPU3Z0WDMxR25nLXgzVHQtYW5IYjFna0FDa1RJamh0RGV3RU9XdEtYTkxGOVpiSXNRUTl4cDR4bXotY3oyWXlUVUFKRFo0VmN0Ti0tZ1pJbkpGMzM1aUppMVR5YnJ2LWdmeWZmLVVCc3k1MGZsTUFzdEFJVi1TNF9uOXBB?oc=5",
       "source_type": "official",
       "verified": false
     },
@@ -850,16 +863,6 @@
     },
     {
       "brand": "全家",
-      "title": "十六骨傘架 晴雨傘推薦",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNcVlzdkFlMnhDYzBVTW5Sa2dfNk1yczlhV2JOVzBkaFFfOHRFb2Rrdk9aRVQ4ZEJjOUd5NnNoai1PWUZwcXIzcVNBcWtpZ2Z1SkZvWHhxcXU1R2d6N2ZKYzNFYUxJWk05cVMxZnZjamdYY1g2NmpjaWRSa0lfUlF2LVpmWGRta2xqTHNGTmExUmpBVVN5OGpaY3FlenpUemxWY0JlNkdlRkd5RkN4SmFIOHA0OXM?oc=5",
-      "source_type": "official",
-      "verified": false
-    },
-    {
-      "brand": "全家",
       "title": "在來米 清甜推薦",
       "type": "常態/會員優惠",
       "end_date": "近期",
@@ -879,23 +882,23 @@
       "verified": false
     },
     {
-      "brand": "萊爾富",
-      "title": "大杯特濃咖啡、特大杯美式拿鐵優惠活動",
+      "brand": "全家",
+      "title": "夾心冰淇淋推薦",
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE11UlR2V01UWUZzV2NvRldBVHllUEhZbzlLMEp0ZV93ZG81M2FpVUFTYm5NalFfTnhhcEtfYXNRM0k5RmgwaG5TMUgwZHFlMldqX0dSRnRHMUlWMDZXeHphUC1pR3lBTURS?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOY0JfNmdNalBtYk41TE9ET1cwdDNIcFJGcXIzU2xralZIZkRmdl9RV0x1dXlWNnRlTE9GaDFCYjZJVHFYSUw2cEs5a0NyVU9QdUZLbDZFMGwwS1dSWnVfSG85dklzRS1Telpub1YxVWZQanhXVXNsbjMtcVJTRnBFMEZmdXJLWmQ0cnJLQQ?oc=5",
       "source_type": "official",
       "verified": false
     },
     {
-      "brand": "萊爾富",
-      "title": "【滿面香】圈圈巧克力小饅頭",
-      "type": "常態/會員優惠",
+      "brand": "COMEBUY",
+      "title": "CoCo珍奶39元、五桐號買一送一！聖誕節「手搖飲優惠」14間，COMEBUY第２杯５折",
+      "type": "買一送一",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOazN4ZG5rSl9TaHNaUFR0bEpKeGhMLWI1RmY5U1RHM0dOYjh6WlpvM0E2SXYtRWQ1YU94TWQzQmw2M1hGZ18wQnM1S1pSUkZQSjhVQUNtYmE0UU1JZFNqeXFSeXk3UmtYNmNGM3c5eUx4SDFLaGViWktVbGNTRms2c0tXRmJYUWZ2LWc?oc=5",
-      "source_type": "official",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5tSU50YnJjVVU5NnJjNnhvWGdCaGJ4a0tUVFU4Z29XLV9CdHNFQjFnXzJudVNjcDBwWlZCeGZiMGNNZHhMQlgwWXdlWlNncS1jZVVfeQ?oc=5",
+      "source_type": "news",
       "verified": false
     },
     {
@@ -905,6 +908,56 @@
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE01RklxaW12Z1JwNW9fTlJaazhrai1zZ2xsbV80dkNPWTdVOXFlTlllaW1haDRCeGxuRUhHd3EtZ3hGM193T0tMX2RGRG0tbkJfUzhERlFKR3pmcm1IckE?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
+      "brand": "星巴克",
+      "title": "「星巴克買1送1」12/28快閃1天，週一好友分享日星巴克大杯飲料免費多一杯",
+      "type": "買一送一",
+      "end_date": "2026-12-28",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNzVQUk9Jc0RUeG9zeVFfR0IwSFNTUm9CNERQOGQtcTVRRVhyMkV4eEk5RXdxN0UwN2hhZlk0UmdtaS1pQ3VNM05wWWZRVUdvbkVJZ0M3SmFHUXl2WVJ3QUl3OVBQQ3c4ek5WdlZaZTJ4WkxGRXlzMUpjM0V0eWdkbHVackNGX1dLZzZPdFVka2NqdUtB?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
+      "brand": "萊爾富",
+      "title": "萊爾富咖啡買一送一！日本超夯飲料也買２送１，美廉社奶茶５杯只要百元",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBtMUc3Sm1zOU90X19qOVc5QmRxNERJRmQ3SHMzQ00zTmZwVFlUREZObHJJakx0MmcyT3p5OXp1MXJSdXVUclBZY0Y2VmtZQ3VHTVJSZg?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
+      "brand": "先喝道",
+      "title": "CoCo、先喝道買一送一！「百香雙響炮」第２杯０元，珍奶、芒果綠29元起",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RcEJfQ2E5VEp2WDlsLVJwUXRkUnRwWUM3VHRCVTVFUnVWWWFJMHZzNzZtMHhSc3JTZXF0Y0lIaFpXVUc3S3JLMk1FWVdaMUVTZU1YMQ?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
+      "brand": "7-ELEVEN",
+      "title": "7-11有買一送一！13款小七新品「春上草莓戚風杯、日東新奶茶」推薦，新品與優惠一次看|美食",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9NTHhzNnZpckd4RFpNOWxTRTNJSUdPYXdEcnUtbUgteTZ0QXptTllFWmMzZ2ZFUThnVVFSd2QtSUVQM3lySGpSODNQZWRPNVZpZWp3QURTRW44S2xvYXc?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
+      "brand": "石二鍋",
+      "title": "2026冬至優惠！買一送一麥當勞8大速食、CoCo飲料 石二鍋送湯圓 | 美食旅遊 | 生活",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBwb0VMdmt4Ujg2VVN5SFFJaVppRGc1cXlvX1poYUtzMjFWWU9mLU5GdlJ5WHV6bTBGckVNSEdtZDRlbUpvZ3FLTTdmVms?oc=5",
       "source_type": "news",
       "verified": false
     },
@@ -939,36 +992,6 @@
       "verified": false
     },
     {
-      "brand": "石二鍋",
-      "title": "2026冬至優惠！買一送一麥當勞8大速食、CoCo飲料 石二鍋送湯圓 | 美食旅遊 | 生活",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBwb0VMdmt4Ujg2VVN5SFFJaVppRGc1cXlvX1poYUtzMjFWWU9mLU5GdlJ5WHV6bTBGckVNSEdtZDRlbUpvZ3FLTTdmVms?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "先喝道",
-      "title": "CoCo、先喝道買一送一！「百香雙響炮」第２杯０元，珍奶、芒果綠29元起",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RcEJfQ2E5VEp2WDlsLVJwUXRkUnRwWUM3VHRCVTVFUnVWWWFJMHZzNzZtMHhSc3JTZXF0Y0lIaFpXVUc3S3JLMk1FWVdaMUVTZU1YMQ?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "7-ELEVEN",
-      "title": "7-11有買一送一！13款小七新品「春上草莓戚風杯、日東新奶茶」推薦，新品與優惠一次看|美食",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9NTHhzNnZpckd4RFpNOWxTRTNJSUdPYXdEcnUtbUgteTZ0QXptTllFWmMzZ2ZFUThnVVFSd2QtSUVQM3lySGpSODNQZWRPNVZpZWp3QURTRW44S2xvYXc?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
       "brand": "功夫茶",
       "title": "手搖飲買一送一爽喝CoCo、功夫茶！大苑子、迷客夏耶誕優惠連3天開喝",
       "type": "買一送一",
@@ -989,12 +1012,12 @@
       "verified": false
     },
     {
-      "brand": "可不可",
-      "title": "2026聖誕手搖飲６選！清心毛衣杯、麻古心願杯，可不可夯品６折喝",
-      "type": "常態/會員優惠",
+      "brand": "頂呱呱",
+      "title": "「2026聖誕節優惠」總整理，超商優惠、咖啡第2杯30元、頂呱呱炸雞桶現省177元一次看！",
+      "type": "折扣券",
       "end_date": "近期",
       "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1YTVFIX09sSHBPZHhGTVNhbzNWQVJUY3BkUkhrdjUxb3pSYlVySFlaZnJ4MVBWYkVMdl85dkFKYlA4TTE0SzJ3ek1IQ2E5WVUweUtHcA?oc=5",
+      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUHNnLV84dDdPdVNvdDV2UjBaaU9kR3R0R0JZejlEMjF5czkzRlo4VXF1VmFLV1NoU3ZpN3c2ODByeTBtNWt3Rzk5Nzk1SUtjQW9GbTNkSHdaUkpEcUVfRmpQZUlJVUhDeTFEM1ZRbDFTX2VJOHhQY3ltZkIwbEN0cHhhTU04aW04RXBRVkpn?oc=5",
       "source_type": "news",
       "verified": false
     },
@@ -1019,32 +1042,12 @@
       "verified": false
     },
     {
-      "brand": "頂呱呱",
-      "title": "「2026聖誕節優惠」總整理，超商優惠、咖啡第2杯30元、頂呱呱炸雞桶現省177元一次看！",
-      "type": "折扣券",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUHNnLV84dDdPdVNvdDV2UjBaaU9kR3R0R0JZejlEMjF5czkzRlo4VXF1VmFLV1NoU3ZpN3c2ODByeTBtNWt3Rzk5Nzk1SUtjQW9GbTNkSHdaUkpEcUVfRmpQZUlJVUhDeTFEM1ZRbDFTX2VJOHhQY3ltZkIwbEN0cHhhTU04aW04RXBRVkpn?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
       "brand": "發發",
       "title": "第２杯５折｜發發｜最新優惠",
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ULXljNHcxemtONWlnVElBYzV1alhYSXBoZmRYUzBUVVBlYlVpZDBaRnBmWmFTbkN0ZGdtam9MTEotYlo5UXByeUtpd09TWXAtZVVMWHln?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "萬波",
-      "title": "草莓飲現折10元｜萬波島嶼紅茶｜最新優惠",
-      "type": "折扣券",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB3dzhMbm5KSFJ0NXpMc3IzRFNEcDYzT01UOWVIZDZ2RTJYV0NQT1A3dl9RLXppdXJZWFVGd0FMdU4tSzU1RlV5ZWFKeVZiVDVDUUhxNlRB?oc=5",
       "source_type": "news",
       "verified": false
     },
@@ -1059,6 +1062,16 @@
       "verified": false
     },
     {
+      "brand": "頂呱呱",
+      "title": "【聖誕節速食優惠】披薩、大薯、麥克雞塊買一送一！麥當勞、必勝客、達美樂、頂呱呱等6 家好康懶人包",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5qOVFEY3dUblFoUXJWNzlkMDdIWnVYRGZPdEZfTkR1a3pKX0hWNG5TbGh0SzBzVDJqQ2lFUjBSeXR0TXJSaUNkWjQ1cXRreUI0VU9tZmhWMHNueXM?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
       "brand": "麥當勞",
       "title": "速食業者年末祭優惠 漢堡王加1元吃雞薯條、麥當勞鮭魚堡回歸",
       "type": "常態/會員優惠",
@@ -1075,16 +1088,6 @@
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMijwNBVV95cUxQLWRKN0IzOFpGMC1PajBvNUJHZlh1WGROLU1sRDItUDBBNXVHQVRuUDlpUmp1MWRGLTJGeW9xWEZQQ3NRd2pOSElzblVLS0FHd01WUW02QW1EbnFvb01hZXFta19aX2lxZ1I0TVplYkZDaDR4Rmt3UFQ3QW1vd1B6REJwNFF6dS1Pcm4xVXYtV3Z4YVBsRzZYLWZhQmdZeXBfTl9wT2FVckZMWnRNTXJ0NjRuZ0d1WWVXQUpuVUxMYWRwd0l3Y21JRGZPd1RVdVA4cWpuc1VXTk02S2o2TDJwRXBGUHFPbnI1ai1LRUR3YTc1a1h1OHpXWGNiejJIV0FkNW1qX0xUU3VTZzJxUGRxMXBwUlZFWl9nQ2xySjJtcXRaNUExSHVQOVRieTZQN1FQSWxWOHJ4d2psTEQtZjM5THY1Q3dJd043Y0Z4dmlJTXcySllETWhhUU1ORWo0Ymt2MGRjd3BTLW5mSmZaREk2bTBESHRqTHU0b1J2SGRMNXBQYTdTV0ZQSEU5cXdXcms?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "CoCo",
-      "title": "2026聖誕節美食優惠20家up懶人包！ 超商咖啡買30送30、CoCo珍奶39元、麥當勞大薯買1送1、肯德基炸雞送蛋撻",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1vbWtvMWVhZTFEM3FRT3B6SUdvUjMzNDdDaVAxeERCME95b0FZZmhEM2gzbHhfd1VVVlpNOGRxM0s3V1Q4bGFfNUlTYkQ0R0lWRlF2dF9aVjhwY0gy?oc=5",
       "source_type": "news",
       "verified": false
     },
@@ -1095,36 +1098,6 @@
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1kaEFFTWJkUzFOdEItQmxwN0NUd2swMk1FMXhCd3Q5dzA4d1FLUThSWTlwUWhlT3ROeVBBMmJlSUVyYTFWWnhaeDlKSTYxS3NZQXNxUA?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "麥當勞",
-      "title": "聖誕優惠Top15！必勝客５折、麥當勞買一送一，２大夜市「夾娃娃店」送聖誕禮物",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5xUGR0cS00ZExUbHZ3dEhoYzh0Q0dBU0J4UHVyT2VXeUUwSGQ3WExRX2lNYVZ2Z1VwZ1FfTWlQZHJZRXdNdFN2aFV1dkVCTi00bUtJcw?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "肯德基",
-      "title": "麥當勞買一送一！大薯、麥克雞塊、冰炫風買一送一…9張優惠券限時領，加碼肯德基、頂呱呱速食優惠必收",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQa2cxWFBVZHV6a2JYQTRXU0ZsM29WNFlJQkpZZ1dHWU1XUVJLUDlNRkZ0TGNib01HRnozQ0dEODRJbkxtTEcwT1VQZHFRS2s5TTJleTMySXF0NERZVVBONEpjUGVRc0xVVVo0Ql80eEFGNVlBNHJsOVlWZnJ1WS1OVA?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "頂呱呱",
-      "title": "麥當勞買一送一！大薯、麥克雞塊、冰炫風買一送一…9張優惠券限時領，加碼肯德基、頂呱呱速食優惠必收",
-      "type": "買一送一",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQa2cxWFBVZHV6a2JYQTRXU0ZsM29WNFlJQkpZZ1dHWU1XUVJLUDlNRkZ0TGNib01HRnozQ0dEODRJbkxtTEcwT1VQZHFRS2s5TTJleTMySXF0NERZVVBONEpjUGVRc0xVVVo0Ql80eEFGNVlBNHJsOVlWZnJ1WS1OVA?oc=5",
       "source_type": "news",
       "verified": false
     },
@@ -1159,16 +1132,6 @@
       "verified": false
     },
     {
-      "brand": "壽司郎",
-      "title": "壽司郎鮭魚20元！新北首家DIGIRO開幕優惠 帝王蟹、松葉蟹全台吃 | 美食旅遊 | 生活",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE51WFFwd3lzVkdJMU9yVEl6V3VicHBJVmpaal8zMkxsdnJRMFJxOHNua2tLcXE5QjJ0TXVCVVFzNmp6QkxMcUJuTEZoOG0?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
       "brand": "王品",
       "title": "身分證對起來！5碼中任一數字「火鍋送整盤肉」 王品鐵板燒優惠",
       "type": "常態/會員優惠",
@@ -1189,12 +1152,32 @@
       "verified": false
     },
     {
+      "brand": "壽司郎",
+      "title": "壽司郎鮭魚20元！新北首家DIGIRO開幕優惠 帝王蟹、松葉蟹全台吃 | 美食旅遊 | 生活",
+      "type": "常態/會員優惠",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE51WFFwd3lzVkdJMU9yVEl6V3VicHBJVmpaal8zMkxsdnJRMFJxOHNua2tLcXE5QjJ0TXVCVVFzNmp6QkxMcUJuTEZoOG0?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
       "brand": "肉多多",
       "title": "肉多多火鍋嘉義店開幕買一送一，兩人同行每位149元起開吃",
       "type": "買一送一",
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMijANBVV95cUxPSGZYY1F3MWw1MG1kUjhCODFTV21LMXJqUjJjcF9Dc0RuNUlhTWJyYWRudXVMNDZMNHRreTBFMzBERDVJWmx6ZkJhYU5kVllXWnY5bERBU29aWnpUdVN6ZjJfemNVcHowSk12V0Iwb2pnb1lzM2lTRzAxckxsWFcwUnl0WGdYR3NoRVlUSkN3NzNUTVo3bTlQdktISThmTDJvUlpaYVFabHVZNFJ6TW45UjNDUTlTR0M2dG9fRlVsODh6S2ZteUJPRVZ2aGc0Y01kYjRJYWFWeUI2Qms3bkgtN0pKV1ZRUTRTVExYSm5heGlhX2ZhR2tLaG92b3dfdHpJTTV2SkZjT3BaaFNvbEQ1Q29xeUxtb2JIbEdJV083c19vV180Mk1TY2N0X0NQY0Z1MUtzZWJySDJLeWZ6d3RmSnE2VjhZUm13dFNOSkVndlpEMVFxaV9vY20tZWVGSmFoWWhRNDRGd3lOM0R2dmVEd0NBc0RYeEdJcEZJZl9XSzFoWW9sQnFaS2g1Mkg?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
+      "brand": "星巴克",
+      "title": "本週咖啡優惠＆新品懶人包！星巴克買一送一、麻古茶坊首度賣咖啡送Cu Cu杯！7-11買12送6、萊爾富第2杯5元一次看",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOc1Y5bzh4dHV3akFWUlBYa0NrSXFFcUEtcnpzOUNWWW94eG1jM2pkdzhFNXVvRTRXZlBDZHFHcGZaZ1Y1aGw3WUZOaUtZM3d4V191cUFpcHhkNl9zbWlPNUxJM05hQzVfRUJrcURYZU9LdDFfSjBreER6ZXRUZmt2S0R1OC0tckFhYXhiZEcyeC1RbENJdFNBQ1BJeFcxUDVtMjBGbzVLWmtTYjBsUUNMU2hGVHR4VnEtZVBsejkwTDBVb3c?oc=5",
       "source_type": "news",
       "verified": false
     },
@@ -1239,22 +1222,22 @@
       "verified": false
     },
     {
+      "brand": "拿坡里",
+      "title": "肯德基蛋塔、香草紙包雞買一送一！48元開吃咔啦雞腿堡，拿坡里炸雞也特價",
+      "type": "買一送一",
+      "end_date": "近期",
+      "code": "",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMUVo5OWNHSXNCdzl6cGhaV3B5cnBDeDNUbjkxWVFKcmExUkh1cEU4Mzc3ckNGZG04VDB0VHR2QUdtbTMwUkZuVTF2TWJ6X285ckJ1ZQ?oc=5",
+      "source_type": "news",
+      "verified": false
+    },
+    {
       "brand": "必勝客",
       "title": "比薩12元｜Pizza Hut必勝客｜最新優惠",
       "type": "常態/會員優惠",
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBjc0FnbF81bHhzV0NWTzIydDhBSktMXzdUNWUxU1dWZkJURWljbkZEXy1PMkFTTkxvM3RxQ2hjTHRpY1R3OVJvYzFhTEk1RlJDVkVaV1Vn?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "金色三麥",
-      "title": "2026誠品聖誕美食、電影懶人包！《臺灣漫遊錄》文學甜點499元、金色三麥烤雞餐送蛋糕",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9UdktUTGlnVGxUNUZ0RXdaV1VDVnd4REZlTWxyT3JLcEtTWXhzM1lWMWFhNC1hVnVqS3pDbHF5R2ZFdVRuRnVIbExiNlB4YlZNNzlTNHNJZTVhM2ZD0gFiQVVfeXFMUDk2emFBM3RkNUpBQ2xyVUpzLXB0TjNDVXV5R2lwcG9ucldwazVrRm1RSHpFNHA2a0xYbHZzdlVjM0JlV1g3SWVEcU1IdDltMTNydGJSbFpMb2JmWnA3SXhoMmc?oc=5",
       "source_type": "news",
       "verified": false
     },
@@ -1285,16 +1268,6 @@
       "end_date": "近期",
       "code": "",
       "source_url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1xMlRVdmpfcmtXSWV2ckZ1dkVad080MEo3R1ozdEh3SUk5dzZDYmdra09lWHltRHpCWFNPRUdkcWJ4NGlla1d4MUZDOVQ?oc=5",
-      "source_type": "news",
-      "verified": false
-    },
-    {
-      "brand": "全家",
-      "title": "全家霜淇淋全新「咖啡牛乳霜淇淋」即日起天天晚上限定29元，霜淇淋優惠一次看！",
-      "type": "常態/會員優惠",
-      "end_date": "近期",
-      "code": "",
-      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNM3JNQzNqM0xMQW1uUFM0S3pJX1Q2ajA4RFJBMTRwMnRxd3BQWkhNR05sWk9fNWxacUkta2I5TDFpWkUtSHBPbml5LXIyNzBRZGw4cU9KWFRaUkpDU0RzRlZsVnVYMUVQVnB4eTlrMHZadUY3b3U1V1NFcW9WVkstZ0JOazBSX0RfS3JsT29FTWFudw?oc=5",
       "source_type": "news",
       "verified": false
     }
